@@ -43,6 +43,8 @@ class VolunteerApplicationTest extends TestCase
             ->assertSee('Apply as a Maker')
             ->assertSee('Volunteer application')
             ->assertSee('Send volunteer application')
+            ->assertSee('Saturday 13 March 2027')
+            ->assertDontSee('24 January 2027')
             ->assertDontSee('name="credit_as"', false);
 
         $this->get('/makers')->assertOk()->assertDontSee('Send Maker application');
@@ -61,7 +63,7 @@ class VolunteerApplicationTest extends TestCase
     public static function closedMoments(): array
     {
         return [
-            'day after the event' => ['2027-03-28 09:00:00', 'open'],
+            'day after the event' => ['2027-03-14T00:00:00+01:00', 'open'],
             'edition done' => ['2026-11-07 12:00:00', 'done'],
         ];
     }
@@ -83,9 +85,10 @@ class VolunteerApplicationTest extends TestCase
 
     public function test_applications_stay_open_on_the_event_day(): void
     {
-        $this->travelTo('2027-03-27 20:00:00');
+        $this->travelTo('2027-03-13T23:59:00+01:00');
         $this->post('/volunteers/apply', $this->answers())->assertSessionHasNoErrors();
         $this->assertDatabaseCount('applications', 1);
+        $this->withoutVite()->get('/volunteers')->assertSee('Application received')->assertDontSee('Expect to hear from us by 5 February 2027.');
     }
 
     public function test_a_valid_application_is_saved_with_its_roles_and_a_volunteer_receipt(): void
@@ -107,6 +110,7 @@ class VolunteerApplicationTest extends TestCase
 
         $this->get('/volunteers')->assertOk()
             ->assertSee('Thanks for offering to capture the day.')
+            ->assertSee('Expect to hear from us by 5 February 2027.')
             ->assertSee('Your volunteer application has been saved for the 2027 edition.');
     }
 

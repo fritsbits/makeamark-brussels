@@ -38,6 +38,7 @@ class ApplicationFlowTest extends TestCase
 
     public function test_successful_applications_are_saved_and_confirmed_on_the_information_page(): void
     {
+        $this->travelTo('2027-01-20 12:00:00');
         config(['mail.default' => 'log']);
 
         $applications = [
@@ -67,6 +68,7 @@ class ApplicationFlowTest extends TestCase
             $this->assertDatabaseHas('applications', ['audience' => $audience, 'email' => $answers['email']]);
             $this->withoutVite()->get('/'.$audience)->assertOk()
                 ->assertSee('Application received')
+                ->assertSee('Expect to hear from us by 5 February 2027.')
                 ->assertDontSee('class="application-form"', false);
             $this->get('/'.$audience)->assertSee('class="application-form"', false);
         }

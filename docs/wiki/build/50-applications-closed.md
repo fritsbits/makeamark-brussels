@@ -66,6 +66,18 @@ Forge received the push webhooks but created no release then; on 2026-11-26 a pu
 Production held zero applications when intake closed.
 [Deployment observation](../../raw/2026-10-21-applications-closed-deployment.md)
 
+## December dates
+
+The [2027 application review](https://app.notion.com/p/429d3ecc475c814c8295e49ebb3a32e7)
+sets the event for Saturday 13 March 2027, application opening for 5 December
+2026, the Maker and organisation deadline for 24 January 2027, planning
+meetings for the week of 15–19 February after 18:00, and selection replies
+by 5 February. Edition content supplies the dates to the audience pages and
+forms. The social image shows the event date. The Volunteer gate follows
+the event and accepts applications through 13 March in Brussels time.
+The 24 January deadline is displayed for Makers and organisations. Their
+intake still follows the manual edition status and its admin preview.
+
 ## Opening-day checklist
 
 Opening stays a content change plus a push to `main`. Confirm afterwards that Forge actually created a release.

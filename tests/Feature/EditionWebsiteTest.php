@@ -12,7 +12,10 @@ class EditionWebsiteTest extends TestCase
 
         $response->assertOk()
             ->assertSee('Make a Mark Brussels')
-            ->assertSee('27 March 2027')
+            ->assertSee('13 March 2027')
+            ->assertSee('datetime="2027-03-13"', false)
+            ->assertSee('/og-2027.png?v=20270313')
+            ->assertDontSee('27 March 2027')
             ->assertSee('For Makers')
             ->assertSee('Social organisations,')
             ->assertSee('organisations that support young people in Brussels')
@@ -38,6 +41,7 @@ class EditionWebsiteTest extends TestCase
             ->assertSee('href="#application"', false)
             ->assertSee('name="portfolio"', false)
             ->assertSee('Send Maker application')
+            ->assertSee('week of 15–19 February 2027 (after 18:00)')
             ->assertDontSee('Application details will be published here when they are ready');
 
         $this->withoutVite()->get('/organisations')->assertOk()
@@ -47,6 +51,7 @@ class EditionWebsiteTest extends TestCase
             ->assertSee('href="#application"', false)
             ->assertSee('name="challenge"', false)
             ->assertSee('Send organisation application')
+            ->assertSee('week of 15–19 February 2027 (after 18:00)')
             ->assertDontSee('Application details will be published here when they are ready');
     }
 
@@ -60,13 +65,13 @@ class EditionWebsiteTest extends TestCase
         $this->blade('<x-application-deadline :edition="$edition" />', ['edition' => ['deadline' => null]])->assertDontSee('Apply by');
 
         foreach (['/', '/makers', '/organisations'] as $path) {
-            $this->withoutVite()->get($path)->assertOk()->assertDontSee('Apply by');
+            $this->withoutVite()->get($path)->assertOk()->assertSee('<time datetime="2027-01-24">24 January 2027</time>', false);
         }
     }
 
     public function test_the_maker_date_confirmation_uses_the_edition_dates(): void
     {
-        $this->withoutVite()->get('/makers')->assertOk()->assertSee('I have Saturday 27 March 2027 in my calendar.');
+        $this->withoutVite()->get('/makers')->assertOk()->assertSee('I have Saturday 13 March 2027 in my calendar.');
     }
 
     public function test_maker_is_capitalised_in_rendered_public_pages(): void

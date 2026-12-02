@@ -19,6 +19,8 @@ class AdminFormPreviewTest extends TestCase
 
     public function test_guests_and_non_admins_see_closed_forms(): void
     {
+        $this->travelTo('2026-12-02 12:00:00');
+
         foreach ([null, User::factory()->create(), User::factory()->create(['is_admin' => true, 'is_active' => false])] as $user) {
             if ($user) {
                 $this->actingAs($user);
@@ -27,6 +29,7 @@ class AdminFormPreviewTest extends TestCase
             foreach (['makers', 'organisations'] as $audience) {
                 $this->withoutVite()->get('/'.$audience)->assertOk()
                     ->assertSee('Applications open soon')
+                    ->assertSee('on 5 December 2026')
                     ->assertDontSee('class="application-form"', false)
                     ->assertDontSee('Admin preview');
             }

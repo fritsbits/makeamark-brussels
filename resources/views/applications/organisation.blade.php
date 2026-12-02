@@ -84,6 +84,9 @@
 
     <fieldset class="application-form__group">
         <legend>Time commitment</legend>
+        @if (filled($edition['planningMeetings'] ?? null))
+            <flux:text class="application-form__hint">Planning meetings: {{ $edition['planningMeetings'] }}</flux:text>
+        @endif
         <flux:text class="application-form__hint">Please confirm that your organisation can take part in these steps if selected.</flux:text>
         @foreach ([
             'assets_ready' => 'We can provide Makers with the information and materials they need to work on our challenge.',

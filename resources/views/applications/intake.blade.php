@@ -13,6 +13,9 @@
             <div class="application-receipt__next">
                 <flux:heading level="3" class="h-display application-receipt__subtitle">What happens next</flux:heading>
                 <flux:text>The organising team will review {{ $definition->reviewFocus }} as part of selection. Applying does not guarantee a place.</flux:text>
+                @if (filled($edition['selectionReplyDate'] ?? null) && now('Europe/Brussels')->toDateString() <= $edition['selectionReplyDate'])
+                    <flux:text>Expect to hear from us by {{ (new \DateTimeImmutable($edition['selectionReplyDate']))->format('j F Y') }}.</flux:text>
+                @endif
             </div>
         @if (! empty($printableAnswers))
             <section class="print-sheet print-sheet--inline" aria-labelledby="print-answers-heading">
@@ -50,13 +53,22 @@
 @else
     <div class="application__notice" role="status">
         <strong>{{ $definition->followsEditionStatus ? $edition['pill']['label'] : 'Volunteer applications are closed for '.$edition['year'] }}</strong>
-        <x-application-deadline :edition="$edition" />
+        @if ($definition->followsEditionStatus)
+            <x-application-deadline :edition="$edition" />
+        @endif
         @if ($errors->has('submission'))<p role="alert">{{ $errors->first('submission') }}</p>@endif
         @unless ($definition->followsEditionStatus)
             <p>Follow us on Instagram to hear when volunteer applications open for the next edition.</p>
             <x-pill :href="$site['instagramUrl']">Follow us on Instagram</x-pill>
         @elseif ($edition['status'] === 'preparing')
-            <p>We'll open the {{ $edition['year'] }} {{ $definition->noun }} applications in the coming weeks. Follow us on Instagram to hear first. Read what you commit to above, so you're ready to apply.</p>
+            <p>
+                @if (filled($edition['applicationOpeningDate'] ?? null) && now('Europe/Brussels')->toDateString() <= $edition['applicationOpeningDate'])
+                    We'll open the {{ $edition['year'] }} {{ $definition->noun }} applications on {{ (new \DateTimeImmutable($edition['applicationOpeningDate']))->format('j F Y') }}.
+                @else
+                    Applications aren't open yet.
+                @endif
+                Follow us on Instagram to hear first. Read what you commit to above, so you're ready to apply.
+            </p>
             <x-pill :href="$site['instagramUrl']">Follow us on Instagram</x-pill>
         @else
             <p>Applications are not open right now. Please check this page for updates.</p>
