@@ -1,5 +1,7 @@
 # Product knowledge index
 
+December application follow-up: [Maker residence, structured skills and the Digital concept example](build/51-gwen-form-requests.md#approved-follow-up-for-the-december-opening) implements the approved part of the 2027 review (B-050).
+
 Application spam: [protection and implementation record](build/54-application-spam-protection.md)
 covers a honeypot, signed minimum fill time, Cloudflare Turnstile and narrow
 name-field checks across all three audiences. The owner requested all three

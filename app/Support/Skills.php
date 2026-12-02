@@ -9,15 +9,19 @@ class Skills
     public static function options(): array
     {
         return [
-            'animation' => 'Animation',
+            'animation' => 'Animation / motion design',
             'art-direction' => 'Art direction',
+            'back-end-development' => 'Back end development',
             'brand-identity' => 'Brand identity',
             'brand-strategy' => 'Brand strategy',
             'campaign-strategy' => 'Campaign strategy',
-            'content-development-copywriting' => 'Content development / copywriting',
+            'content-development-copywriting' => 'Copywriting',
             'digital-strategy' => 'Digital strategy',
+            'front-end-development' => 'Front end development',
             'graphic-design' => 'Graphic design',
             'illustrations' => 'Illustrations',
+            'media-offline' => 'Media offline',
+            'media-online' => 'Media online',
             'photography' => 'Photography',
             'pr' => 'PR',
             'print-production' => 'Print production',
@@ -26,14 +30,13 @@ class Skills
             'ux-design' => 'UX design',
             'video-production' => 'Video production',
             'web-design' => 'Web design',
-            'back-end-development' => 'Back end development',
-            'front-end-development' => 'Front end development',
         ];
     }
 
     public static function normalise(array|string|null $skills): array
     {
         $aliases = [
+            'animation-motion-design' => 'animation',
             'art-director' => 'art-direction',
             'copywriting' => 'content-development-copywriting',
             'content-development' => 'content-development-copywriting',

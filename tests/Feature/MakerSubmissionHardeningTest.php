@@ -20,6 +20,12 @@ class MakerSubmissionHardeningTest extends TestCase
         return [
             'scalar themes' => [['themes' => 'invalid'], 'themes'],
             'nested themes' => [['themes' => [['nested']]], 'themes.0'],
+            'missing postal code' => [['postal_code' => ''], 'postal_code'],
+            'array municipality' => [['municipality' => ['Brussels']], 'municipality'],
+            'empty main skills' => [['main_skills' => []], 'main_skills'],
+            'scalar main skills' => [['main_skills' => 'Graphic design'], 'main_skills'],
+            'unknown main skill' => [['main_skills' => ['invented']], 'main_skills.0'],
+            'nested backup skill' => [['backup_skills' => [['nested']]], 'backup_skills.0'],
             'missing mobile number' => [['phone' => ''], 'phone'],
             'array mobile number' => [['phone' => ['nested']], 'phone'],
             'overlong mobile number' => [['phone' => str_repeat('1', 81)], 'phone'],
@@ -39,6 +45,38 @@ class MakerSubmissionHardeningTest extends TestCase
         $this->post('/makers/apply', $answers)->assertRedirect('/makers#application')->assertSessionHasErrors($error);
         $this->get('/makers')->assertOk()->assertSee('Some details need your attention.');
         $this->assertDatabaseCount('applications', 0);
+    }
+
+    public function test_residence_and_skills_are_saved_with_optional_backup_and_overlap(): void
+    {
+        $answers = $this->answers();
+        $answers['postal_code'] = '00100';
+        $answers['municipality'] = 'Helsinki';
+        $answers['main_skills'] = ['graphic-design', 'media-offline'];
+        $this->post('/makers/apply', [...$answers, 'municipality' => ''])
+            ->assertSessionHasErrors('municipality')
+            ->assertSessionHasInput('postal_code', '00100')
+            ->assertSessionHasInput('main_skills', ['graphic-design', 'media-offline']);
+        $this->post('/makers/apply', $answers)->assertSessionHasNoErrors();
+
+        $first = Application::sole();
+        $this->assertSame('00100', $first->answers['postal_code']);
+        $this->assertSame('Helsinki', $first->answers['municipality']);
+        $this->assertSame(['graphic-design', 'media-offline'], $first->main_skills);
+        $this->assertSame([], $first->backup_skills);
+
+        $answers = $this->answers();
+        $answers['backup_skills'] = ['graphic-design', 'media-online'];
+        $this->post('/makers/apply', $answers)->assertSessionHasNoErrors();
+        $this->assertSame(['graphic-design', 'media-online'], Application::latest('id')->firstOrFail()->backup_skills);
+        $this->assertDatabaseCount('applications', 2);
+
+        $this->actingAs(\App\Models\User::factory()->create(['is_admin' => true]))
+            ->get('/admin/makers/'.$first->id.'/edit')
+            ->assertOk()
+            ->assertSee('00100')
+            ->assertSee('Helsinki')
+            ->assertSee('Graphic design, Media offline');
     }
 
     public function test_replaying_a_form_saves_and_sends_its_receipt_once(): void
@@ -197,7 +235,7 @@ class MakerSubmissionHardeningTest extends TestCase
             ...$this->formMetadata('makers', $page),
             'name' => 'Test Maker', 'email' => 'maker@example.com',
             'motivation' => 'Contribute to a local project.', 'portfolio' => 'https://example.com/work',
-            'phone' => '0470 12 34 56', 'main_skills' => 'Design', 'date_confirmed' => '1',
+            'phone' => '0470 12 34 56', 'postal_code' => '1000', 'municipality' => 'Brussels', 'main_skills' => ['graphic-design'], 'date_confirmed' => '1',
             'meeting_availability' => 'Weekday evenings', 'full_commitment' => '1',
         ];
     }

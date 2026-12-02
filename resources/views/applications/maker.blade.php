@@ -1,14 +1,20 @@
 <form class="application-form" method="POST" action="{{ route('audience.apply.submit', 'makers') }}"
     x-data="{
         submitting: false, missing: [],
+        mainSkillControls() { return [...this.$el.querySelectorAll('ui-checkbox')].filter(control => control.getAttribute('name') === 'main_skills[]'); },
         async submit(event) {
             if (this.submitting) { event.preventDefault(); return; }
             const required = [...this.$el.querySelectorAll('ui-checkbox[required]')];
             this.missing = required.filter(control => !control.checked).map(control => control.dataset.validationName);
             required.forEach(control => control.setAttribute('aria-invalid', control.checked ? 'false' : 'true'));
+            const mainSkills = this.mainSkillControls();
+            if (!mainSkills.some(control => control.checked)) {
+                this.missing.push('main_skills');
+                mainSkills.forEach(control => control.setAttribute('aria-invalid', 'true'));
+            }
             if (this.missing.length) {
                 event.preventDefault();
-                required.find(control => !control.checked).focus();
+                (this.missing.includes('main_skills') ? mainSkills[0] : required.find(control => !control.checked)).focus();
                 return;
             }
             event.preventDefault();
@@ -18,7 +24,14 @@
         }
     }"
     @submit="submit($event)" @pageshow.window="submitting = false; window.resetApplicationVerification($el)"
-    @change="if ($event.target.matches('ui-checkbox') && $event.target.checked) { missing = missing.filter(name => name !== $event.target.dataset.validationName); $event.target.setAttribute('aria-invalid', 'false'); }">
+    @change="if ($event.target.matches('ui-checkbox') && $event.target.checked) {
+        missing = missing.filter(name => name !== $event.target.dataset.validationName);
+        $event.target.setAttribute('aria-invalid', 'false');
+        if ($event.target.getAttribute('name') === 'main_skills[]') {
+            missing = missing.filter(name => name !== 'main_skills');
+            mainSkillControls().forEach(control => control.setAttribute('aria-invalid', 'false'));
+        }
+    }">
     @csrf
     <x-application.spam-protection :started="$spamStartedToken" :audience="$audience" />
     <input type="hidden" name="_submission_token" value="{{ $submissionToken ?? '' }}">
@@ -33,7 +46,7 @@
                             @if (in_array($field, ['submission', '_submission_token'], true))
                                 {{ $error }}
                             @else
-                                <a href="#{{ str_starts_with($field, 'themes.') ? 'themes' : $field }}">{{ $error }}</a>
+                                <a href="#{{ explode('.', $field, 2)[0] }}">{{ $error }}</a>
                             @endif
                         </li>
                     @endforeach
@@ -48,6 +61,10 @@
             <x-application.field name="email" label="Email address" type="email" autocomplete="email" required maxlength="255" />
         </div>
         <x-application.field name="phone" label="Mobile number" type="tel" autocomplete="tel" required maxlength="80" hint="Only for reaching you during selection and on the day itself, if email doesn't get through." />
+        <div class="application-form__short-row">
+            <x-application.field name="postal_code" label="Postal code" autocomplete="postal-code" required maxlength="20" />
+            <x-application.field name="municipality" label="Municipality / city" autocomplete="address-level2" required maxlength="120" />
+        </div>
         <x-application.field name="motivation" label="Why would you like to take part?" rows="4" required maxlength="5000" />
         <x-application.field name="referral" label="Where did you hear about Make a Mark?" maxlength="1000" />
     </fieldset>
@@ -73,8 +90,8 @@
         <legend>About your work</legend>
         <x-application.field name="portfolio" label="Portfolio or examples of your work" type="url" required maxlength="2000" placeholder="https://" />
         <x-application.field name="social_media" label="Social media links" rows="2" maxlength="2000" />
-        <x-application.field name="main_skills" label="Your main skills" rows="3" required maxlength="3000" />
-        <x-application.field name="backup_skills" label="Other skills you could bring" rows="2" maxlength="3000" />
+        <x-application.choice-group name="main_skills" prefix="main-skill" label="What are your main skills?" :options="\App\Support\Skills::options()" hint="Choose at least one." />
+        <x-application.choice-group name="backup_skills" prefix="backup-skill" label="What are your backup skills?" :options="\App\Support\Skills::options()" :required="false" />
         <x-application.field name="other_skills" label="Other skills" rows="2" maxlength="3000" />
     </fieldset>
 

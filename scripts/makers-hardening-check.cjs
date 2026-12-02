@@ -6,7 +6,7 @@ const path=require('node:path');
 const base=process.env.BASE_URL||'https://makeamark-southern-ocean.test';
 const out='/tmp/makeamark-makers-hardened';fs.mkdirSync(out,{recursive:true});
 const contract=()=>[...document.querySelectorAll('form input:not([type=hidden]),form textarea,form select,form ui-checkbox')].filter(el=>!el.closest('noscript') && el.name !== 'website_confirmation').map(el=>({name:el.getAttribute('name'),type:el.localName==='ui-checkbox'?'checkbox':el.type,required:el.hasAttribute('required'),maxLength:el.localName==='ui-checkbox'?-1:el.maxLength,options:el.options?[...el.options].map(o=>o.value):null}));
-async function fill(page){for(const [name,value]of Object.entries({name:'Élodie علي 山田 🎨',email:'fixture@example.com',phone:'0470000000',motivation:'A local creative project. '.repeat(50),portfolio:'https://example.com/work',main_skills:'Design',meeting_availability:'Evenings'}))await page.locator(`[name="${name}"]`).fill(value)}
+async function fill(page){for(const [name,value]of Object.entries({name:'Élodie علي 山田 🎨',email:'fixture@example.com',phone:'0470000000',motivation:'A local creative project. '.repeat(50),portfolio:'https://example.com/work',postal_code:'1000',municipality:'Brussels',meeting_availability:'Evenings'}))await page.locator(`[name="${name}"]`).fill(value);await page.locator('ui-checkbox[name="main_skills[]"][value="graphic-design"]').click()}
 (async()=>{
  const browser=await chromium.launch();const observations=[];
  try{
@@ -14,13 +14,18 @@ async function fill(page){for(const [name,value]of Object.entries({name:'Élodie
   for(const width of[1440,900,720,390,320]){
    const context=await browser.newContext({ignoreHTTPSErrors:true,viewport:{width,height:900}});const page=await context.newPage();await stubTurnstile(page);await page.route('**/makers/apply', route => route.request().method() === 'POST' && !route.request().postData().includes('email=invalid') ? route.fulfill({status:204,body:''}) : route.continue());page.setDefaultTimeout(15000);
    const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'/makers');await page.waitForLoadState('networkidle');await page.evaluate(()=>document.fonts.ready);
-   assert.deepEqual(await page.evaluate(contract),previous,'business fields and requiredness retained');
-   assert.equal(await page.locator('[data-flux-select-native]').count(),3);assert.equal(await page.locator('ui-checkbox[data-flux-checkbox]').count(),12);assert.ok(await page.locator('input[data-flux-control]').count()>=5);assert.equal(await page.locator('textarea[data-flux-textarea]').count(),7);assert.equal(await page.locator('.application-form__submit[data-flux-button]').count(),1);
+   const current=await page.evaluate(contract);
+   const changedFields=['postal_code','municipality','main_skills','backup_skills','main_skills[]','backup_skills[]'];
+   const unchanged=fields=>fields.filter(field=>!changedFields.includes(field.name));
+   assert.deepEqual(unchanged(current),unchanged(previous),'existing fields and requiredness retained');
+   for(const name of ['postal_code','municipality']) assert.ok(current.some(field=>field.name===name&&field.type==='text'&&field.required));
+   for(const name of ['main_skills[]','backup_skills[]']) assert.equal(current.filter(field=>field.name===name&&field.type==='checkbox').length,21);
+   assert.equal(await page.locator('[data-flux-select-native]').count(),3);assert.ok(await page.locator('input[data-flux-control]').count()>=5);assert.equal(await page.locator('.application-form__submit[data-flux-button]').count(),1);
    assert.equal(await page.locator('input[name=_submission_token]').inputValue().then(v=>v.length),97);
    const language=await page.locator('[data-flux-select-native]').first().evaluate(el=>{const c=getComputedStyle(el);return{width:el.getBoundingClientRect().width,font:parseFloat(c.fontSize),end:parseFloat(c.paddingInlineEnd),arrow:c.backgroundImage}});
    assert.ok(language.width>=190);assert.ok(language.font>=16);assert.ok(language.end>=40);assert.ok(language.arrow.includes('1E1A16'),'ink chevron remains visible');
    await page.locator('select[name=english]').selectOption('5');assert.equal(await page.locator('select[name=english]').inputValue(),'5');
-   const first=page.locator('ui-checkbox').first();await first.focus();await page.keyboard.press('Space');assert.equal(await first.getAttribute('aria-checked'),'true');
+   const first=page.locator('ui-checkbox[name="themes[]"]').first();await first.focus();await page.keyboard.press('Space');assert.equal(await first.getAttribute('aria-checked'),'true');
    assert.deepEqual(await page.locator('form').evaluate(form=>new FormData(form).getAll('themes[]')),['Poverty reduction and social security']);
    await page.keyboard.press('Space');assert.equal(await first.getAttribute('aria-checked'),'false');
    await fill(page);
@@ -53,7 +58,7 @@ async function fill(page){for(const [name,value]of Object.entries({name:'Élodie
    assert.deepEqual(errors,[]);observations.push({width,language,overflow:0});await context.close();
   }
   const nojs=await browser.newContext({ignoreHTTPSErrors:true,javaScriptEnabled:false,viewport:{width:390,height:900}});const p=await nojs.newPage();await p.goto(base+'/makers');
-  assert.equal(await p.locator('input[type=checkbox]').count(),12);assert.equal(await p.locator('input[name=date_confirmed]').isVisible(),true);assert.equal(await p.locator('input[name=date_confirmed]').getAttribute('required'),'');
+  assert.equal(await p.locator('input[type=checkbox][name="main_skills[]"]').count(),21);assert.equal(await p.locator('input[name=date_confirmed]').isVisible(),true);assert.equal(await p.locator('input[name=date_confirmed]').getAttribute('required'),'');
   await p.locator('input[name=date_confirmed]').check();assert.equal(await p.locator('form').evaluate(form=>new FormData(form).get('date_confirmed')),'1');
   assert.equal(await p.locator('[data-flux-select-native]').count(),3);assert.equal(await p.getByRole('button',{name:'Send maker application'}).isEnabled(),true);if(await p.locator('[data-application-verification]').getAttribute('data-enabled')==='true')assert.match(await p.locator('noscript').first().textContent(),/This form needs JavaScript for spam protection/);await nojs.close();
   const contrast=await browser.newContext({ignoreHTTPSErrors:true,forcedColors:'active',viewport:{width:720,height:900}});const c=await contrast.newPage();await c.goto(base+'/makers');assert.equal(await c.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);await contrast.close();

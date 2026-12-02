@@ -24,7 +24,7 @@ trait SubmitsApplicationForms
     protected function validApplication(string $audience): array
     {
         $answers = match ($audience) {
-            'makers' => ['name' => 'José', 'phone' => '0470000000', 'motivation' => 'Help https://example.com', 'portfolio' => 'https://example.com', 'main_skills' => 'Design', 'date_confirmed' => '1', 'meeting_availability' => 'Evenings', 'full_commitment' => '1'],
+            'makers' => ['name' => 'José', 'phone' => '0470000000', 'motivation' => 'Help https://example.com', 'portfolio' => 'https://example.com', 'postal_code' => '1000', 'municipality' => 'Brussels', 'main_skills' => ['graphic-design'], 'date_confirmed' => '1', 'meeting_availability' => 'Evenings', 'full_commitment' => '1'],
             'organisations' => ['organisation_name' => 'Youth', 'contact_name' => 'José', 'phone' => '0470000000', 'youth_brussels_eligibility' => '1', 'mission' => 'Help youth', 'challenge' => 'Communication', 'organisation_languages' => ['French'], 'languages' => ['English'], 'assets_ready' => '1', 'planning_meeting' => '1', 'feedback_session' => '1', 'evening_presentation' => '1', 'website' => 'https://example.com'],
             'volunteers' => ['name' => 'José', 'phone' => '0470000000', 'roles' => ['photographer'], 'portfolio' => 'https://example.com', 'date_confirmed' => '1', 'day_parts' => ['daytime']],
         };

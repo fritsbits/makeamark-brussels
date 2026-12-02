@@ -12,8 +12,17 @@ class MakerFormComponentsTest extends TestCase
         @$document->loadHTML($this->withoutVite()->get('/makers')->assertOk()->getContent());
         $xpath = new \DOMXPath($document);
 
-        $this->assertCount(12, $xpath->query('//ui-checkbox[@data-flux-checkbox]'));
-        $this->assertCount(7, $xpath->query('//textarea[@data-flux-textarea]'));
+        $main = $xpath->query('//ui-checkbox[@data-flux-checkbox and @name="main_skills[]"]');
+        $backup = $xpath->query('//ui-checkbox[@data-flux-checkbox and @name="backup_skills[]"]');
+        $this->assertCount(21, $main);
+        $this->assertSame(
+            array_map(fn ($node) => $node->getAttribute('value'), iterator_to_array($main)),
+            array_map(fn ($node) => $node->getAttribute('value'), iterator_to_array($backup)),
+        );
+        foreach (['postal_code', 'municipality'] as $name) {
+            $this->assertCount(1, $xpath->query('//input[@name="'.$name.'" and @type="text" and @required]'));
+        }
+        $this->assertCount(1, $xpath->query('//textarea[@name="other_skills" and @data-flux-textarea]'));
         $this->assertCount(1, $xpath->query('//button[@data-flux-button and @type="submit"]'));
         $this->assertCount(0, $xpath->query('//*[name()="flux:checkbox"]'));
     }

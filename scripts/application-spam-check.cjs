@@ -21,10 +21,11 @@ async function fill(page, audience, email) {
         ...(audience === 'organisations'
             ? { organisation_name: 'Browser Youth', contact_name: 'José', mission: 'Support youth.', challenge: 'Better communication.' }
             : { name: 'José', portfolio: 'https://example.com/work' }),
-        ...(audience === 'makers' ? { motivation: 'Help local projects.', main_skills: 'Design', meeting_availability: 'Evenings' } : {}),
+        ...(audience === 'makers' ? { motivation: 'Help local projects.', postal_code: '1000', municipality: 'Brussels', meeting_availability: 'Evenings' } : {}),
     };
     for (const [name, value] of Object.entries(values)) await page.locator(`[name="${name}"]`).fill(value);
     for (const control of await page.locator('ui-checkbox[required]').all()) await control.click();
+    if (audience === 'makers') await page.locator('ui-checkbox[name="main_skills[]"][value="graphic-design"]').click();
     if (audience === 'organisations') {
         for (const name of ['languages[]', 'organisation_languages[]']) await page.locator(`ui-checkbox[name="${name}"]`).first().click();
     }

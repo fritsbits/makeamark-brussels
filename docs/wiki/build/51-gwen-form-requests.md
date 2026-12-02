@@ -41,6 +41,15 @@ Applications are closed with status `preparing`, so all changes can land before 
 | G-04 | Organisation logo upload | Skip | B-048 |
 | G-07 | Organisation keywords | Skip | B-048 |
 
+## Approved follow-up for the December opening
+
+Source: [2027 website and application review](https://app.notion.com/p/429d3ecc475c814c8295e49ebb3a32e7), decisions D1, D2 and the approved wording in D5.
+
+- New Maker applications require a postal code and municipality as text. Store them in the submitted answers and show them in Filament. Historical applications can omit both fields.
+- Both Maker skill groups use the 21 entries in the review. The main group requires at least one choice. Backup and free-text other skills are optional. A skill can appear in both groups. Existing skill keys and historical answers stay readable.
+- The organisation challenge keeps its text field and includes “digital concept” as an example.
+- The review's written labels are the implementation source. Comparison with Gwen's original screenshot is still open, as are the remaining decisions on experience, meetings, challenge categories, commitments and opening rules.
+
 ## Findings behind the plan
 
 These were checked against the code at `ebfcf2c`.

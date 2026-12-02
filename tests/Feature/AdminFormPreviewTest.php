@@ -89,7 +89,7 @@ class AdminFormPreviewTest extends TestCase
             ...$metadata,
             'name' => 'Test Maker', 'email' => 'maker@example.com',
             'motivation' => 'Contribute to a local project.', 'portfolio' => 'https://example.com/work',
-            'phone' => '0470 12 34 56', 'main_skills' => 'Design', 'date_confirmed' => '1',
+            'phone' => '0470 12 34 56', 'postal_code' => '1000', 'municipality' => 'Brussels', 'main_skills' => ['graphic-design'], 'date_confirmed' => '1',
             'meeting_availability' => 'Weekday evenings', 'full_commitment' => '1',
         ];
     }

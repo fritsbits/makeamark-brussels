@@ -10,6 +10,7 @@ class OrganisationFormComponentsTest extends TestCase
 {
     public function test_organisation_fields_keep_their_contract_using_flux_controls(): void
     {
+        $this->withoutVite()->get('/organisations')->assertOk()->assertSee('digital concept');
         $xpath = $this->form();
 
         foreach ([

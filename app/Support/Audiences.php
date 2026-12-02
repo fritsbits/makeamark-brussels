@@ -31,6 +31,8 @@ class Audiences
 
     private static function makers(): Audience
     {
+        $skills = array_keys(Skills::options());
+
         return new Audience(
             slug: 'makers',
             noun: 'Maker',
@@ -41,17 +43,20 @@ class Audiences
             reviewFocus: 'your skills and availability',
             fields: [
                 'name' => 255, 'email' => 255, 'phone' => 80, 'motivation' => 5000, 'referral' => 1000,
+                'postal_code' => 20, 'municipality' => 120,
                 'dutch' => 255, 'english' => 255, 'french' => 255, 'other_languages' => 1000,
-                'portfolio' => 2000, 'social_media' => 2000, 'main_skills' => 3000,
-                'backup_skills' => 3000, 'other_skills' => 3000, 'team_preferences' => 2000,
+                'portfolio' => 2000, 'social_media' => 2000,
+                'other_skills' => 3000, 'team_preferences' => 2000,
                 'meeting_availability' => 2000,
             ],
             checkboxes: ['date_confirmed', 'full_commitment'],
-            lists: ['themes' => 10],
+            lists: ['themes' => 10, 'main_skills' => count($skills), 'backup_skills' => count($skills)],
             rules: fn (array $input): array => [
                 'email' => ['required', 'email:rfc', 'max:255'],
                 'name' => ['required', 'string', 'max:255', new NoLinksInPersonName],
                 'phone' => ['required', 'string', 'max:80'],
+                'postal_code' => ['required', 'string', 'max:20'],
+                'municipality' => ['required', 'string', 'max:120'],
                 'motivation' => ['required', 'string', 'max:5000'],
                 'referral' => ['nullable', 'string', 'max:1000'],
                 'dutch' => ['nullable', Rule::in(['1', '2', '3', '4', '5'])],
@@ -60,8 +65,10 @@ class Audiences
                 'other_languages' => ['nullable', 'string', 'max:1000'],
                 'portfolio' => ['required', 'url', 'max:2000'],
                 'social_media' => ['nullable', 'string', 'max:2000'],
-                'main_skills' => ['required', 'string', 'max:3000'],
-                'backup_skills' => ['nullable', 'string', 'max:3000'],
+                'main_skills' => ['required', 'array', 'list', 'min:1', 'max:'.count($skills)],
+                'main_skills.*' => ['bail', 'string', 'distinct', Rule::in($skills)],
+                'backup_skills' => ['sometimes', 'array', 'list', 'max:'.count($skills)],
+                'backup_skills.*' => ['bail', 'string', 'distinct', Rule::in($skills)],
                 'other_skills' => ['nullable', 'string', 'max:3000'],
                 'team_preferences' => ['nullable', 'string', 'max:2000'],
                 'themes' => ['sometimes', 'array', 'max:10'],
@@ -70,7 +77,11 @@ class Audiences
                 'meeting_availability' => ['required', 'string', 'max:2000'],
                 'full_commitment' => ['accepted'],
             ],
-            messages: [],
+            messages: [
+                'main_skills.required' => 'Choose at least one main skill.',
+                'main_skills.*.in' => 'Choose main skills from the list.',
+                'backup_skills.*.in' => 'Choose backup skills from the list.',
+            ],
             secretKey: 'maker_submission_secret',
             legacyTokens: true,
         );

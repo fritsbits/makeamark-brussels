@@ -1,5 +1,7 @@
 # Cascade change log
 
+- 2026-12-02: Implemented Maker postcode and municipality, shared main and backup skill choices, and the Digital concept challenge example in the local change. [December follow-up](build/51-gwen-form-requests.md#approved-follow-up-for-the-december-opening).
+
 - 2026-11-26: Released and enabled application spam protection after owner approval.
   Closed the alternate Forge hostname's forwarded-IP throttle bypass with explicit
   proxy config and two regression tests; 297 PHP tests, 11 JavaScript tests and

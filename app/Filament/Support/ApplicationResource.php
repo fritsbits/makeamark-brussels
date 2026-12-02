@@ -118,6 +118,7 @@ abstract class ApplicationResource extends Resource
             }
 
             $options = match ($key) {
+                'main_skills', 'backup_skills' => Skills::options(),
                 'roles' => VolunteerRoles::options(),
                 'day_parts' => VolunteerRoles::dayParts(),
                 default => [],
@@ -132,6 +133,7 @@ abstract class ApplicationResource extends Resource
                 'youth_brussels_eligibility' => 'Works with young people in Brussels',
                 'organisation_languages' => 'Languages the organisation works in',
                 'languages' => $organisationAnswers ? 'Languages the contact person works in' : 'Languages',
+                'municipality' => 'Municipality / city',
                 'roles' => 'Roles requested',
                 'day_parts' => 'Can be there',
                 'role_notes' => 'Notes for the role',

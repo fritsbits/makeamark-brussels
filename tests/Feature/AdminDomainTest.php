@@ -22,7 +22,7 @@ class AdminDomainTest extends TestCase
 
     public function test_skill_variants_are_canonical_and_unknown_answers_remain_available(): void
     {
-        $this->assertCount(19, Skills::options());
+        $this->assertCount(21, Skills::options());
         $this->assertSame(['art-direction', 'content-development-copywriting', 'front-end-development', 'back-end-development', 'ux-design'], Skills::normalise('Art director, Content development/copywriting; Front end web development; Back end web development; UX; unlisted specialism'));
         $answers = ['main_skills' => 'Art director, photography', 'backup_skills' => 'UX', 'other_skills' => 'Unlisted specialism'];
         $maker = $this->application('makers', ['answers' => $answers]);
