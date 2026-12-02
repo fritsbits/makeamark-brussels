@@ -12,7 +12,7 @@ class MessagingPreviewTest extends TestCase
             ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
             ->assertSee('Volunteer Makers and Brussels social organisations team up')
             ->assertDontSee('How it works')
-            ->assertSee('Venue to be confirmed')
+            ->assertSee('<a href="https://impacthouse.be/">Impact House</a>', false)
             ->assertSee('href="/makers"', false)
             ->assertSee('href="/organisations"', false)
             ->assertSee('Watch the BRUZZ report from the 2023 edition')

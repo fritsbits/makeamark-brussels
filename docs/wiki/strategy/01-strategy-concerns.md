@@ -3,7 +3,7 @@ title: Strategy concerns
 tags: [concerns, strategy]
 sources: ["../discovery/10-discovery.md", "../discovery/01-concerns.md", "../../raw/2026-10-18-airtable-data-model.md", "../../raw/2026-10-18-airtable-forms.md", "10-tone-of-voice.md", "11-voice-copy-review.md", "../../raw/2026-10-18-tone-of-voice-feedback-round-1.md", "../../raw/2026-10-18-notion-make-a-mark-2027.md", "../../raw/2026-10-18-previous-website-copy.md", "12-previous-website-messaging.md", "../../raw/2026-11-05-gwen-form-requests.md"]
 phase: Strategy
-updated: 2026-11-05
+updated: 2026-12-02
 ---
 
 # Strategy concerns
@@ -32,7 +32,7 @@ updated: 2026-11-05
 | --- | --- | --- | --- |
 | D-002 | What needs and journeys do youth-serving organisations and young people have? | Historic local reporting and artifacts inform hypotheses; they are not representative current research. | Validate needs directly with current applicants and young people. [Discovery register](../discovery/01-concerns.md) |
 | D-003 | What outcomes and constraints define success? | Owner selected review-ready applications as the site's candidate measure. | Define review-ready with reviewers, targets, and wider programme outcomes. [Strategy](../../ux/_strategy.md) |
-| D-004 | What is the confirmed venue plan for the 2027 edition? | Owner confirmed the date; venues remain unconfirmed. | Confirm venues when available. [Discovery register](../discovery/01-concerns.md) |
+| D-004 | What is the confirmed venue plan for the 2027 edition? | The owner confirmed Impact House for the homepage. [2027 venue](../discovery/01-concerns.md#2027-venue). | Confirm the evening venue. |
 | D-005 | What data and behavior must the signup model support? | Owner confirmed Airtable will be retired and all its content imported into Laravel; selected the migrated Edition status as public phase source. | Inventory full export; map its existing status values to all three phases; define validation, consent, and retention. [Migration direction](../../raw/2026-10-18-laravel-data-migration-direction.md); [Scope feedback](../../raw/2026-10-18-scope-feedback.md) |
 
 ## Open voice copy choices

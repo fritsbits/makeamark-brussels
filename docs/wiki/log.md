@@ -1,5 +1,7 @@
 # Cascade change log
 
+- 2026-12-02: Added Impact House to the homepage with a link to the venue website. [2027 venue](discovery/01-concerns.md#2027-venue).
+
 - 2026-12-02: Corrected the event to 13 March 2027, updated the public application dates and sharing image, and kept the existing access rules. [December dates](build/50-applications-closed.md#december-dates).
 
 - 2026-12-02: Implemented Maker postcode and municipality, shared main and backup skill choices, and the Digital concept challenge example in the local change. [December follow-up](build/51-gwen-form-requests.md#approved-follow-up-for-the-december-opening).

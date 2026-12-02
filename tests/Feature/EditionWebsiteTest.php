@@ -19,6 +19,8 @@ class EditionWebsiteTest extends TestCase
             ->assertSee('For Makers')
             ->assertSee('Social organisations,')
             ->assertSee('organisations that support young people in Brussels')
+            ->assertSee('<a href="https://impacthouse.be/">Impact House</a>', false)
+            ->assertDontSee('Venue to be confirmed')
             ->assertSee('href="/makers"', false)
             ->assertSee('href="/organisations"', false)
             ->assertDontSee('How it works')

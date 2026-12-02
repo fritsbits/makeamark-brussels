@@ -1,5 +1,7 @@
 # Product knowledge index
 
+The homepage lists Impact House as the [2027 venue](discovery/01-concerns.md#2027-venue) (D-004).
+
 [December dates](build/50-applications-closed.md#december-dates) shows the 13 March 2027 event and the application calendar (B-040).
 
 December application follow-up: [Maker residence, structured skills and the Digital concept example](build/51-gwen-form-requests.md#approved-follow-up-for-the-december-opening) implements the approved part of the 2027 review (B-050).
