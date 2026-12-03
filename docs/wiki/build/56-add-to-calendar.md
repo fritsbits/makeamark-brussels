@@ -12,7 +12,7 @@ sources:
   - "https://support.microsoft.com/en-us/outlook/add-a-calendar-in-outlook-com-or-outlook-on-the-web"
 phase: Build
 updated: 2026-12-04
-status: implemented and verified locally; release and calendar-client checks remain
+status: deployed 2026-12-04; calendar-client device checks remain
 ---
 
 # Add to calendar
@@ -40,6 +40,10 @@ The existing Herd hostname serves another checkout. The local server must use `-
 
 ## Remaining checks
 
-B-052 remains partly resolved until release and device/calendar-client checks. Saving into signed-in Google, Apple or Microsoft accounts is not verified by inspecting URL parameters or downloading a file. The feature is not deployed. Public opening status is unchanged. [Owner scope](../../raw/2026-12-03-add-to-calendar-decision.md), [tests](../../../tests/Feature/EditionCalendarTest.php).
+B-052 remains partly resolved until device/calendar-client checks. Saving into signed-in Google, Apple or Microsoft accounts is not verified by inspecting URL parameters or downloading a file. Public opening status is unchanged. [Owner scope](../../raw/2026-12-03-add-to-calendar-decision.md), [tests](../../../tests/Feature/EditionCalendarTest.php).
 
 Imported events are copies: they do not automatically receive later changes. Final details need to be communicated in selection emails. A subscription or invitation workflow would be a separate requirement. [Microsoft’s import/subscription distinction](https://support.microsoft.com/en-us/outlook/add-a-calendar-in-outlook-com-or-outlook-on-the-web).
+
+## Release
+
+A push to `main` on 4 December 2026 released commit `719e299` through Forge, together with the form validation hardening. Production serves `/calendar/2027.ics` as `text/calendar` with 13 March 2027, an exclusive end of 14 March and Impact House as location. On the public volunteer form, the dropdown opens with four links at 1440px and 390px, without browser errors. Maker and organisation forms remain closed to the public and show no calendar action. Production checks were run from this workspace on 4 December 2026.

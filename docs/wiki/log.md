@@ -1,5 +1,7 @@
 # Cascade change log
 
+- 2026-12-04: Released the calendar action and the form validation hardening to production through a Forge push. The `.ics` download and the volunteer form dropdown work in production. [Release](build/56-add-to-calendar.md#release), B-052.
+
 - 2026-12-04: Removed three duplications from the calendar action after review. The maker and volunteer forms no longer repeat the date below the availability checkbox. The plain `.ics` link now only appears without JavaScript. Apple and other calendars share one menu and email link. All 310 PHP tests and the running-browser check pass locally. [Decision and delivery](build/56-add-to-calendar.md), B-052.
 
 - 2026-12-03: Implemented and locally verified the selected optional calendar action in all audience forms, receipts and receipt emails. Native provider links and a year-specific `.ics` download share the same all-day event. Maker and volunteer checkboxes now ask about availability. All 310 PHP tests, 11 JavaScript tests, build, Pint and independent review pass. Running desktop/mobile checks cover keyboard navigation, download, a real local receipt and no-JavaScript fallback. No deployment or public opening change. [Decision and delivery](build/56-add-to-calendar.md), [verification](../raw/2026-12-03-calendar-verification.json), B-052.
