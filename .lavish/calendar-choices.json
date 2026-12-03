@@ -1,0 +1,13 @@
+{
+  "source": "User choices submitted through Lavish, then review ended by the user",
+  "date": "2026-12-02",
+  "placements": ["application", "application receipt", "receipt email"],
+  "public_page_placement": false,
+  "checkbox": "I'm available on Saturday 13 March 2027.",
+  "calendar_action_optional": true,
+  "event_format": "all-day save-the-date placeholder",
+  "event_date": "2027-03-13",
+  "implementation": "native provider links and hosted .ics file",
+  "notes": null,
+  "product_implementation_requested": false
+}

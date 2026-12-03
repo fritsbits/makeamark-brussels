@@ -6,6 +6,7 @@ use App\Http\Controllers\ApplicationPageController;
 use App\Http\Controllers\ApplicationSubmissionController;
 use App\Http\Controllers\AudiencePageController;
 use App\Http\Controllers\CaseStudyPreviewController;
+use App\Http\Controllers\EditionCalendarController;
 use App\Http\Controllers\HomepageController;
 use App\Http\Controllers\MessagingPreviewController;
 use App\Http\Controllers\PrivacyNoticeController;
@@ -35,6 +36,7 @@ if (app()->environment('local', 'testing')) {
 }
 
 Route::get('/', HomepageController::class)->name('home');
+Route::get('/calendar/{year}.ics', EditionCalendarController::class)->where('year', '[0-9]{4}')->name('edition.calendar');
 Route::get('/privacy', PrivacyNoticeController::class)->name('privacy');
 Route::get('/case-studies/solumob', CaseStudyPreviewController::class)->name('case-studies.solumob');
 Route::get('/case-studies/solumob/media/{image}', [CaseStudyPreviewController::class, 'media'])->name('case-studies.solumob.media');

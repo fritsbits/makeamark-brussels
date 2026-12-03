@@ -14,6 +14,20 @@
 @theme { --font-sans: "Plus Jakarta Sans", system-ui, sans-serif; }
 
 @layer components {
+  .edition-calendar { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding-block: 12px; min-width: 0; }
+  .edition-calendar__copy, .edition-calendar__actions { min-width: 0; }
+  .edition-calendar__copy { display: grid; gap: 4px; }
+  .edition-calendar__copy > * { margin: 0; }
+  .edition-calendar .edition-calendar__date { color: var(--ink); font-size: var(--fs-body); font-weight: 600; }
+  .edition-calendar .edition-calendar__hint { color: var(--ink-brown); font-size: var(--fs-body); font-weight: 300; line-height: 1.5; }
+  .edition-calendar__actions { display: grid; justify-items: start; gap: 8px; }
+  .edition-calendar .edition-calendar__button { color: var(--ink); background: var(--cream-light); border: 1px solid var(--cream-rule); border-radius: 999px; min-height: 44px; padding-inline: 18px; font-size: var(--fs-body); }
+  .edition-calendar__fallback { color: var(--ink-brown); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .edition-calendar__fallback:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  .edition-calendar__menu { background: var(--cream-light); border: 1px solid var(--cream-rule); color: var(--ink); max-width: calc(100vw - 32px); }
+  .edition-calendar__menu [data-flux-menu-item] { color: var(--ink); font: 400 var(--fs-body)/1.5 var(--font-body); min-height: 44px; }
+  .edition-calendar__menu [data-flux-menu-item][data-active] { background: var(--cream-inset); }
+  .application-receipt .edition-calendar { border-top: 1px solid var(--cream-rule); margin-top: 24px; padding-top: 24px; }
   /* Case-study patterns share the approved public palette and type roles. */
   .case-study { --case-gap: clamp(28px, 5vw, 72px); }
   .case-study [data-flux-text] { color: inherit; }

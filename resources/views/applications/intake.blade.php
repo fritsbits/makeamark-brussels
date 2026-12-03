@@ -34,6 +34,7 @@
                 </dl>
             </section>
         @endif
+            <x-edition-calendar :edition="$edition" :site="$site" />
             <div class="application-receipt__delivery">
                 @if ($emailSent)
                     <flux:text>A receipt email has been sent to the address you provided.</flux:text>

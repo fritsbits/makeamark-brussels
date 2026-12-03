@@ -1,5 +1,7 @@
 # Product knowledge index
 
+Calendar saving: [optional save-the-date action](build/56-add-to-calendar.md) implements the owner's chosen application, receipt and email placements using native links and a year-specific calendar download. B-052 tracks release and calendar-client checks.
+
 The homepage lists Impact House as the [2027 venue](discovery/01-concerns.md#2027-venue) (D-004).
 
 [December dates](build/50-applications-closed.md#december-dates) shows the 13 March 2027 event and the application calendar (B-040).

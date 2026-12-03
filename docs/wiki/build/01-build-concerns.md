@@ -2,6 +2,7 @@
 title: Build concerns
 tags: [concerns, build, website]
 sources:
+  - "56-add-to-calendar.md"
   - "55-form-validation-hardening.md"
   - "54-application-spam-protection.md"
   - "../../raw/2026-11-26-application-spam-request.md"
@@ -120,10 +121,11 @@ Local [admin test records](31-admin-workspace.md#local-test-data) are fictional;
 B-004 remains open for the actual Airtable migration. Real account setup in
 B-009 is unchanged.
 
-**Status:** 4 Open · 14 Partly · 33 Closed
+**Status:** 3 Open · 17 Partly · 34 Closed
 
 | ID | Concern | Why it remains open | Next step |
 | --- | --- | --- | --- |
+| B-052 | Partly resolved: how can applicants conveniently save the event to their calendar? | Owner selected native links and an all-day placeholder in applications, receipts and receipt emails, with availability wording. Implemented and verified in the local running app; automated checks and independent review pass. [Decision and delivery](56-add-to-calendar.md). | Release and check saving in actual Google, Apple and Microsoft calendars on target devices. |
 | B-051 | Closed: why do applicants get errors in waves, in browser wording, with overlapping messages? | Implemented all fifteen findings H-01 to H-15 as one shared validator, server-owned messages, one summary above the send button and the `--error` colour. Verified locally on all three forms at 1280px and 390px. The 3 December follow-up fixes stale conditional errors in the volunteer summary; its browser regression passes at both widths. [Hardening record](55-form-validation-hardening.md#conditional-error-summary-follow-up). | Watch the live forms after release. Screen reader output is not yet checked. |
 | B-050 | Partly resolved: how should 2027 Maker applications collect residence and structured skills, and how should organisations see the Digital concept example? | Implemented the approved review decisions D1/D2 and the D5 wording with no new schema. [December follow-up](51-gwen-form-requests.md#approved-follow-up-for-the-december-opening). | Check the exact skill labels against Gwen's screenshot and verify the release in the running product. |
 | B-049 | Partly resolved: how do we stop automated application spam without losing legitimate submissions? | Protection is deployed and enabled. A real volunteer application and receipt delivery passed; unverified requests were rejected with answers preserved. The alternate Forge hostname's forwarded-IP throttle bypass is fixed. Initial aggregates show other traffic rejected by the honeypot and only the marked test saved since activation. [Production rollout](evidence/application-spam-production-rollout.md); [design](54-application-spam-protection.md). | Review 48-hour aggregates after 2026-11-28 18:35 UTC; an identical live POST replay remains unverified, with automated replay coverage passing. Keep historical cleanup separate. |

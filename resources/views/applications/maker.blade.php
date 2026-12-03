@@ -51,7 +51,8 @@
         @if (filled($edition['planningMeetings'] ?? null))
             <flux:text class="application-form__hint">Planning meetings: {{ $edition['planningMeetings'] }}</flux:text>
         @endif
-        <x-application.checkbox name="date_confirmed" id="date_confirmed" required :checked="in_array(old('date_confirmed'), ['1', 1, true], true)">I have {{ $edition['dates'] }} in my calendar.</x-application.checkbox>
+        <x-application.checkbox name="date_confirmed" id="date_confirmed" required :checked="in_array(old('date_confirmed'), ['1', 1, true], true)">I’m available on {{ $edition['dates'] }}.</x-application.checkbox>
+        <x-edition-calendar :edition="$edition" :site="$site" :show-date="false" />
         <x-application.field name="meeting_availability" label="When could you join a planning meeting before the event?" rows="3" required maxlength="2000" />
         <x-application.checkbox name="full_commitment" id="full_commitment" required :checked="in_array(old('full_commitment'), ['1', 1, true], true)">If selected, I can take part for the full event and join a planning meeting.</x-application.checkbox>
     </fieldset>

@@ -485,6 +485,18 @@
         ],
         "createdAt": "2026-11-26T15:14:16.845Z",
         "reason": "Agent: Filament default admin font from vendor/filament/filament; DESIGN.md scopes the branded type system to public pages and preserves admin typography."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "shoulders",
+        "createdAt": "2026-12-02T07:37:36.666Z",
+        "reason": "Agent verified existing project font Big Shoulders Display in resources/css/fonts.css and app.css; artifact aliases it as Shoulders to match the site."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "jakarta",
+        "createdAt": "2026-12-02T07:37:36.723Z",
+        "reason": "Agent verified existing project font Plus Jakarta Sans in resources/css/fonts.css; artifact aliases it as Jakarta to match the site."
       }
     ]
   }

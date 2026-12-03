@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Support\EditionCalendar;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -25,6 +26,8 @@ class ApplicationReceived extends Mailable
 
     public function content(): Content
     {
-        return new Content(view: 'emails.application-received');
+        return new Content(view: 'emails.application-received', with: [
+            'calendar' => EditionCalendar::forYear($this->editionYear),
+        ]);
     }
 }

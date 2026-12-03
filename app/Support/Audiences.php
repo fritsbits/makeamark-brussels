@@ -117,7 +117,7 @@ class Audiences
                 'dutch.in' => 'Choose a Dutch level from the list.',
                 'english.in' => 'Choose an English level from the list.',
                 'french.in' => 'Choose a French level from the list.',
-                'date_confirmed.accepted' => 'Tick this once the event date is in your calendar.',
+                'date_confirmed.accepted' => 'Please confirm you are available on the event date.',
                 'meeting_availability.required' => 'Tell us when you could join a planning meeting, even roughly.',
                 'full_commitment.accepted' => 'Tick this if you can take part for the full event and join a planning meeting.',
             ],
@@ -244,7 +244,7 @@ class Audiences
                 'languages.min' => 'Choose at least one language you can post in.',
                 'day_parts.required' => 'Choose when you can be there: daytime, evening or both.',
                 'day_parts.min' => 'Choose when you can be there: daytime, evening or both.',
-                'date_confirmed.accepted' => 'Tick this once the event date is in your calendar.',
+                'date_confirmed.accepted' => 'Please confirm you are available on the event date.',
             ],
             attributes: [
                 'name' => 'name', 'email' => 'email address', 'phone' => 'mobile number', 'portfolio' => 'examples of your work',

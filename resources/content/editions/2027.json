@@ -5,6 +5,10 @@
   "dates": "Saturday 13 March 2027",
   "startDate": "2027-03-13",
   "endDate": "2027-03-13",
+  "calendar": {
+    "title": "Make a Mark Brussels 2027 · save the date",
+    "location": "Impact House, Brussels"
+  },
   "applicationOpeningDate": "2026-12-05",
   "applicationDeadline": "2027-01-24",
   "planningMeetings": "week of 15–19 February 2027 (after 18:00)",

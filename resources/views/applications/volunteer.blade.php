@@ -18,7 +18,8 @@
 
     <fieldset class="application-form__group">
         <legend>Availability</legend>
-        <x-application.checkbox name="date_confirmed" id="date_confirmed" required :checked="in_array(old('date_confirmed'), ['1', 1, true], true)">I have {{ $edition['dates'] }} in my calendar.</x-application.checkbox>
+        <x-application.checkbox name="date_confirmed" id="date_confirmed" required :checked="in_array(old('date_confirmed'), ['1', 1, true], true)">I’m available on {{ $edition['dates'] }}.</x-application.checkbox>
+        <x-edition-calendar :edition="$edition" :site="$site" :show-date="false" />
         <x-application.choice-group name="day_parts" prefix="day-part" label="When can you be there?" hint="Choose one or both." :options="\App\Support\VolunteerRoles::dayParts()" />
     </fieldset>
 </x-application.form>

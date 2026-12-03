@@ -73,7 +73,7 @@ class EditionWebsiteTest extends TestCase
 
     public function test_the_maker_date_confirmation_uses_the_edition_dates(): void
     {
-        $this->withoutVite()->get('/makers')->assertOk()->assertSee('I have Saturday 13 March 2027 in my calendar.');
+        $this->withoutVite()->get('/makers')->assertOk()->assertSee('I’m available on Saturday 13 March 2027.');
     }
 
     public function test_maker_is_capitalised_in_rendered_public_pages(): void

@@ -2,6 +2,7 @@
 title: Build plan
 tags: [plan, build, website]
 sources:
+  - "56-add-to-calendar.md"
   - "54-application-spam-protection.md"
   - "../../raw/2026-11-26-application-spam-request.md"
   - "50-applications-closed.md"
@@ -86,11 +87,15 @@ sources:
   - "../../raw/2026-10-19-maker-form-copy-request.md"
   - "../../raw/2026-10-19-organisation-page-parity-selection.md"
 phase: Build
-updated: 2026-11-26
+updated: 2026-12-03
 status: implementation underway; 2027 applications closed (preparing), privacy notice implemented, provider configuration remains
 ---
 
 # Build plan
+
+## Add to calendar
+
+Implement the owner's selected application, receipt and email placements with native calendar links and an all-day `.ics` download. Availability remains required; saving is optional. [Decision and delivery](56-add-to-calendar.md) records the implementation, verification and remaining release/device checks under B-052.
 
 ## Application spam protection
 

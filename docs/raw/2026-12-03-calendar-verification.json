@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-03",
+  "scope": "Local worktree verification; no production deployment",
+  "php": {"command": "composer test", "result": "passed", "tests": 310, "assertions": 2558},
+  "javascript": {"command": "node --test tests/js/*.test.*", "result": "passed", "tests": 11},
+  "format": {"command": "vendor/bin/pint --dirty --test", "result": "passed"},
+  "build": {"command": "npm run build", "result": "passed"},
+  "diff_check": {"command": "git diff --check", "result": "passed"},
+  "browser": {
+    "command": "node scripts/calendar-browser.cjs (isolated SQLite database and log mailer)",
+    "url": "http://127.0.0.1:8127",
+    "result": "passed",
+    "checks": ["three application forms", "public closed state preserved", "keyboard menu navigation and focus return", "no accidental submission or availability change", "390px mobile layout and menu bounds", "actual ICS download", "real local volunteer receipt", "receipt email render", "no-JavaScript fallback", "no browser errors"],
+    "screenshots": ["/tmp/makeamark-calendar-check/maker-calendar-desktop.png", "/tmp/makeamark-calendar-check/maker-calendar-mobile.png"],
+    "synthetic_submission": "Deleted after verification; no external email sent"
+  },
+  "download_http": {"status": 200, "content_type": "text/calendar; charset=UTF-8"},
+  "independent_review": {"role": "security-reviewer", "verdict": "PASS", "material_findings": 0},
+  "remaining": ["Actual save in signed-in Google, Apple and Microsoft accounts", "Physical iPhone and Android client handoffs", "Production deployment and smoke check"],
+  "setup_notes": ["Restored dependencies from unchanged lockfiles", "Initial baseline failures were caused by a missing Vite manifest; final full suite passes after build", "Artisan serve requires --no-reload to preserve command-scoped environment overrides", "Dependency audit reports an existing transitive ws advisory; no dependencies were added or updated"]
+}
