@@ -24,7 +24,7 @@ class ApplicationFlowTest extends TestCase
 
             $response = $this->withCookie(config('session.cookie'), session()->getId())
                 ->withoutVite()->get('/'.$audience)->assertOk()
-                ->assertSee('Some details need your attention.')
+                ->assertSee('a look before you send')
                 ->assertSee('value="invalid"', false);
 
             if ($audience === 'makers') {

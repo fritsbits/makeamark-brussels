@@ -152,7 +152,7 @@ class VolunteerApplicationTest extends TestCase
     {
         $this->post('/volunteers/apply', [...$this->answers(), ...$changes])
             ->assertRedirect('/volunteers#application')->assertSessionHasErrors($error);
-        $this->get('/volunteers')->assertOk()->assertSee('Some details need your attention.');
+        $this->get('/volunteers')->assertOk()->assertSee('a look before you send');
         $this->assertDatabaseCount('applications', 0);
     }
 

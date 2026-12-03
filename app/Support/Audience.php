@@ -12,7 +12,9 @@ final readonly class Audience
      * @param  list<string>  $checkboxes
      * @param  array<string, int>  $lists  List fields and their item limits.
      * @param  Closure(array): array  $rules  Validation rules for the submitted input.
-     * @param  array<string, string>  $messages
+     * @param  array<string, string>  $messages  Every message the applicant can meet, keyed field.rule; the browser renders the same text.
+     * @param  array<string, string>  $attributes  Human field names for any wording that still mentions one.
+     * @param  list<string>  $urlFields  Fields that accept a bare domain and get https:// added.
      */
     public function __construct(
         public string $slug,
@@ -30,7 +32,27 @@ final readonly class Audience
         public string $secretKey,
         public bool $followsEditionStatus = true,
         public bool $legacyTokens = false,
+        public array $attributes = [],
+        public array $urlFields = [],
     ) {}
+
+    /** The wording for one rule on one field, or null when the field has no such rule. */
+    public function message(string $field, string $rule): ?string
+    {
+        return $this->messages[$field.'.'.$rule] ?? null;
+    }
+
+    /** Trim and complete lenient answers before validation, so the stored value is the one that was checked. */
+    public function prepare(array $input): array
+    {
+        foreach ($this->urlFields as $field) {
+            if (is_string($input[$field] ?? null)) {
+                $input[$field] = ApplicationForm::normaliseUrl($input[$field]);
+            }
+        }
+
+        return $input;
+    }
 
     public function rules(array $input): array
     {

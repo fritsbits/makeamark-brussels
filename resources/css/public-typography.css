@@ -67,14 +67,14 @@
   .public-site :is(.application-form__field, .application-form__label, [data-flux-label]) { font-size: var(--reading-size); font-weight: 600; }
   .public-site .application-form :is(input, select, textarea) { font-size: var(--reading-size); font-weight: 400; }
   .public-site .application-form__checks label, .public-site .application-form__check { font-weight: 400; }
-  .public-site :is(.application-form__hint, .application-form__required, .application__privacy-note, .application__hint) {
+  .public-site :is(.application-form__hint, .application-form__required, .application-form__key, .application-form__draft-note, .application__privacy-note, .application__hint) {
     color: var(--ink-brown);
     font-size: var(--reading-size);
     font-weight: 300;
     line-height: 1.6;
   }
-  .public-site :is(.application-form__error, .application-form__client-error, [data-flux-error]) {
-    color: var(--ink);
+  .public-site :is(.application-form__error, [data-flux-error]) {
+    color: var(--error);
     font-size: var(--reading-size);
     font-weight: 400;
     line-height: 1.6;

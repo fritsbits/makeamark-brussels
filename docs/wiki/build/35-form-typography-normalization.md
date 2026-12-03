@@ -9,10 +9,12 @@ sources:
   - "../../../DESIGN.md"
 phase: Build
 updated: 2026-10-19
-status: implemented and verified
+status: implemented and verified; error colour superseded by 55
 ---
 
 # Audience form typography normalization
+
+> Update 2026-12-02: validation errors are no longer Ink. They use the `--error` token with an icon, as decided in [form validation hardening](55-form-validation-hardening.md). The rest of this page stands.
 
 The owner asked to reduce form type-size variation, follow the established hero
 and reading-text treatment, and use brown for secondary copy at the same size

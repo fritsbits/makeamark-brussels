@@ -49,7 +49,8 @@ class ApplicationSubmissionController extends Controller
 
             return ApplicationForm::recover($request, $audience, $exception->errors()['submission'][0]);
         }
-        $validator = Validator::make($request->all(), $definition->rules($request->all()), $definition->messages);
+        $request->merge($definition->prepare($request->all()));
+        $validator = Validator::make($request->all(), $definition->rules($request->all()), $definition->messages, $definition->attributes);
 
         if ($validator->fails()) {
             if (! $request->expectsJson()) {

@@ -2,7 +2,7 @@
     @include('applications.privacy-note')
 @endunless
 @if ($submitted)
-    <div class="application-receipt">
+    <div class="application-receipt" data-draft-clear="application-draft:{{ $definition->slug }}">
         <div class="application-receipt__celebration">
             <span class="application-receipt__stamp" aria-hidden="true"><flux:icon.check class="application-receipt__check" /></span>
             <flux:heading level="2" id="application-heading" class="h-display application-receipt__title">Application received.</flux:heading>

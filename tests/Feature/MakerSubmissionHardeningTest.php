@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Content\Homepage;
 use App\Mail\ApplicationReceived;
 use App\Models\Application;
+use App\Models\User;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
@@ -43,7 +44,7 @@ class MakerSubmissionHardeningTest extends TestCase
     {
         $answers = array_replace($this->answers(), $changes);
         $this->post('/makers/apply', $answers)->assertRedirect('/makers#application')->assertSessionHasErrors($error);
-        $this->get('/makers')->assertOk()->assertSee('Some details need your attention.');
+        $this->get('/makers')->assertOk()->assertSee('a look before you send');
         $this->assertDatabaseCount('applications', 0);
     }
 
@@ -71,7 +72,7 @@ class MakerSubmissionHardeningTest extends TestCase
         $this->assertSame(['graphic-design', 'media-online'], Application::latest('id')->firstOrFail()->backup_skills);
         $this->assertDatabaseCount('applications', 2);
 
-        $this->actingAs(\App\Models\User::factory()->create(['is_admin' => true]))
+        $this->actingAs(User::factory()->create(['is_admin' => true]))
             ->get('/admin/makers/'.$first->id.'/edit')
             ->assertOk()
             ->assertSee('00100')

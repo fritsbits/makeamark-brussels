@@ -29,6 +29,29 @@ class Audiences
         return self::all()[$slug] ?? throw new InvalidArgumentException("Unknown audience [{$slug}].");
     }
 
+    /** Fallbacks so no rule ever surfaces Laravel's default wording with a raw field name. */
+    private static function commonMessages(): array
+    {
+        return [
+            'required' => 'This answer is needed before you can send.',
+            'accepted' => 'Tick this box to continue.',
+            'string' => 'Check this answer and try again.',
+            'array' => 'Choose from the options shown.',
+            'list' => 'Choose from the options shown.',
+            'distinct' => 'Choose each option only once.',
+            'in' => 'Choose from the options shown.',
+            'email' => 'That email looks incomplete. Check it has a name, an @ and a domain, like sam@example.com.',
+            'url' => 'Add the platform too, like instagram.com/yourname, or a website address.',
+            'regex' => 'That number looks too short. Add at least 8 digits, with the country code if it is not Belgian, like +32 470 12 34 56.',
+            'max' => 'Keep this answer under :max characters.',
+            'min' => 'Choose at least :min option.',
+            'email.email' => 'That email looks incomplete. Check it has a name, an @ and a domain, like sam@example.com.',
+            'phone.regex' => 'That number looks too short. Add at least 8 digits, with the country code if it is not Belgian, like +32 470 12 34 56.',
+            'portfolio.url' => 'Add the platform too, like instagram.com/yourname, or a website address.',
+            'website.url' => 'Add the platform too, like instagram.com/yourname, or a website address.',
+        ];
+    }
+
     private static function makers(): Audience
     {
         $skills = array_keys(Skills::options());
@@ -54,7 +77,7 @@ class Audiences
             rules: fn (array $input): array => [
                 'email' => ['required', 'email:rfc', 'max:255'],
                 'name' => ['required', 'string', 'max:255', new NoLinksInPersonName],
-                'phone' => ['required', 'string', 'max:80'],
+                'phone' => ['required', 'string', 'max:80', 'regex:/^(?:\D*\d){8}/'],
                 'postal_code' => ['required', 'string', 'max:20'],
                 'municipality' => ['required', 'string', 'max:120'],
                 'motivation' => ['required', 'string', 'max:5000'],
@@ -63,7 +86,7 @@ class Audiences
                 'english' => ['nullable', Rule::in(['1', '2', '3', '4', '5'])],
                 'french' => ['nullable', Rule::in(['1', '2', '3', '4', '5'])],
                 'other_languages' => ['nullable', 'string', 'max:1000'],
-                'portfolio' => ['required', 'url', 'max:2000'],
+                'portfolio' => ['required', 'url:http,https', 'max:2000'],
                 'social_media' => ['nullable', 'string', 'max:2000'],
                 'main_skills' => ['required', 'array', 'list', 'min:1', 'max:'.count($skills)],
                 'main_skills.*' => ['bail', 'string', 'distinct', Rule::in($skills)],
@@ -78,10 +101,32 @@ class Audiences
                 'full_commitment' => ['accepted'],
             ],
             messages: [
+                ...self::commonMessages(),
+                'name.required' => 'Tell us your name.',
+                'name.max' => 'Keep your name under :max characters.',
+                'email.required' => 'Add your email address.',
+                'phone.required' => 'Add a mobile number we can reach you on.',
+                'postal_code.required' => 'Add your postal code.',
+                'municipality.required' => 'Tell us which municipality or city you live in.',
+                'motivation.required' => 'Tell us why you would like to take part.',
+                'portfolio.required' => 'Add a link to your portfolio or examples of your work.',
                 'main_skills.required' => 'Choose at least one main skill.',
+                'main_skills.min' => 'Choose at least one main skill.',
                 'main_skills.*.in' => 'Choose main skills from the list.',
                 'backup_skills.*.in' => 'Choose backup skills from the list.',
+                'dutch.in' => 'Choose a Dutch level from the list.',
+                'english.in' => 'Choose an English level from the list.',
+                'french.in' => 'Choose a French level from the list.',
+                'date_confirmed.accepted' => 'Tick this once the event date is in your calendar.',
+                'meeting_availability.required' => 'Tell us when you could join a planning meeting, even roughly.',
+                'full_commitment.accepted' => 'Tick this if you can take part for the full event and join a planning meeting.',
             ],
+            attributes: [
+                'name' => 'name', 'email' => 'email address', 'phone' => 'mobile number', 'postal_code' => 'postal code',
+                'municipality' => 'municipality', 'motivation' => 'motivation', 'portfolio' => 'portfolio',
+                'meeting_availability' => 'planning meeting availability',
+            ],
+            urlFields: ['portfolio'],
             secretKey: 'maker_submission_secret',
             legacyTokens: true,
         );
@@ -110,10 +155,10 @@ class Audiences
                 'youth_brussels_eligibility' => ['accepted'],
                 'mission' => ['required', 'string', 'max:5000'],
                 'social_media' => ['nullable', 'string', 'max:2000'],
-                'website' => ['nullable', 'url', 'max:2000'],
+                'website' => ['nullable', 'url:http,https', 'max:2000'],
                 'challenge' => ['required', 'string', 'max:5000'],
                 'contact_name' => ['required', 'string', 'max:255', new NoLinksInPersonName],
-                'phone' => ['required', 'string', 'max:80'],
+                'phone' => ['required', 'string', 'max:80', 'regex:/^(?:\D*\d){8}/'],
                 'themes' => ['sometimes', 'array', 'max:10'],
                 'themes.*' => ['string', 'distinct', Rule::in(Themes::all())],
                 'organisation_languages' => ['required', 'array', 'min:1', 'max:3'],
@@ -126,10 +171,30 @@ class Audiences
                 'evening_presentation' => ['accepted'],
             ],
             messages: [
+                ...self::commonMessages(),
+                'organisation_name.required' => 'Tell us your organisation’s name.',
+                'organisation_name.max' => 'Keep the organisation name under :max characters.',
+                'youth_brussels_eligibility.accepted' => 'Make a Mark is for organisations that work with young people in Brussels. Tick this if that’s you.',
+                'mission.required' => 'Tell us what your organisation’s mission is.',
+                'challenge.required' => 'Tell us what you would like Makers to help you work on.',
+                'contact_name.required' => 'Tell us who we should contact.',
+                'contact_name.max' => 'Keep the contact name under :max characters.',
+                'email.required' => 'Add an email address we can reach you on.',
+                'phone.required' => 'Add a phone number we can reach you on.',
                 'organisation_languages.required' => 'Choose at least one language your organisation works in.',
+                'organisation_languages.min' => 'Choose at least one language your organisation works in.',
                 'languages.required' => 'Choose at least one language your contact person can work in.',
-                'youth_brussels_eligibility.accepted' => 'Please confirm that your organisation works with young people in Brussels.',
+                'languages.min' => 'Choose at least one language your contact person can work in.',
+                'assets_ready.accepted' => 'Tick this if you can give Makers the information and materials they need.',
+                'planning_meeting.accepted' => 'Tick this if you can join a planning meeting.',
+                'feedback_session.accepted' => 'Tick this if you can take part in a feedback session during the make-a-thon.',
+                'evening_presentation.accepted' => 'Tick this if you can present the work in the evening.',
             ],
+            attributes: [
+                'organisation_name' => 'organisation name', 'email' => 'email address', 'phone' => 'phone number',
+                'contact_name' => 'contact name', 'website' => 'website', 'mission' => 'mission', 'challenge' => 'challenge',
+            ],
+            urlFields: ['website'],
             secretKey: 'organisation_submission_secret',
         );
     }
@@ -154,10 +219,10 @@ class Audiences
                 return [
                     'email' => ['required', 'email:rfc', 'max:255'],
                     'name' => ['required', 'string', 'max:255', new NoLinksInPersonName],
-                    'phone' => ['required', 'string', 'max:80'],
+                    'phone' => ['required', 'string', 'max:80', 'regex:/^(?:\D*\d){8}/'],
                     'roles' => ['required', 'array', 'min:1', 'max:3'],
                     'roles.*' => ['string', 'distinct', Rule::in(array_keys(VolunteerRoles::options()))],
-                    'portfolio' => ['required', 'url', 'max:2000'],
+                    'portfolio' => ['required', 'url:http,https', 'max:2000'],
                     'role_notes' => ['nullable', 'string', 'max:2000'],
                     'languages' => [Rule::excludeIf(! $posts), 'required', 'array', 'min:1', 'max:3'],
                     'languages.*' => [Rule::excludeIf(! $posts), 'string', 'distinct', Rule::in(['English', 'Dutch', 'French'])],
@@ -167,11 +232,25 @@ class Audiences
                 ];
             },
             messages: [
+                ...self::commonMessages(),
+                'name.required' => 'Tell us your name.',
+                'name.max' => 'Keep your name under :max characters.',
+                'email.required' => 'Add your email address.',
+                'phone.required' => 'Add a mobile number we can reach you on.',
                 'roles.required' => 'Choose at least one role.',
+                'roles.min' => 'Choose at least one role.',
+                'portfolio.required' => 'Add a link to examples of your work, like instagram.com/yourname or a website.',
                 'languages.required' => 'Choose at least one language you can post in.',
-                'day_parts.required' => 'Choose when you can be there.',
-                'date_confirmed.accepted' => 'Please confirm you have the date in your calendar.',
+                'languages.min' => 'Choose at least one language you can post in.',
+                'day_parts.required' => 'Choose when you can be there: daytime, evening or both.',
+                'day_parts.min' => 'Choose when you can be there: daytime, evening or both.',
+                'date_confirmed.accepted' => 'Tick this once the event date is in your calendar.',
             ],
+            attributes: [
+                'name' => 'name', 'email' => 'email address', 'phone' => 'mobile number', 'portfolio' => 'examples of your work',
+                'role_notes' => 'notes',
+            ],
+            urlFields: ['portfolio'],
             secretKey: 'volunteer_submission_secret',
             followsEditionStatus: false,
         );

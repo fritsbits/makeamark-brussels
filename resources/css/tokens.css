@@ -7,6 +7,8 @@
   --cream-rule: #DFC3A3;
   --red: #C33F40;
   --red-2: #D14B4C;
+  /* Error text and borders: AA on cream (5.50), cream-light (6.50) and cream-inset (4.89); brand red is not. */
+  --error: #A3302F;
   --red-surface: var(--red-2);
   --ink: #29231D;
   --ink-brown: #6B5645;

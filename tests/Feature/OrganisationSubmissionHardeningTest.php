@@ -39,7 +39,7 @@ class OrganisationSubmissionHardeningTest extends TestCase
         $answers['extra_secret'] = 'do not flash';
         $this->post('/organisations/apply', $answers)->assertRedirect('/organisations#application')
             ->assertSessionHasErrors($error)->assertSessionMissing('_old_input.extra_secret');
-        $this->get('/organisations')->assertOk()->assertSee('Some details need your attention.');
+        $this->get('/organisations')->assertOk()->assertSee('a look before you send');
         $this->assertDatabaseCount('applications', 0);
     }
 
@@ -70,7 +70,7 @@ class OrganisationSubmissionHardeningTest extends TestCase
 
         $this->assertDatabaseCount('applications', 0);
         $this->get('/organisations')->assertOk()
-            ->assertSee('Please confirm that your organisation works with young people in Brussels.');
+            ->assertSee('Make a Mark is for organisations that work with young people in Brussels.');
     }
 
     public function test_an_unchecked_youth_confirmation_is_rejected(): void

@@ -6,6 +6,9 @@ The homepage lists Impact House as the [2027 venue](discovery/01-concerns.md#202
 
 December application follow-up: [Maker residence, structured skills and the Digital concept example](build/51-gwen-form-requests.md#approved-follow-up-for-the-december-opening) implements the approved part of the 2027 review (B-050).
 
+Application forms: [validation hardening](build/55-form-validation-hardening.md) gives all three forms one validator, one message source, one summary above the send button and a new error colour (B-051).
+The [conditional summary fix](build/55-form-validation-hardening.md#conditional-error-summary-follow-up) removes the language error immediately when a volunteer deselects social media.
+
 Application spam: [protection and implementation record](build/54-application-spam-protection.md)
 covers a honeypot, signed minimum fill time, Cloudflare Turnstile and narrow
 name-field checks across all three audiences. The owner requested all three
@@ -202,7 +205,8 @@ Visual refinement: [Global Make a Mark design review](build/12-global-design-rev
 | [Audience-page lead copy request](../raw/2026-10-19-audience-lead-copy-request.md) | Owner requested a less repetitive maker lead and the same treatment for organisations. | Source capture | Build |
 | [Maker hero lead](build/27-maker-hero-lead.md) | Paper Cream introduction grouped with its action below the date; seven widths verified. | Implementation | Build |
 | [Warm ink and commitment lead](build/34-warm-ink-and-commitment-lead.md) | Cream-tinted shared ink and larger dark-brown commitment lead; verified on desktop and mobile. | Implementation | Build |
-| [Audience form typography](build/35-form-typography-normalization.md) | Shared 17px form reading roles, lighter 300-weight brown secondary copy, primary-ink errors; verified desktop/mobile. | Implementation | Build |
+| [Audience form typography](build/35-form-typography-normalization.md) | Shared 17px form reading roles, lighter 300-weight brown secondary copy; errors now use the `--error` token (see 55); verified desktop/mobile. | Implementation | Build |
+| [Form validation hardening](build/55-form-validation-hardening.md) | Fifteen findings H-01 to H-15: shared validator, server-owned messages, summary above send, error colour, link leniency, counters, drafts, phone check. | Decision and implementation | Build |
 | [Maker application copy and hierarchy](build/36-maker-form-copy.md) | Removed maker payment FAQ and required-fields footer, added a larger lead and concise privacy/language copy. | Copy and implementation | Build |
 | [Organisation page parity](build/38-organisation-page-parity.md) | Applies the selected Makers hero/date and lead treatments, removes the payment FAQ and required-fields footer, and preserves required field markers; verified desktop/mobile. | Implementation | Build |
 | [Organisation page parity selection](../raw/2026-10-19-organisation-page-parity-selection.md) | Owner selected all five proposed updates and confirmed the payment FAQ removal. | Source capture | Build |

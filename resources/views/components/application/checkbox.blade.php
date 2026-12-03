@@ -1,30 +1,25 @@
 @props(['name', 'id', 'value' => '1', 'checked' => false, 'required' => false, 'showError' => true, 'groupError' => 'themes-error'])
+@aware(['definition' => null])
 @php
     $errorKey = str_ends_with($name, '[]') ? substr($name, 0, -2) : $name;
+    $error = $showError ? $errors->first($errorKey) : null;
     $invalid = $errors->has($errorKey) || $errors->has($errorKey.'.*');
-    $descriptionExpression = $required
-        ? "missing.includes('{$id}') ? '{$id}-error {$id}-client-error' : '{$id}-error'"
-        : ($groupError !== 'themes-error'
-            ? "missing.includes('".substr($groupError, 0, -6)."') ? '{$groupError} ".substr($groupError, 0, -6)."-client-error' : '{$groupError}'"
-            : \Illuminate\Support\Js::from($showError ? $id.'-error' : $groupError)->toHtml());
+    $describedBy = $showError ? $id.'-error' : $groupError;
 @endphp
-<div id="{{ $id }}" class="application-form__choice" tabindex="-1">
+<div id="{{ $id }}" class="application-form__choice" tabindex="-1"
+    @if ($required && $showError) data-application-check data-msg-required="{{ $definition?->message($name, 'accepted') }}" @endif
+    @if ($invalid && $showError) data-invalid @endif>
     <label class="application-form__choice-row application-form__enhanced">
         <flux:checkbox id="{{ $id }}-control" :name="$name" :value="$value" :checked="$checked" :required="$required"
             :aria-required="$required ? 'true' : 'false'" :aria-invalid="$invalid ? 'true' : 'false'"
-            aria-labelledby="{{ $id }}-label" aria-describedby="{{ $showError ? $id.'-error' : $groupError }}"
-            x-bind:aria-describedby="{{ $descriptionExpression }}"
-            data-validation-name="{{ $id }}" />
-        <span id="{{ $id }}-label">{{ $slot }} @if ($required)<span aria-hidden="true">*</span>@endif</span>
+            aria-labelledby="{{ $id }}-label" aria-describedby="{{ $describedBy }}" />
+        <span id="{{ $id }}-label">{{ $slot }} @if ($required)<span class="application-form__required-marker" aria-hidden="true">*</span>@endif</span>
     </label>
     <noscript>
         <label class="application-form__choice-row" for="{{ $id }}-native">
-            <input type="checkbox" id="{{ $id }}-native" name="{{ $name }}" value="{{ $value }}" @checked($checked) @required($required) @if ($invalid) aria-invalid="true" @endif aria-describedby="{{ $showError ? $id.'-error' : $groupError }}">
-            <span>{{ $slot }} @if ($required)<span aria-hidden="true">*</span>@endif</span>
+            <input type="checkbox" id="{{ $id }}-native" name="{{ $name }}" value="{{ $value }}" @checked($checked) @required($required) @if ($invalid) aria-invalid="true" @endif aria-describedby="{{ $describedBy }}">
+            <span>{{ $slot }} @if ($required)<span class="application-form__required-marker" aria-hidden="true">*</span>@endif</span>
         </label>
     </noscript>
-    @if ($showError)<flux:error :name="$name" id="{{ $id }}-error" :icon="false" />@endif
-    @if ($required)
-        <flux:text id="{{ $id }}-client-error" class="application-form__client-error" role="alert" x-cloak x-show="missing.includes('{{ $id }}')">Please confirm this commitment to continue.</flux:text>
-    @endif
+    @if ($showError)<x-application.error :id="$id.'-error'" :message="$error" />@endif
 </div>

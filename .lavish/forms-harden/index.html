@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harden the application forms</title>
+<style>
+@font-face{font-family:"Big Shoulders Display";src:url("fonts/a3481c02dc63831a.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url("fonts/plus-jakarta-sans-light-300.woff2") format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url("fonts/23310fc1bc6aca45.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url("fonts/d5911ef167280b45.woff2") format("woff2");font-weight:600;font-display:swap}
+:root{
+  --cream:#F5E2CA;--cream-light:#FFF6EA;--cream-inset:#EBD5BB;--cream-rule:#DFC3A3;
+  --red:#C33F40;--ink:#29231D;--ink-brown:#6B5645;--error:#A3302F;
+  --display:"Big Shoulders Display",Impact,sans-serif;--body:"Plus Jakarta Sans",system-ui,sans-serif;
+  --r-block:18px;--r-card:10px;
+}
+*{box-sizing:border-box}
+html{background:var(--cream);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+body{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,3vw,40px)}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-transform:uppercase;line-height:.95;margin:0}
+h2{font-size:clamp(40px,5vw,64px);color:var(--red);margin-bottom:18px}
+h3{font-size:clamp(24px,2.4vw,30px)}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:clamp(19px,1.8vw,22px);font-weight:300;color:var(--ink-brown)}
+.muted{color:var(--ink-brown);font-weight:300}
+code{font:500 .86em/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--cream-inset);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+section{padding:clamp(48px,7vw,88px) 0;border-top:1px solid var(--cream-rule)}
+
+/* hero */
+.hero{margin:clamp(12px,2vw,24px);border-radius:var(--r-block);background:var(--red);color:var(--cream-light);padding:clamp(40px,6vw,84px) 0}
+.hero .eyebrow{font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.hero h1{font-size:clamp(54px,8.6vw,116px);margin:18px 0 26px;max-width:11ch}
+.hero p{font-size:clamp(19px,1.9vw,23px);font-weight:300;max-width:46ch}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+.verdict{background:var(--cream-light);color:var(--ink);border-radius:var(--r-card);padding:24px}
+.verdict strong{display:block;font:600 30px/1 var(--display);text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.tally div{background:var(--cream);border-radius:8px;padding:12px}
+.tally b{display:block;font:600 40px/1 var(--display)}
+.tally span{font-size:13px;color:var(--ink-brown)}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
+
+/* repro strip */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
+.step{min-width:0;display:flex;flex-direction:column}
+.step .num{font:600 72px/.8 var(--display);color:var(--red)}
+.step h3{margin:10px 0 8px}
+.shot{border:1px solid var(--cream-rule);border-radius:var(--r-card);overflow:hidden;background:var(--cream);margin-top:auto;position:relative}
+.shot img{display:block;width:100%;height:auto}
+.shot .tag{position:absolute;left:10px;top:10px;background:var(--ink);color:var(--cream-light);font:600 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;border-radius:999px}
+.bubble{position:absolute;left:8%;top:52%;background:#fff;color:#222;font:13px/1.3 system-ui;padding:8px 10px 8px 34px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.bubble::before{content:"!";position:absolute;left:9px;top:7px;width:17px;height:17px;border-radius:3px;background:#f29d38;color:#fff;font-weight:700;text-align:center;line-height:17px}
+.bubble::after{content:"";position:absolute;left:18px;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:#fff}
+.fade{animation:fade 5s infinite}
+@keyframes fade{0%,70%{opacity:1}80%,100%{opacity:0}}
+.callout{margin-top:12px;font-size:15px;color:var(--ink-brown);font-weight:300}
+.callout b{color:var(--ink);font-weight:600}
+.mobile-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:22px;align-items:start}
+@media (max-width:900px){.steps,.mobile-pair{grid-template-columns:1fr}}
+
+/* findings */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.filters button{font:600 12px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:10px 14px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--cream-light)}
+.findings{display:grid;gap:12px}
+.finding{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:18px;align-items:start;background:var(--cream-light);border-radius:var(--r-card);padding:18px 20px}
+.finding[data-sev="critical"] .id{color:var(--error)}
+.finding[data-sev="high"] .id{color:var(--red)}
+.finding[data-sev="medium"] .id,.finding[data-sev="low"] .id{color:var(--ink-brown)}
+.finding .id{font:600 30px/1 var(--display)}
+.finding .sev{display:block;font:600 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;margin-top:6px;color:var(--ink-brown)}
+.finding h4{margin:0 0 6px;font-size:18px;line-height:1.35}
+.finding p{font-size:15.5px;margin:0 0 6px;color:var(--ink-brown);font-weight:300}
+.finding p b{color:var(--ink);font-weight:600}
+.forms{display:flex;gap:5px}
+.forms span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 12px/1 var(--body);border:1px solid var(--cream-rule);color:var(--cream-rule)}
+.forms span.on{background:var(--ink);border-color:var(--ink);color:var(--cream-light)}
+@media (max-width:700px){.finding{grid-template-columns:1fr}.forms{order:-1}}
+.legend-forms{font-size:14px;color:var(--ink-brown)}
+
+/* keep list */
+.keep{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px}
+.keep div{border:1px solid var(--cream-rule);border-radius:var(--r-card);padding:16px;font-size:15px}
+.keep b{display:block;margin-bottom:4px}
+
+/* proposal: before/after */
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:28px}
+.ba > div{min-width:0}
+.ba .label{font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;display:flex;gap:8px;align-items:center}
+.ba .label i{width:10px;height:10px;border-radius:50%;background:var(--ink-brown)}
+.ba .after .label i{background:var(--error)}
+.panel{background:var(--cream);border:1px solid var(--cream-rule);border-radius:var(--r-block);padding:22px}
+@media (max-width:900px){.ba{grid-template-columns:1fr}}
+
+/* mock form (site styles) */
+.m-legend{font:600 28px/1 var(--display);color:var(--red);text-transform:uppercase;margin:4px 0 18px}
+.m-field{display:grid;gap:7px;margin-bottom:18px}
+.m-label{font-weight:600}
+.m-label .req{color:var(--red);font-size:.8em;font-weight:700;margin-left:4px}
+.m-hint{color:var(--ink-brown);font-weight:300;margin-top:-4px}
+.m-input{width:100%;min-height:48px;border:1px solid var(--ink-brown);border-radius:8px;background:var(--cream-light);padding:12px 14px;font:400 17px/1.4 var(--body);color:var(--ink)}
+.m-input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.m-input[aria-invalid="true"]{border:2px solid var(--error);padding:11px 13px}
+.m-err{display:flex;gap:8px;align-items:flex-start;color:var(--error);font-weight:400;margin:0}
+.m-err svg{flex:0 0 18px;margin-top:4px}
+.m-err[hidden]{display:none}
+.m-old-err{color:var(--ink);margin:0}
+.m-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.m-card{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--cream-rule);border-radius:var(--r-card);padding:14px;cursor:pointer;min-width:0}
+.m-card input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--ink);flex:0 0 20px}
+.m-card:has(input:checked){background:var(--red);color:var(--cream-light)}
+.m-group[data-invalid] .m-card:not(:has(input:checked)){border:2px solid var(--error);padding:13px}
+.m-group{display:grid;gap:10px;margin-bottom:22px;border:0;padding:0;min-width:0}
+.m-group legend{font-weight:600;padding:0;margin-bottom:4px}
+.m-send{background:var(--cream-inset);border-radius:var(--r-block);padding:22px;margin-top:8px}
+.m-summary{background:var(--cream-light);border:2px solid var(--error);border-radius:var(--r-card);padding:16px 18px;margin-bottom:18px}
+.m-summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.m-summary h5{margin:0 0 6px;font:600 17px/1.3 var(--body);color:var(--error)}
+.m-summary ul{margin:0;padding-left:20px}
+.m-summary a{color:var(--ink);text-underline-offset:3px}
+.m-btn{display:inline-flex;align-items:center;min-height:52px;padding:14px 24px;border-radius:999px;border:0;background:var(--red);color:var(--cream-light);font:600 12px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.m-btn:hover{background:var(--ink)}
+.m-key{font-size:15px;color:var(--ink-brown);font-weight:300;margin:-6px 0 18px}
+.m-count{font-size:14px;color:var(--ink-brown);text-align:right;margin-top:-2px}
+.m-ok{display:flex;gap:10px;align-items:center;font-weight:600;margin-bottom:16px}
+.m-ok[hidden]{display:none}
+@media (max-width:560px){.m-checks{grid-template-columns:1fr}}
+.demo-note{font-size:14px;color:var(--ink-brown);margin-top:12px}
+
+/* timing table + copy table */
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--cream-light);border-radius:var(--r-card);overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--cream-rule)}
+th{font:600 12px/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;background:var(--cream-inset)}
+td.old{color:var(--ink-brown);font-weight:300}
+td.new{color:var(--ink)}
+td .src{display:block;font-size:12.5px;color:var(--ink-brown);margin-top:4px}
+.tablewrap{overflow-x:auto;border-radius:var(--r-card);margin-top:22px}
+.tablewrap table{min-width:640px}
+
+/* principles */
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+.principle{background:var(--cream-light);border-radius:var(--r-card);padding:20px}
+.principle .n{font:600 44px/.9 var(--display);color:var(--red)}
+.principle h4{margin:10px 0 6px;font-size:18px}
+.principle p{font-size:15px;color:var(--ink-brown);font-weight:300;margin:0}
+
+/* plan */
+.plan{counter-reset:p;display:grid;gap:12px;margin-top:24px}
+.plan li{list-style:none;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;background:var(--cream-light);border-radius:var(--r-card);padding:18px}
+.plan li::before{counter-increment:p;content:counter(p,decimal-leading-zero);font:600 34px/1 var(--display);color:var(--red)}
+.plan h4{margin:0 0 4px;font-size:17px}
+.plan p{font-size:15px;margin:0 0 4px;color:var(--ink-brown);font-weight:300}
+.plan ul{margin:0;padding:0}
+
+/* decisions */
+.decisions{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-top:24px}
+.decision{background:var(--cream-light);border-radius:var(--r-card);padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.decision h4{margin:0;font-size:18px}
+.decision .q{font-size:15px;color:var(--ink-brown);font-weight:300;margin:0}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--cream-rule);border-radius:8px;padding:12px;cursor:pointer;font-size:15px}
+.opt:has(input:checked){border:2px solid var(--ink);padding:11px}
+.opt input{margin-top:4px;accent-color:var(--ink)}
+.opt small{display:block;color:var(--ink-brown);font-weight:300;font-size:13.5px}
+.rec{font:600 10px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--cream-light);padding:3px 6px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.queue{margin-top:auto;align-self:flex-start;font:600 12px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;padding:12px 16px;border-radius:999px;border:1px solid var(--ink);background:transparent;cursor:pointer}
+.queue:hover{background:var(--ink);color:var(--cream-light)}
+.risks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:20px}
+.risks div{border:1px dashed var(--ink-brown);border-radius:var(--r-card);padding:16px;font-size:15px}
+.risks b{display:block;margin-bottom:4px}
+footer{padding:40px 0 70px;color:var(--ink-brown);font-size:14px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.sw{display:flex;align-items:center;gap:8px;font-size:13.5px}
+.sw i{width:26px;height:26px;border-radius:6px;border:1px solid rgba(0,0,0,.1)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Harden · Maker, organisation & volunteer applications · 2 Dec 2026</div>
+      <h1>The form speaks in three voices</h1>
+      <p>Browser tooltips, our own grey-ink messages and a server summary all take turns. Applicants never see one clear list of what to fix.</p>
+    </div>
+    <div class="verdict">
+      <strong>Verdict</strong>
+      Reproduced on <code>letsmakeamark.brussels/volunteers</code> (desktop 1280px, mobile 390px). The same validation code is copied into all three forms, so every issue below applies to Makers and organisations too.
+      <div class="tally">
+        <div><b>3</b><span>critical</span></div>
+        <div><b>5</b><span>high</span></div>
+        <div><b>7</b><span>medium / low</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="repro" style="border-top:0">
+  <h2>What an applicant sees</h2>
+  <p class="lead">Live production run on the volunteer form. Nothing was submitted; every step was stopped by client-side checks.</p>
+  <div class="steps">
+    <div class="step">
+      <span class="num">1</span>
+      <h3>Click send on an empty form</h3>
+      <p class="muted">The page jumps to “Your name” and Chrome shows a tooltip for about five seconds. Email, mobile, portfolio and three checkbox questions are also missing, but nothing marks them.</p>
+      <div class="shot"><span class="tag">Desktop · after send</span><img src="c-empty-about-desk.png" alt="Volunteer form after pressing send with nothing filled: only a focus ring on the name field, no error text"><div class="bubble fade">Please fill out this field.</div></div>
+      <p class="callout"><b>Tooltip mocked:</b> headless Chrome can't capture it. The text comes from the browser in the browser's own language, so a Dutch-language browser says <em>“Vul dit veld in.”</em></p>
+    </div>
+    <div class="step">
+      <span class="num">2</span>
+      <h3>Fix the four text fields, send again</h3>
+      <p class="muted">A second wave appears: three new messages that weren't shown before. The applicant thought they were done.</p>
+      <div class="shot"><span class="tag">Desktop · second send</span><img src="c-roles-desk.png" alt="Roles question with the message 'Choose at least one role to continue.' in plain body text under the cards"></div>
+      <p class="callout"><b>Messages look like content.</b> Same ink colour, size and weight as the help text. The invalid cards go from a 1px to a 2px border in the same pale tan.</p>
+    </div>
+    <div class="step">
+      <span class="num">3</span>
+      <h3>Scroll down to find the rest</h3>
+      <p class="muted">The checkbox message runs straight into the next question. The card is stretched with empty space.</p>
+      <div class="shot"><span class="tag">Desktop · availability</span><img src="c-avail-desk.png" alt="Availability section: 'Please confirm this commitment to continue.' sits flush against 'When can you be there?'"></div>
+      <p class="callout"><b>Cause:</b> <code>.application-form__choice-row { height:100% }</code> makes the card fill its wrapper, so the error overflows below it.</p>
+    </div>
+  </div>
+
+  <div class="mobile-pair">
+    <div>
+      <h3 style="margin-bottom:10px">On mobile it overprints</h3>
+      <p class="muted">At 390px the error text and the next question's label are drawn on top of each other. This is the screen most volunteers will use.</p>
+      <div class="shot" style="max-width:380px"><span class="tag">Mobile 390 · availability</span><img src="c-avail-mob.png" alt="Mobile: 'Please confirm this commitment to continue.' overlaps 'When can you be there?'"></div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:10px">Why this happens</h3>
+      <p class="muted">Each form carries ~40 lines of inline Alpine validation in its <code>x-data</code>. It only checks checkboxes and leaves text fields to the browser, which runs <em>before</em> Alpine's submit handler sees anything.</p>
+      <div class="tablewrap" style="margin-top:14px"><table style="min-width:0">
+        <thead><tr><th>Check</th><th>Who runs it</th><th>What the applicant sees</th></tr></thead>
+        <tbody>
+          <tr><td>Required text, email, URL</td><td>Browser</td><td class="old">One tooltip, first field only, fades</td></tr>
+          <tr><td>Checkbox groups, confirmations</td><td>Alpine (×3 copies)</td><td class="old">Ink text under group, second wave</td></tr>
+          <tr><td>Everything, again</td><td>Laravel</td><td class="old">Summary box at top of form (good), some default wording</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section id="findings">
+  <h2>Findings</h2>
+  <p class="lead">Fifteen issues, ranked. The dots show which forms are affected: <b>M</b>akers, <b>O</b>rganisations, <b>V</b>olunteers.</p>
+  <div class="filters" role="group" aria-label="Filter by severity">
+    <button type="button" aria-pressed="true" data-f="all">All</button>
+    <button type="button" aria-pressed="false" data-f="critical">Critical</button>
+    <button type="button" aria-pressed="false" data-f="high">High</button>
+    <button type="button" aria-pressed="false" data-f="medium">Medium</button>
+    <button type="button" aria-pressed="false" data-f="low">Low</button>
+  </div>
+  <div class="findings" id="findingList">
+
+    <article class="finding" data-sev="critical"><div><span class="id">H-01</span><span class="sev">Critical</span></div>
+      <div><h4>An empty send marks one field, briefly</h4>
+      <p>The browser stops at the first empty required field and shows a tooltip that disappears. The other required fields stay unmarked, with no count and no summary.</p>
+      <p><b>Evidence:</b> live run, step 1. The forms have no <code>novalidate</code>, so native validation runs first.</p></div>
+      <div class="forms"><span class="on">M</span><span class="on">O</span><span class="on">V</span></div></article>
+
+    <article class="finding" data-sev="critical"><div><span class="id">H-02</span><span class="sev">Critical</span></div>
+      <div><h4>Errors arrive in waves</h4>
+      <p>Text fields are checked by the browser, checkboxes by Alpine and only after the browser passes. The organisation form can take three rounds: text fields, then eligibility and languages, then the four commitments.</p>
+      <p><b>Evidence:</b> live run, step 2: 0 messages, then 3 new ones.</p></div>
+      <div class="forms"><span class="on">M</span><span class="on">O</span><span class="on">V</span></div></article>
+
+    <article class="finding" data-sev="critical"><div><span class="id">H-03</span><span class="sev">Critical</span></div>
+      <div><h4>Confirmation errors overlap the next question</h4>
+      <p>Standalone required checkboxes stretch to fill their wrapper, and the error text overflows onto the following label. On mobile the two are printed on top of each other.</p>
+      <p><b>Affects:</b> <code>date_confirmed</code>, <code>full_commitment</code>, <code>youth_brussels_eligibility</code>, the four organisation commitments. <b>Cause:</b> <code>makers.css:75</code> <code>height:100%</code>.</p></div>
+      <div class="forms"><span class="on">M</span><span class="on">O</span><span class="on">V</span></div></article>
+
+    <article class="finding" data-sev="high"><div><span class="id">H-04</span><span class="sev">High</span></div>
+      <div><h4>Errors are styled like body copy</h4>
+      <p>Messages use Ink 400 at the reading size, with no icon or colour. Invalid fields get a 2px border in their normal colour; choice cards stay pale tan. Nothing draws the eye.</p>
+      <p><b>Why:</b> the 2026-10-19 typography pass set errors to Ink because brand red <code>#C33F40</code> is 4.05:1 on cream, below AA. A darker error red solves both (see the decision below).</p></div>
+      <div class="forms"><span class="on">M</span><span class="on">O</span><span class="on">V</span></div></article>
+
+    <article class="finding" data-sev="high"><div><span class="id">H-05</span><span class="sev">High</span></div>
+      <div><h4>The browser writes the messages for us</h4>
+      <p>“Please fill out this field.”, “Please enter a part following '@'. 'test@' is incomplete.” and “Please enter a URL.” come from Chrome. They change with browser language and brand, ignore the warm-host voice, and don't say how to fix the problem.</p></div>
+      <div class="forms"><span class="on">M</span><span class="on">O</span><span class="on">V</span></div></article>
+
+    <article class="finding" data-sev="high"><div><span class="id">H-06</span><span class="sev">High</span></div>
+      <div><h4>Portfolio links are rejected for missing “https://”</h4>
+      <p><code>www.myportfolio.be</code>, <code>instagram.com/sam</code> and <code>@sam</code> all fail with “Please enter a URL.” The volunteer hint invites “an account you've run”, and the most natural way to type one fails.</p>
+      <p><b>Fields:</b> maker <code>portfolio</code>, volunteer <code>portfolio</code>, organisation <code>website</code>. Server rule <code>url</code> is equally strict.</p></div>
+      <div class="forms"><span class="on">M</span><span class="on">O</span><span class="on">V</span></div></article>
+
+    <article class="finding" data-sev="high"><div><span class="id">H-07</span><span class="sev">High</span></div>
+      <div><h4>Three copies of the validation have drifted</h4>
+      <p>Each form has its own inline <code>x-data</code> with different focus rules and group lists. Every bug here needs three fixes, and the next one will drift again.</p>
+      <p><b>Files:</b> <code>applications/maker.blade.php</code>, <code>organisation.blade.php</code>, <code>volunteer.blade.php</code>.</p></div>
+      <div class="forms"><span class="on">M</span><span class="on">O</span><span class="on">V</span></div></article>
+
+    <article class="finding" data-sev="high"><div><span class="id">H-08</span><span class="sev">High</span></div>
+      <div><h4>Focus jumps to the wrong first error</h4>
+      <p>Organisations: an empty commitment at the bottom wins over missing languages higher up. Volunteers: “When can you be there?” wins over the calendar confirmation above it. The applicant is dropped mid-page and has to scroll back up.</p></div>
+      <div class="forms"><span class="">M</span><span class="on">O</span><span class="on">V</span></div></article>
+
+    <article class="finding" data-sev="medium"><div><span class="id">H-09</span><span class="sev">Medium</span></div>
+      <div><h4>Wrong or generic wording</h4>
+      <p>The organisation eligibility statement says “Please confirm this commitment”, but it isn't a commitment. Server-side, rules without custom messages fall back to Laravel defaults with raw field names, e.g. “The meeting availability field is required.” or “The assets ready field must be accepted.”</p>
+      <p><b>Basis:</b> <code>Audiences.php</code> messages arrays. The Laravel output is inferred from the rules, not run (no <code>vendor/</code> in this worktree).</p></div>
+      <div class="forms"><span class="on">M</span><span class="on">O</span><span class="on">V</span></div></article>
+
+    <article class="finding" data-sev="medium"><div><span class="id">H-10</span><span class="sev">Medium</span></div>
+      <div><h4>Required marker is inconsistent and unexplained</h4>
+      <p>Text fields get a small red asterisk, while checkbox groups and confirmations get a black one at full size. No line says what * means.</p></div>
+      <div class="forms"><span class="on">M</span><span class="on">O</span><span class="on">V</span></div></article>
+
+    <article class="finding" data-sev="medium"><div><span class="id">H-11</span><span class="sev">Medium</span></div>
+      <div><h4>No feedback while typing or leaving a field</h4>
+      <p>A typo in the email address is only reported on send. Checkbox errors disappear when you tick, but text fields never get a persistent error or a confirmed-OK state.</p></div>
+      <div class="forms"><span class="on">M</span><span class="on">O</span><span class="on">V</span></div></article>
+
+    <article class="finding" data-sev="medium"><div><span class="id">H-12</span><span class="sev">Medium</span></div>
+      <div><h4>Two error summaries, two places</h4>
+      <p>Server errors show a summary at the top of the form. Client errors show none. After a server round-trip the summary is far from the send button the applicant just pressed.</p></div>
+      <div class="forms"><span class="on">M</span><span class="on">O</span><span class="on">V</span></div></article>
+
+    <article class="finding" data-sev="low"><div><span class="id">H-13</span><span class="sev">Low</span></div>
+      <div><h4>Long answers are cut without warning</h4>
+      <p><code>maxlength</code> silently truncates pasted text: motivation and challenge (5,000), skills (3,000). No counter shows the limit.</p></div>
+      <div class="forms"><span class="on">M</span><span class="on">O</span><span class="">V</span></div></article>
+
+    <article class="finding" data-sev="low"><div><span class="id">H-14</span><span class="sev">Low</span></div>
+      <div><h4>A long application has no draft safety</h4>
+      <p>The Maker form takes several minutes. If the tab closes or the connection drops during the native POST, it's gone. Server validation errors do keep input, which is good.</p></div>
+      <div class="forms"><span class="on">M</span><span class="on">O</span><span class="">V</span></div></article>
+
+    <article class="finding" data-sev="low"><div><span class="id">H-15</span><span class="sev">Low</span></div>
+      <div><h4>Phone accepts anything</h4>
+      <p><code>0470</code> or <code>x</code> pass. The number is only used to reach people on the day, so a typo here costs a volunteer on the day itself.</p></div>
+      <div class="forms"><span class="on">M</span><span class="on">O</span><span class="on">V</span></div></article>
+  </div>
+
+  <h3 style="margin-top:40px">Already solid, keep it</h3>
+  <div class="keep">
+    <div><b>Server summary with links</b>Focused on load, each item jumps to its field.</div>
+    <div><b>Input survives errors</b><code>withInput</code> plus normalised old values.</div>
+    <div><b>Idempotent submits</b>Signed submission key and a unique DB key stop doubles.</div>
+    <div><b>No-JS fallback</b>Native checkboxes in <code>noscript</code>, native validation still works.</div>
+    <div><b>Sending state</b>Disabled button, live status, <code>pageshow</code> recovery.</div>
+  </div>
+</section>
+
+<section id="proposal">
+  <h2>Proposed behaviour</h2>
+  <p class="lead">One validation pass, one voice, one place to look. Shared by all three forms.</p>
+
+  <div class="principles">
+    <div class="principle"><span class="n">1</span><h4>All at once</h4><p>Send checks every field and every group in one pass. No second wave, ever.</p></div>
+    <div class="principle"><span class="n">2</span><h4>Late to scold, quick to forgive</h4><p>A field is judged when you leave it, not while you type. Once flagged, the error clears the moment the answer is valid.</p></div>
+    <div class="principle"><span class="n">3</span><h4>Our words, from one source</h4><p>Every message lives once in <code>Audiences.php</code>. The server uses it and renders it into the page for the browser to show.</p></div>
+    <div class="principle"><span class="n">4</span><h4>Summary where you are</h4><p>A “3 answers need a look” list appears right above the send button, with links to each field. Client and server use the same component.</p></div>
+    <div class="principle"><span class="n">5</span><h4>Forgiving input</h4><p>We add “https://” for you, trim spaces, and say what's wrong in plain words.</p></div>
+  </div>
+
+  <div class="ba">
+    <div class="before">
+      <div class="label"><i></i>Now · after pressing send twice</div>
+      <div class="panel">
+        <div class="m-legend">Availability</div>
+        <div class="m-card" style="height:120px"><input type="checkbox" disabled><span>I have Saturday 13 March 2027 in my calendar. *</span></div>
+        <p class="m-old-err">Please confirm this commitment to continue.</p>
+        <div class="m-label" style="margin-top:-2px">When can you be there? *</div>
+        <div class="m-hint">Choose one or both.</div>
+        <div class="m-checks" style="margin:10px 0 4px"><label class="m-card" style="border-width:2px"><input type="checkbox" disabled>Daytime, while the teams work</label><label class="m-card" style="border-width:2px"><input type="checkbox" disabled>Evening, for the presentations</label></div>
+        <p class="m-old-err">Choose when you can be there to continue.</p>
+        <div class="m-send" style="margin-top:18px"><button class="m-btn" type="button">Send volunteer application</button></div>
+      </div>
+    </div>
+    <div class="after">
+      <div class="label"><i></i>Proposed · try it, it's live</div>
+      <div class="panel">
+        <form id="demo" novalidate>
+          <p class="m-key">Questions marked <span style="color:var(--red);font-weight:700">*</span> are required.</p>
+          <div class="m-field">
+            <label class="m-label" for="d-email">Email address<span class="req" aria-hidden="true">*</span></label>
+            <input class="m-input" id="d-email" type="email" autocomplete="email" required aria-describedby="d-email-err" data-msg-required="Enter your email address so we can reply." data-msg-type="That email looks incomplete. Check it has a name, an @ and a domain, like sam@example.com.">
+            <p class="m-err" id="d-email-err" hidden></p>
+          </div>
+          <div class="m-field">
+            <label class="m-label" for="d-port">Examples of your work<span class="req" aria-hidden="true">*</span></label>
+            <div class="m-hint" id="d-port-hint">A portfolio, a channel, or an account you've run.</div>
+            <input class="m-input" id="d-port" type="text" inputmode="url" autocomplete="url" required aria-describedby="d-port-hint d-port-err" data-url data-msg-required="Share a link to your work, like instagram.com/yourname." data-msg-type="Add the platform too, like instagram.com/yourname or a website address.">
+            <p class="m-err" id="d-port-err" hidden></p>
+          </div>
+          <fieldset class="m-group" id="d-cal" data-required data-msg-required="Tick this if 13 March 2027 is in your calendar.">
+            <legend class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Date confirmation</legend>
+            <label class="m-card"><input type="checkbox" name="cal"><span>I have Saturday 13 March 2027 in my calendar. <span style="color:var(--red);font-weight:700;font-size:.8em" aria-hidden="true">*</span></span></label>
+            <p class="m-err" hidden></p>
+          </fieldset>
+          <fieldset class="m-group" id="d-parts" data-required data-msg-required="Choose daytime, evening, or both.">
+            <legend>When can you be there?<span style="color:var(--red);font-weight:700;font-size:.8em;margin-left:4px" aria-hidden="true">*</span></legend>
+            <div class="m-hint">Choose one or both.</div>
+            <div class="m-checks"><label class="m-card"><input type="checkbox" name="parts"><span>Daytime, while the teams work</span></label><label class="m-card"><input type="checkbox" name="parts"><span>Evening, for the presentations</span></label></div>
+            <p class="m-err" hidden></p>
+          </fieldset>
+          <div class="m-send">
+            <div class="m-summary" id="d-summary" tabindex="-1" hidden role="alert"><h5 id="d-sum-title"></h5><ul id="d-sum-list"></ul></div>
+            <div class="m-ok" id="d-ok" hidden role="status">✓ Everything looks good. The real form would send now.</div>
+            <button class="m-btn" type="submit">Send volunteer application</button>
+          </div>
+        </form>
+      </div>
+      <p class="demo-note">Try: press send empty, type <code>sam@</code> and tab out, type <code>www.example.be</code> (it becomes <code>https://www.example.be</code>), then tick boxes and watch errors clear.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:46px">Error colour</h3>
+  <p class="muted">A new <code>--error</code> token, darker than brand red so it passes AA on every surface the form uses. Error text always comes with an icon, so colour is never the only signal.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Colour</th><th>on Cream</th><th>on Cream Light (inputs)</th><th>on Cream Inset (send panel)</th></tr></thead>
+    <tbody>
+      <tr><td><span class="sw"><i style="background:#C33F40"></i>Brand red <code>#C33F40</code></span></td><td class="old">4.05 ✗</td><td>4.78</td><td class="old">3.60 ✗</td></tr>
+      <tr><td><span class="sw"><i style="background:#A3302F"></i>Proposed <code>--error #A3302F</code></span></td><td><b>5.50</b></td><td><b>6.50</b></td><td><b>4.89</b></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="copy">
+  <h2>Messages, rewritten</h2>
+  <p class="lead">Plain, specific, in the warm-host voice. Each one says what to do. Draft copy for your review; it lives once in <code>Audiences.php</code>.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th style="width:24%">Field</th><th style="width:34%">Now</th><th>Proposed</th></tr></thead>
+    <tbody>
+      <tr><td>Any required text</td><td class="old">Please fill out this field.<span class="src">browser</span></td><td class="new">Specific per field, e.g. “Tell us your name.”, “Add a mobile number we can reach you on.”</td></tr>
+      <tr><td>Email, malformed</td><td class="old">Please enter a part following '@'. 'test@' is incomplete.<span class="src">browser</span></td><td class="new">That email looks incomplete. Check it has a name, an @ and a domain, like sam@example.com.</td></tr>
+      <tr><td>Portfolio / website</td><td class="old">Please enter a URL.<span class="src">browser</span></td><td class="new">We add https:// ourselves. If it still isn't a link: “Add the platform too, like instagram.com/yourname or a website address.”</td></tr>
+      <tr><td>Calendar confirmation</td><td class="old">Please confirm this commitment to continue.</td><td class="new">Tick this if 13 March 2027 is in your calendar.</td></tr>
+      <tr><td>Youth eligibility (O)</td><td class="old">Please confirm this commitment to continue.</td><td class="new">Make a Mark 2027 is for organisations that work with young people in Brussels. Tick this if that's you.</td></tr>
+      <tr><td>Org commitments (O)</td><td class="old">Please confirm this commitment to continue.<span class="src">×4, identical</span></td><td class="new">Each names itself: “Tick this if you can join a planning meeting.” and so on.</td></tr>
+      <tr><td>Meeting availability (M)</td><td class="old">The meeting availability field is required.<span class="src">Laravel default, server fallback</span></td><td class="new">Tell us when you could join a planning meeting, even roughly.</td></tr>
+      <tr><td>Long text near limit</td><td class="old">Silently truncated</td><td class="new">Counter appears after 80%: “4,812 of 5,000 characters”.</td></tr>
+      <tr><td>Summary heading</td><td class="old">Some details need your attention.<span class="src">server only</span></td><td class="new">“3 answers need a look before you send.” (1: “One answer needs a look…”)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="plan">
+  <h2>Build plan</h2>
+  <p class="lead">Fix it once in shared code, then the three forms only declare their fields.</p>
+  <ol class="plan">
+    <li><div><h4>Shared Alpine component replaces the three inline copies</h4>
+      <p><code>resources/js/application-form.js</code> registers <code>Alpine.data('applicationForm')</code>. It sets <code>novalidate</code> on init, so no-JS visitors keep native validation. It reads constraints from the DOM: <code>required</code>, <code>type</code>, <code>maxlength</code>, <code>data-group-required</code>, and <code>data-required-when</code> for the volunteer languages. Validation runs in DOM order, so focus lands on the first problem from the top (fixes H-07, H-08).</p></div></li>
+    <li><div><h4>One message source, server and client</h4>
+      <p>Complete <code>messages</code> and <code>attributes</code> per audience in <code>Audiences.php</code>. Blade components render them as <code>data-msg-*</code> attributes. Laravel and the browser then say exactly the same thing (H-05, H-09).</p></div></li>
+    <li><div><h4>Components own error rendering</h4>
+      <p><code>x-application.field</code>, <code>choice-group</code>, <code>checkbox</code> and <code>theme-group</code> each render one error slot. The slot is filled by the server on reload and by Alpine on the client, with <code>aria-invalid</code> and <code>aria-describedby</code> kept in sync. A new <code>x-application.error-summary</code> sits in the send panel for both paths (H-01, H-02, H-12).</p></div></li>
+    <li><div><h4>Styles in <code>@layer components</code></h4>
+      <p><code>--error</code> token, error line with icon, invalid border on inputs and cards, consistent red asterisk, “* required” key. Remove <code>height:100%</code> from standalone choice rows, and give errors their own spacing (H-03, H-04, H-10).</p></div></li>
+    <li><div><h4>Forgiving input</h4>
+      <p>Portfolio and website become <code>type="text" inputmode="url"</code>. On blur and on the server, trim and prepend <code>https://</code> to bare domains before the <code>url</code> rule runs. Server normalisation goes in one helper used by all audiences (H-06).</p></div></li>
+    <li><div><h4>Extras, if you choose them</h4>
+      <p>Character counters for limits of 2,000 or more (H-13), a soft phone check (H-15), draft saving (H-14). See the decisions below.</p></div></li>
+    <li><div><h4>Tests and docs</h4>
+      <p>Feature tests: every required field has a custom message, and URL normalisation works for each audience. Browser check at 390px and 1280px on all three forms: empty send, partial send, fix-as-you-go, server-error reload. Update <code>docs/wiki/build/35-form-typography-normalization.md</code> (error colour supersedes Ink), add a build page, and update <code>log.md</code>.</p></div></li>
+  </ol>
+
+  <h3 style="margin-top:40px">Risks</h3>
+  <div class="risks">
+    <div><b>Typography decision reversed</b>Errors were set to Ink on 2026-10-19. The new token needs your sign-off.</div>
+    <div><b>Turnstile still blocks after validation</b>The verification error keeps its own region. The summary must not hide it, so the two are tested together.</div>
+    <div><b>Flux internals</b><code>ui-checkbox</code> handles <code>aria-invalid</code> its own way. Group errors stay on our wrapper, not on Flux.</div>
+    <div><b>Copy is a claim</b>Message wording is a draft. Nothing promises outcomes or timelines.</div>
+  </div>
+</section>
+
+<section id="decisions">
+  <h2>Your calls</h2>
+  <p class="lead">Pick, then queue. Recommended options are marked.</p>
+  <div class="decisions">
+    <form class="decision" data-lavish-question="error-colour" onsubmit="return q(event,'error-colour','Error colour')">
+      <h4>Error colour</h4><p class="q">Replace the Ink error text from the typography pass?</p>
+      <label class="opt"><input type="radio" name="error-colour" value="Dark red --error #A3302F + icon" checked><span>Dark red + icon<span class="rec">Rec</span><small>AA everywhere, reads as an error instantly.</small></span></label>
+      <label class="opt"><input type="radio" name="error-colour" value="Ink text + red icon and red border only"><span>Ink text, red icon and borders<small>Keeps the typography decision, weaker signal.</small></span></label>
+      <button class="queue" type="submit">Queue answer</button>
+    </form>
+    <form class="decision" data-lavish-question="summary-position" onsubmit="return q(event,'summary-position','Error summary position')">
+      <h4>Where the summary lives</h4><p class="q">For both client and server errors.</p>
+      <label class="opt"><input type="radio" name="summary-position" value="Above the send button" checked><span>Above the send button<span class="rec">Rec</span><small>Where the applicant's eyes already are.</small></span></label>
+      <label class="opt"><input type="radio" name="summary-position" value="Top of the form (current server position)"><span>Top of the form<small>Current server behaviour; far from the button on long forms.</small></span></label>
+      <button class="queue" type="submit">Queue answer</button>
+    </form>
+    <form class="decision" data-lavish-question="drafts" onsubmit="return q(event,'drafts','Draft saving')">
+      <h4>Draft saving</h4><p class="q">Keep answers if the tab closes before sending?</p>
+      <label class="opt"><input type="radio" name="drafts" value="sessionStorage, Maker and organisation only, cleared on success" checked><span>This tab only (sessionStorage)<span class="rec">Rec</span><small>Survives reloads and lost connections, gone when the tab closes. Safe on shared computers.</small></span></label>
+      <label class="opt"><input type="radio" name="drafts" value="localStorage with a 'Forget my draft' link"><span>On this device (localStorage)<small>Survives closing the browser. Personal data stays on the device, so the privacy notice needs a line.</small></span></label>
+      <label class="opt"><input type="radio" name="drafts" value="No draft saving"><span>Skip<small>Server already keeps input on validation errors.</small></span></label>
+      <button class="queue" type="submit">Queue answer</button>
+    </form>
+    <form class="decision" data-lavish-question="phone" onsubmit="return q(event,'phone','Phone check')">
+      <h4>Phone check</h4><p class="q">How strict on the mobile number?</p>
+      <label class="opt"><input type="radio" name="phone" value="Soft: at least 8 digits, any format, + allowed" checked><span>At least 8 digits<span class="rec">Rec</span><small>Catches typos, accepts every country.</small></span></label>
+      <label class="opt"><input type="radio" name="phone" value="Keep required-only"><span>Keep as is<small>Any text passes.</small></span></label>
+      <button class="queue" type="submit">Queue answer</button>
+    </form>
+  </div>
+
+  <form class="decision" style="margin-top:16px" data-lavish-question="scope" onsubmit="return scope(event)">
+    <h4>Scope for the build</h4><p class="q">Untick anything to leave out. All three forms get the same fix.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px" id="scopeList"></div>
+    <button class="queue" type="submit">Queue scope</button>
+  </form>
+  <div style="margin-top:16px">
+    <button type="button" class="queue" onclick="copyAll(this)">Copy all answers</button>
+    <span data-lavish-copy-all-status role="status" aria-live="polite" style="margin-left:10px;font-size:14px"></span>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">Design source: the project's own tokens and self-hosted fonts (<code>resources/css/tokens.css</code>, <code>fonts.css</code>, <code>makers.css</code>). Evidence: Playwright against production, 2 Dec 2026.</footer>
+
+<script>
+// findings filter
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const f=b.dataset.f;document.querySelectorAll('.finding').forEach(el=>el.hidden=f!=='all'&&el.dataset.sev!==f);
+}));
+// scope list from findings
+const list=document.getElementById('scopeList');
+document.querySelectorAll('.finding').forEach(el=>{
+  const id=el.querySelector('.id').textContent,t=el.querySelector('h4').textContent;
+  const opt=['H-14','H-15'].includes(id)?'':' checked';
+  list.insertAdjacentHTML('beforeend',`<label class="opt" style="padding:10px"><input type="checkbox" name="items" value="${id}" data-label="${t.replace(/"/g,'&quot;')}"${opt}><span><b>${id}</b> ${t}</span></label>`);
+});
+function q(e,key,label){e.preventDefault();const v=new FormData(e.currentTarget).get(key);
+  if(v&&window.lavish)window.lavish.queuePrompt(label+': '+v,{tag:'choice',text:label+': '+v,element:e.currentTarget,queueKey:key,data:{question:key,answer:v}});return false;}
+function scope(e){e.preventDefault();const items=[...e.currentTarget.querySelectorAll('input[name=items]')].map(i=>({id:i.value,label:i.dataset.label,disposition:i.checked?'build':'skip'}));
+  if(window.lavish)window.lavish.queuePrompt('Build the hardening with this scope. Account for every ID (build or skip) in the completion receipt.',{tag:'tracked-batch',text:'Scope: '+items.filter(i=>i.disposition==='build').length+' items to build',element:e.currentTarget,queueKey:'scope',data:{items}});return false;}
+function copyAll(btn){const out=[];document.querySelectorAll('[data-lavish-question]').forEach(qq=>{const k=qq.dataset.lavishQuestion;const vals=[...qq.querySelectorAll('input:checked')].map(i=>i.type==='checkbox'?i.value:i.value);const un=k==='scope'?[...qq.querySelectorAll('input[type=checkbox]:not(:checked)')].map(i=>i.value):[];
+  out.push(k+': '+vals.join(', ')+(un.length?' | skip: '+un.join(', '):''));});
+  const s=btn.parentElement.querySelector('[data-lavish-copy-all-status]');navigator.clipboard?.writeText(out.join('\n')).then(()=>s.textContent='Answers copied.',()=>s.textContent=out.join(' · '));}
+
+// live demo of proposed validation
+(()=>{
+  const form=document.getElementById('demo');
+  const icon='<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><rect x="9" y="4.5" width="2" height="7" rx="1" fill="#FFF6EA"/><circle cx="10" cy="14.5" r="1.2" fill="#FFF6EA"/></svg>';
+  const inputs=[...form.querySelectorAll('.m-input')],groups=[...form.querySelectorAll('.m-group')];
+  const flagged=new Set();
+  const normUrl=v=>{v=v.trim();if(!v)return v;if(v.startsWith('@'))return v;if(!/^[a-z]+:\/\//i.test(v)&&/^[^\s]+\.[a-z]{2,}(\/.*)?$/i.test(v))return 'https://'+v;return v;};
+  const checkInput=el=>{const v=el.value.trim();if(!v)return el.dataset.msgRequired;
+    if(el.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return el.dataset.msgType;
+    if('url' in el.dataset){try{const u=new URL(v);if(!u.hostname.includes('.'))throw 0}catch{return el.dataset.msgType}}return '';};
+  const checkGroup=g=>g.querySelector('input:checked')?'':g.dataset.msgRequired;
+  const show=(el,msg)=>{const err=el.classList.contains('m-group')?el.querySelector('.m-err'):document.getElementById(el.getAttribute('aria-describedby').split(' ').pop());
+    err.innerHTML=msg?icon+'<span>'+msg+'</span>':'';err.hidden=!msg;
+    if(el.classList.contains('m-group')){msg?el.setAttribute('data-invalid',''):el.removeAttribute('data-invalid')}else el.setAttribute('aria-invalid',msg?'true':'false');};
+  inputs.forEach(el=>{
+    el.addEventListener('blur',()=>{if('url' in el.dataset)el.value=normUrl(el.value);if(el.value.trim()||flagged.has(el)){const m=checkInput(el);show(el,m);m?flagged.add(el):flagged.delete(el);summary(false)}});
+    el.addEventListener('input',()=>{if(flagged.has(el)&&!checkInput(el)){show(el,'');flagged.delete(el);summary(false)}});
+  });
+  groups.forEach(g=>g.addEventListener('change',()=>{if(flagged.has(g)){const m=checkGroup(g);show(g,m);if(!m)flagged.delete(g);summary(false)}}));
+  const sum=document.getElementById('d-summary'),title=document.getElementById('d-sum-title'),ul=document.getElementById('d-sum-list'),ok=document.getElementById('d-ok');
+  function summary(focus){if(sum.hidden&&!focus)return;const items=[...form.querySelectorAll('.m-input,.m-group')].filter(el=>flagged.has(el));
+    ok.hidden=true;if(!items.length){sum.hidden=true;return}
+    title.textContent=items.length===1?'One answer needs a look before you send.':items.length+' answers need a look before you send.';
+    ul.innerHTML=items.map(el=>{const id=el.id;const lbl=el.classList.contains('m-group')?(el.querySelector('legend:not(.sr-only)')?.textContent.replace('*','')||'Calendar confirmation'):form.querySelector('label[for="'+id+'"]').textContent.replace('*','');
+      return `<li><a href="#${id}" data-go="${id}">${lbl.trim()}</a></li>`}).join('');
+    sum.hidden=false;if(focus)sum.focus();}
+  ul.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const t=document.getElementById(a.dataset.go);(t.matches('input')?t:t.querySelector('input')).focus();t.scrollIntoView({block:'center',behavior:'smooth'});});
+  form.addEventListener('submit',e=>{e.preventDefault();
+    inputs.forEach(el=>{if('url' in el.dataset)el.value=normUrl(el.value);const m=checkInput(el);show(el,m);m?flagged.add(el):flagged.delete(el)});
+    groups.forEach(g=>{const m=checkGroup(g);show(g,m);m?flagged.add(g):flagged.delete(g)});
+    if(flagged.size){summary(true)}else{sum.hidden=true;ok.hidden=false}});
+})();
+</script>
+</body>
+</html>

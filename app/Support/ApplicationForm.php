@@ -35,6 +35,20 @@ class ApplicationForm
         return $values;
     }
 
+    /** Trim, and complete a bare domain such as www.example.be with https://. Handles and other text stay as typed. */
+    public static function normaliseUrl(string $value): string
+    {
+        $value = trim($value);
+
+        if ($value === '' || preg_match('~^[a-z][a-z0-9+.-]*://~i', $value)) {
+            return $value;
+        }
+
+        return preg_match('~^[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+(?::\d+)?(?:[/?#]\S*)?$~u', $value) === 1
+            ? 'https://'.$value
+            : $value;
+    }
+
     /** Independent nonces avoid an ever-growing registry; separate secrets bind each audience. */
     public static function token(Request $request, string $audience): string
     {

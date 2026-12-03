@@ -1,5 +1,9 @@
 # Cascade change log
 
+- 2026-12-03: Fixed the volunteer error summary retaining a language error after social media was deselected. A browser regression reproduced the bug before the fix and passes afterward at desktop and mobile widths. [Conditional summary follow-up](build/55-form-validation-hardening.md#conditional-error-summary-follow-up).
+
+- 2026-12-02: Hardened validation on all three application forms after owner approval of findings H-01 to H-15. One shared validator and message source, one error summary above the send button, a new `--error` colour that supersedes Ink errors, lenient links, phone check, character counters and tab-only drafts. [Hardening record](build/55-form-validation-hardening.md).
+
 - 2026-12-02: Added Impact House to the homepage with a link to the venue website. [2027 venue](discovery/01-concerns.md#2027-venue).
 
 - 2026-12-02: Corrected the event to 13 March 2027, updated the public application dates and sharing image, and kept the existing access rules. [December dates](build/50-applications-closed.md#december-dates).
