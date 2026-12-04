@@ -8,7 +8,7 @@
 <div id="{{ $name }}" tabindex="-1"
     data-application-group data-radio-group @if ($required) data-required data-msg-required="{{ $definition?->message($name, 'required') }}" @endif
     @if ($error) data-invalid @endif>
-    <flux:label id="{{ $name }}-label">{{ $label }} @if ($required)<span class="application-form__required-marker" aria-hidden="true">*</span>@endif</flux:label>
+    <flux:label id="{{ $name }}-label">{{ $label }}@if ($required)<x-application.required-marker />@endif</flux:label>
     @if ($hint)<flux:text class="application-form__hint">{{ $hint }}</flux:text>@endif
     <flux:radio.group :name="$name" :value="$previous" class="application-form__checks application-form__enhanced" aria-labelledby="{{ $name }}-label" aria-describedby="{{ $name }}-error">
         @foreach ($options as $value => $optionLabel)

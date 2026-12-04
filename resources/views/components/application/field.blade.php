@@ -20,7 +20,7 @@
     ])->when($type === 'url', fn ($bag) => $bag->merge(['inputmode' => 'url', 'autocomplete' => 'url']));
 @endphp
 <flux:field class="application-form__field">
-    <label for="{{ $name }}"><flux:label id="{{ $name }}-label">{{ $label }}@if ($required) <span class="application-form__required-marker" aria-hidden="true">*</span>@endif</flux:label></label>
+    <label for="{{ $name }}"><flux:label id="{{ $name }}-label">{{ $label }}@if ($required)<x-application.required-marker />@endif</flux:label></label>
     @if ($hint)<flux:text id="{{ $name }}-hint" class="application-form__hint">{{ $hint }}</flux:text>@endif
     @if ($type === 'select')
         <flux:select variant="default" :id="$name" :name="$name" :required="$required && ! $when" aria-labelledby="{{ $name }}-label" aria-describedby="{{ $describedBy }}" {{ $attributes }}>{{ $slot }}</flux:select>

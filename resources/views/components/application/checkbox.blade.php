@@ -13,12 +13,12 @@
         <flux:checkbox id="{{ $id }}-control" :name="$name" :value="$value" :checked="$checked" :required="$required"
             :aria-required="$required ? 'true' : 'false'" :aria-invalid="$invalid ? 'true' : 'false'"
             aria-labelledby="{{ $id }}-label" aria-describedby="{{ $describedBy }}" />
-        <span id="{{ $id }}-label">{{ $slot }} @if ($required)<span class="application-form__required-marker" aria-hidden="true">*</span>@endif</span>
+        <span id="{{ $id }}-label">{{ $slot }}@if ($required)<x-application.required-marker />@endif</span>
     </label>
     <noscript>
         <label class="application-form__choice-row" for="{{ $id }}-native">
             <input type="checkbox" id="{{ $id }}-native" name="{{ $name }}" value="{{ $value }}" @checked($checked) @required($required) @if ($invalid) aria-invalid="true" @endif aria-describedby="{{ $describedBy }}">
-            <span>{{ $slot }} @if ($required)<span class="application-form__required-marker" aria-hidden="true">*</span>@endif</span>
+            <span>{{ $slot }}@if ($required)<x-application.required-marker />@endif</span>
         </label>
     </noscript>
     @if ($showError)<x-application.error :id="$id.'-error'" :message="$error" />@endif

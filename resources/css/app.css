@@ -731,8 +731,6 @@ main:focus { outline: none; }
 .application__context { max-width: 680px; margin-top: 26px; }
 .application__hint { max-width: 680px; margin: 14px 0 0; }
 [role="group"] > .application-form__hint { margin: 4px 0 12px; }
-/* Flux labels are inline-flex, which drops the required marker onto its own line when a long question wraps. */
-[role="group"] > [data-flux-label] { display: block; }
 .application-deadline { font-weight: 600; }
 .application-deadline time { white-space: nowrap; }
 .audience-hero__deadline { margin: 0; }

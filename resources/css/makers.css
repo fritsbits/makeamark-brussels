@@ -50,8 +50,10 @@
 .audience-page [x-cloak] { display:none!important; }
 .audience-page .application-form__field { min-width:0; max-width:none; gap:9px; grid-template-columns:minmax(0,1fr); }
 .audience-page .application-form__field > label { margin:0; }
-.audience-page [data-flux-label] { color:var(--ink); font:600 var(--reading-size)/1.5 var(--font-body); flex-wrap:wrap; gap:0 .3em; }
-.audience-page .application-form__required-marker { color:var(--error); font-size:.8em; font-weight:700; vertical-align:.08em; }
+.audience-page [data-flux-label] { color:var(--ink); font:600 var(--reading-size)/1.5 var(--font-body); display:block; }
+/* One required marker everywhere: inline after the text, so a legend, a label and a checkbox line share one gap and the asterisk never wraps alone. */
+.audience-page .application-form__required-marker { margin-inline-start:.3em; color:var(--error); font-size:.8em; font-weight:700; vertical-align:.08em; white-space:nowrap; }
+.audience-page .application-form__key .application-form__required-marker { margin-inline-start:0; }
 .audience-page :is(.application-form__hint,.application-form__required) { color:var(--ink-brown); font-size:var(--reading-size); line-height:1.6; font-weight:400; }
 .audience-page .application-form__short-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
 .audience-page .application-form__language-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:18px; }
@@ -95,7 +97,6 @@
 .audience-page .application-form__choice-row:has([data-checked]) :is(ui-checkbox,ui-radio):focus-visible { outline-color:var(--cream-light); }
 .audience-page :is(.application-form__choice[data-invalid],[data-application-group][data-invalid]) .application-form__choice-row { border:2px solid var(--error); padding:13px; }
 /* A long question wraps like text, so its required marker stays on the last line with the final word. */
-.audience-page [data-application-group] > [data-flux-label] { display:block; }
 .audience-page .application-form__send { background-color:var(--cream-inset); border-radius:var(--radius-block); padding:28px; }
 .audience-page .application-form__submit { display:inline-flex; justify-content:center; align-items:center; border-radius:var(--radius-pill); height:auto; min-height:52px; max-width:100%; padding:14px 22px; white-space:normal; background-color:var(--red); color:var(--cream-light); border:1px solid var(--red); box-shadow:none; }
 .audience-page .application-form__submit:hover { background-color:var(--ink); border-color:var(--ink); }
