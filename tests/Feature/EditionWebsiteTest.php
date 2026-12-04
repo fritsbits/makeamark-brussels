@@ -32,6 +32,13 @@ class EditionWebsiteTest extends TestCase
         $this->assertSame(1, substr_count($response->getContent(), '<h1'));
     }
 
+    public function test_homepage_lists_gwens_role_as_co_founder_and_organiser(): void
+    {
+        $this->withoutVite()->get('/')->assertOk()
+            ->assertSee('Co-founder and organiser, interior architect and creative activist.')
+            ->assertDontSee('>Interior architect and creative activist.<', false);
+    }
+
     public function test_audience_pages_explain_each_groups_commitment_and_include_their_application(): void
     {
         $this->withoutVite()->get('/makers')->assertOk()
