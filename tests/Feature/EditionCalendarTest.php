@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Content\Homepage;
 use App\Mail\ApplicationReceived;
 use App\Support\EditionCalendar;
+use Carbon\CarbonInterface;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -111,9 +112,9 @@ class EditionCalendarTest extends TestCase
     {
         $this->app->instance(Homepage::class, new class extends Homepage
         {
-            public function data(): array
+            public function data(?CarbonInterface $at = null): array
             {
-                $data = parent::data();
+                $data = parent::data($at);
                 $data['edition']['year'] = 2031;
 
                 return $data;

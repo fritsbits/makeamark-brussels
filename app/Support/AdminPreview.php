@@ -9,6 +9,11 @@ final class AdminPreview
 {
     public static function active(Audience $definition, array $edition): bool
     {
+        // A simulated moment (`preview_at`) shows the page exactly as the public would see it then, so the admin override stays off.
+        if (($edition['asOf'] ?? null) !== null) {
+            return false;
+        }
+
         return ! $definition->isOpen($edition) && self::allowed();
     }
 

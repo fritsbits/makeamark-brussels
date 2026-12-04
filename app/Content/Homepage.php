@@ -2,12 +2,14 @@
 
 namespace App\Content;
 
+use Carbon\CarbonInterface;
 use Illuminate\Support\Str;
 use RuntimeException;
 
 class Homepage
 {
-    public function data(): array
+    /** `$at` is a simulated moment for admin previews of the window. Only page controllers pass it, never the submission endpoint. */
+    public function data(?CarbonInterface $at = null): array
     {
         $site = $this->read('site.json');
         $editions = collect(glob(resource_path('content/editions/*.json')))
@@ -22,7 +24,8 @@ class Homepage
         $edition['photoHeight'] = (int) round(440 * $height / $width);
         // One rule for the whole site: the edition dates decide whether applications are open, the authored status can only close them.
         $edition['authoredStatus'] = $edition['status'];
-        $edition['status'] = ApplicationWindow::status($edition, now());
+        $edition['status'] = ApplicationWindow::status($edition, $at ?? now());
+        $edition['asOf'] = $at;
         // The deadline only makes sense while applications are, or are about to be, open; the date window or a closing status removes it.
         $edition['deadline'] = in_array($edition['status'], ['preparing', 'open'], true) && filled($edition['applicationDeadline'] ?? null)
             ? new \DateTimeImmutable($edition['applicationDeadline'])

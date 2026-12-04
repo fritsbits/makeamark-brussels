@@ -92,6 +92,32 @@ Admins still see and can send a form that is closed by date ([admin preview](#ad
 The closed message and the page say whether the forms are not open yet or the deadline has passed.
 Tests: `tests/Unit/ApplicationWindowTest.php` and `tests/Feature/ApplicationWindowTest.php` freeze the clock at each boundary.
 
+### Previewing another moment
+
+Logged-in admins can see the site as it looks at another moment, with the `preview_at` query parameter.
+The value is read in Brussels time.
+Examples for production:
+
+- `https://letsmakeamark.brussels/makers?preview_at=2026-12-05T08:59` shows the Maker page one minute before opening.
+- `https://letsmakeamark.brussels/makers?preview_at=2026-12-05T09:00` shows it at opening.
+- `https://letsmakeamark.brussels/?preview_at=2027-01-25T00:00` shows the homepage after the deadline.
+
+Accepted formats: `2026-12-05T09:00`, `2026-12-05T09:00:00`, `2026-12-05 09:00` and `2026-12-05` (midnight).
+Add the parameter to each page you open: the preview is not kept between pages.
+This was chosen over a session setting because it is stateless, shareable and cannot stay on by accident.
+A dark banner on top says "Preview of … Brussels. Submissions use the real time." and links to the same page without the parameter.
+
+Rules:
+
+- Only admins can use it. For everyone else the parameter is ignored: no banner, no change, no error.
+- An invalid value changes nothing. The admin sees a banner that the date was not understood.
+- It only changes what the window rule displays: pill, deadline line, open or closed state, closed message and form visibility. With `preview_at` the page is exactly what the public sees at that moment: the admin override of closed forms is off, so a closed form is hidden and there is no "Admin preview" notice. Without `preview_at` nothing changes. Volunteers keep their own rule and ignore it.
+- The submission endpoint never reads it and always uses the real time. A form shown by a simulated opening is still refused for the public before the real opening. Admins can still send a preview application as before ([admin preview](#admin-preview)).
+- Pages with a simulated moment are sent with `Cache-Control: private, no-store`.
+
+Code: `App\Support\PreviewClock` resolves the moment, `Homepage::data($at)` applies it, and the `preview-banner` component shows it.
+Tests: `tests/Feature/PreviewAtTest.php`.
+
 ## Opening-day checklist
 
 Opening follows the edition dates ([date-driven opening](#date-driven-opening)); the release must be live before 09:00 on 5 December 2026. Confirm afterwards that Forge actually created a release.

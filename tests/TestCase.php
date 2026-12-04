@@ -5,6 +5,7 @@ namespace Tests;
 use App\Content\EditionStatus;
 use App\Content\Homepage;
 use Carbon\CarbonImmutable;
+use Carbon\CarbonInterface;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Support\Facades\Http;
 
@@ -32,9 +33,9 @@ abstract class TestCase extends BaseTestCase
         {
             public function __construct(private string $status) {}
 
-            public function data(): array
+            public function data(?CarbonInterface $at = null): array
             {
-                $data = parent::data();
+                $data = parent::data($at);
                 $edition = [...$data['edition'], 'status' => $this->status];
                 $edition['pill'] = EditionStatus::pill($this->status, $edition['year'], $edition['applyUrl'] ?? null, $data['site']['instagramUrl'], $data['site']['edition']['statusLabels']);
 

@@ -9,11 +9,13 @@ use App\Support\ApplicationForm;
 use App\Support\ApplicationPrint;
 use App\Support\ApplicationSpamProtection;
 use App\Support\Audiences;
+use App\Support\PreviewClock;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
 class AudiencePageController extends Controller
 {
-    public function __invoke(string $audience, Homepage $homepage): Response
+    public function __invoke(string $audience, Request $request, Homepage $homepage): Response
     {
         $confirmation = request()->session()->pull('application_confirmations.'.$audience);
         $submitted = is_array($confirmation) && ($confirmation['expires_at'] ?? 0) >= time();
@@ -23,7 +25,7 @@ class AudiencePageController extends Controller
             ? Application::query()->where('audience', 'organisations')->find($confirmation['application_id'] ?? null)
             : null;
 
-        $page = self::pageData($audience, $homepage->data());
+        $page = self::pageData($audience, $homepage->data(PreviewClock::resolve($request)));
         $response = response()->view('audience', [
             ...$page,
             'submitted' => $submitted,
@@ -32,7 +34,7 @@ class AudiencePageController extends Controller
         ]);
 
         // A closed form shown to an admin must never be cached and served to the public.
-        return $page['adminPreview'] ? $response->header('Cache-Control', 'private, no-store') : $response;
+        return $page['adminPreview'] || PreviewClock::state($request) !== null ? $response->header('Cache-Control', 'private, no-store') : $response;
     }
 
     /** Shared with the local messaging preview, which renders the same page. */

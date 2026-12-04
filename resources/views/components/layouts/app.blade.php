@@ -39,6 +39,7 @@
 </head>
 <body @class(['public-site' => $publicTypography])>
     <a class="skip-link" href="#main">Skip to content</a>
+    <x-preview-banner />
     {{ $slot }}
     @livewireScripts
     @fluxScripts

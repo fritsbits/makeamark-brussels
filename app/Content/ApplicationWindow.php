@@ -64,7 +64,7 @@ final class ApplicationWindow
     public static function deadlinePassed(array $edition): bool
     {
         return in_array($edition['authoredStatus'] ?? $edition['status'], ['preparing', 'open'], true)
-            && self::closes($edition)?->lte(now()) === true;
+            && self::closes($edition)?->lte($edition['asOf'] ?? now()) === true;
     }
 
     /** The last day applications are accepted, for display. */
