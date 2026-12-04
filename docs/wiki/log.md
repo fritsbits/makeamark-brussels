@@ -1,5 +1,7 @@
 # Cascade change log
 
+- 2026-12-04: Gave Makers, organisations and volunteers their own confirmation text, shared by the page and the receipt mail through one class. Gwen's phone number (site setting) and the number of organisations (edition setting) are no longer hard-coded. [Confirmations per audience](build/57-confirmations-per-audience.md), B-054.
+
 - 2026-12-04: Added an admin-only `preview_at` URL parameter to see the application window at another Brussels moment, for example `/makers?preview_at=2026-12-05T09:00`. It changes only what the pages display. The submission endpoint keeps the real clock, and a banner says so. Guests and invalid values are ignored. [Previewing another moment](build/50-applications-closed.md#previewing-another-moment), B-040.
 
 - 2026-12-04: Built Maker round two locally: a required work-experience choice with year ranges and an "Other" text, two planning-meeting time slots in place of the free-text availability question, and a shorter open intro. Admin shows the new answers with labels; older free-text answers stay readable. [Maker round two](build/51-gwen-form-requests.md#maker-round-two), B-053.

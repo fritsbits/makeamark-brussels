@@ -69,6 +69,10 @@ class ApplicationFlowTest extends TestCase
             $this->withoutVite()->get('/'.$audience)->assertOk()
                 ->assertSee('Application received')
                 ->assertSee('Expect to hear from us by 5 February 2027.')
+                ->assertSee($audience === 'makers' ? 'Thank you! Your Maker application has been saved for the 2027 edition.' : 'Thank you! Your Organisation application has been saved for the 2027 edition.')
+                ->assertSee('Questions? Email')
+                ->assertSee('call Gwen')
+                ->assertSee('0468 111 978')
                 ->assertDontSee('class="application-form"', false);
             $this->get('/'.$audience)->assertSee('class="application-form"', false);
         }

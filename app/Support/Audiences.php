@@ -62,8 +62,6 @@ class Audiences
             nameField: 'name',
             pageTitle: 'For Makers',
             pageDescription: 'Learn what to expect when you volunteer as a Maker for the Make a Mark Brussels 2027 edition.',
-            receiptThanks: 'Thanks for putting your hand up.',
-            reviewFocus: 'your skills and availability',
             fields: [
                 'name' => 255, 'email' => 255, 'phone' => 80, 'motivation' => 5000, 'referral' => 1000,
                 'postal_code' => 20, 'municipality' => 120,
@@ -152,8 +150,6 @@ class Audiences
             nameField: 'contact_name',
             pageTitle: 'For social organisations',
             pageDescription: 'Learn how your Brussels social organisation can bring a communication, design, or digital challenge to Make a Mark.',
-            receiptThanks: 'Thanks for bringing your challenge.',
-            reviewFocus: 'your organisation and challenge',
             fields: [
                 'organisation_name' => 255, 'email' => 255, 'mission' => 5000,
                 'social_media' => 2000, 'website' => 2000, 'challenge' => 5000, 'challenge_other' => 255,
@@ -227,8 +223,6 @@ class Audiences
             nameField: 'name',
             pageTitle: 'For volunteers',
             pageDescription: 'Photograph, film or run social media for the Make a Mark Brussels 2027 edition.',
-            receiptThanks: 'Thanks for offering to capture the day.',
-            reviewFocus: 'your work and availability',
             fields: ['name' => 255, 'email' => 255, 'phone' => 80, 'portfolio' => 2000, 'role_notes' => 2000],
             checkboxes: ['date_confirmed'],
             lists: ['roles' => 3, 'languages' => 3, 'day_parts' => 2],

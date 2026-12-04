@@ -1,5 +1,7 @@
 # Product knowledge index
 
+Confirmations: [per-audience text](build/57-confirmations-per-audience.md) on the page and in the receipt mail, from one source, with Gwen's phone number and the organisation count as settings (B-054).
+
 Applications open and close on the edition dates: [date-driven opening](build/50-applications-closed.md#date-driven-opening) opens the Maker and organisation forms on 5 December 2026 at 09:00 and closes them after 24 January 2027, Brussels time (B-040). The status only brakes.
 
 Calendar saving: [optional save-the-date action](build/56-add-to-calendar.md) implements the owner's chosen application, receipt and email placements using native links and a year-specific calendar download. Deployed 2026-12-04; B-052 tracks calendar-client checks on devices.

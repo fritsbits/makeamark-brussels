@@ -1,10 +1,10 @@
 <p>Hi {{ $applicantName }},</p>
 
-<p>We’ve received your {{ \App\Support\Audiences::find($audience)->noun }} application for Make a Mark Brussels {{ $editionYear }}.</p>
+<p>{{ $confirmation->saved }}</p>
 
-<p>The organising team will review it. We’ll be in touch about the next steps.</p>
-
-<p>Applying does not guarantee a place.</p>
+@foreach ($confirmation->next as $paragraph)
+    <p>{{ $paragraph }}</p>
+@endforeach
 
 <p><strong>Save the date</strong><br>
     {{ $calendar->title }}<br>
@@ -18,4 +18,6 @@
     @endforeach
 </p>
 
-<p>Thank you,<br>The Make a Mark Brussels team</p>
+<p>Questions? Email <a href="mailto:{{ $confirmation->email }}">{{ $confirmation->email }}</a> or call {{ $confirmation->phoneContact }} <a href="{{ $confirmation->phoneHref() }}">{{ $confirmation->phone }}</a></p>
+
+<p>{{ $confirmation->signoff ?? 'The Make a Mark Brussels team' }}</p>

@@ -682,7 +682,7 @@ main:focus { outline: none; }
 .application-receipt .application-receipt__title { max-width: 10ch; margin: 0; color: var(--cream-light); font-size: clamp(48px, 5.5vw, 78px); line-height: .98; }
 .application-receipt .application-receipt__thanks { margin: 24px 0 0; color: var(--cream-light); }
 .application-receipt__details { min-width: 0; max-width: 55ch; }
-.application-receipt .application-receipt__saved { margin: 0; font-weight: 600; }
+.application-receipt .application-receipt__signoff { margin-top: 16px; font-weight: 600; }
 .application-receipt__next { margin-top: 28px; }
 .application-receipt .application-receipt__subtitle { margin: 0 0 12px; color: var(--red-2); font-size: var(--fs-h3); }
 .application-receipt__delivery { margin-block: 28px; padding-top: 20px; border-top: 1px solid var(--cream-rule); }

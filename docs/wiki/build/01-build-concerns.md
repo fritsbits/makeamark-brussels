@@ -123,10 +123,11 @@ Local [admin test records](31-admin-workspace.md#local-test-data) are fictional;
 B-004 remains open for the actual Airtable migration. Real account setup in
 B-009 is unchanged.
 
-**Status:** 3 Open · 17 Partly · 34 Closed
+**Status:** 3 Open · 17 Partly · 35 Closed
 
 | ID | Concern | Why it remains open | Next step |
 | --- | --- | --- | --- |
+| B-054 | Closed: what should each audience read after applying, and should the receipt mail say the same? | Each audience has Gwen's own text, written once for page and mail, with the phone number and organisation count as settings. [Confirmations per audience](57-confirmations-per-audience.md). | None. Check the receipt mail in a real inbox after the next release. |
 | B-053 | Partly resolved: what do Gwen's second-round Maker requests change in the form? | Built work experience as a required single choice with year ranges, replaced the free-text meeting availability with two time slots, and shortened the open intro. Older free-text answers stay readable in the admin. [Maker round two](51-gwen-form-requests.md#maker-round-two). | Verify the release in production, and check with Gwen that the slot labels and the typed February week match her intent. |
 | B-052 | Partly resolved: how can applicants conveniently save the event to their calendar? | Owner selected native links and an all-day placeholder in applications, receipts and receipt emails, with availability wording. Deployed on 2026-12-04 and checked in production. [Decision and delivery](56-add-to-calendar.md). | Check saving in actual Google, Apple and Microsoft calendars on target devices. |
 | B-051 | Closed: why do applicants get errors in waves, in browser wording, with overlapping messages? | Implemented all fifteen findings H-01 to H-15 as one shared validator, server-owned messages, one summary above the send button and the `--error` colour. Verified locally on all three forms at 1280px and 390px. The 3 December follow-up fixes stale conditional errors in the volunteer summary; its browser regression passes at both widths. [Hardening record](55-form-validation-hardening.md#conditional-error-summary-follow-up). | Watch the live forms after release. Screen reader output is not yet checked. |

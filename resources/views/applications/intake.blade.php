@@ -2,19 +2,21 @@
     @include('applications.privacy-note')
 @endunless
 @if ($submitted)
+    @php($confirmation = \App\Support\ApplicationConfirmation::for($definition, $edition, $site))
     <div class="application-receipt" data-draft-clear="application-draft:{{ $definition->slug }}">
         <div class="application-receipt__celebration">
             <span class="application-receipt__stamp" aria-hidden="true"><flux:icon.check class="application-receipt__check" /></span>
             <flux:heading level="2" id="application-heading" class="h-display application-receipt__title">Application received.</flux:heading>
-            <flux:text class="application-receipt__thanks">{{ $definition->receiptThanks }}</flux:text>
+            <flux:text class="application-receipt__thanks" role="status">{{ $confirmation->saved }}</flux:text>
         </div>
         <div class="application-receipt__details">
-            <flux:text class="application-receipt__saved" role="status">Your {{ $definition->noun }} application has been saved for the {{ $edition['year'] }} edition.</flux:text>
             <div class="application-receipt__next">
                 <flux:heading level="3" class="h-display application-receipt__subtitle">What happens next</flux:heading>
-                <flux:text>The organising team will review {{ $definition->reviewFocus }} as part of selection. Applying does not guarantee a place.</flux:text>
-                @if (filled($edition['selectionReplyDate'] ?? null) && now('Europe/Brussels')->toDateString() <= $edition['selectionReplyDate'])
-                    <flux:text>Expect to hear from us by {{ (new \DateTimeImmutable($edition['selectionReplyDate']))->format('j F Y') }}.</flux:text>
+                @foreach ($confirmation->next as $paragraph)
+                    <flux:text>{{ $paragraph }}</flux:text>
+                @endforeach
+                @if ($confirmation->signoff)
+                    <flux:text class="application-receipt__signoff">{{ $confirmation->signoff }}</flux:text>
                 @endif
             </div>
         @if (! empty($printableAnswers))
@@ -41,7 +43,7 @@
                 @else
                     <flux:text>No receipt email has been sent. You don’t need to apply again.</flux:text>
                 @endif
-                <flux:text>Questions? <a href="mailto:{{ $site['email'] }}">Email the organising team</a>.</flux:text>
+                <flux:text>Questions? Email <a href="mailto:{{ $confirmation->email }}">{{ $confirmation->email }}</a> or call {{ $confirmation->phoneContact }} <a href="{{ $confirmation->phoneHref() }}">{{ $confirmation->phone }}</a></flux:text>
             </div>
             <x-pill href="/">Back to the edition</x-pill>
         </div>

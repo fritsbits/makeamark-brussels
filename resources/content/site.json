@@ -4,6 +4,10 @@
   "domain": "https://letsmakeamark.brussels",
   "instagramUrl": "https://www.instagram.com/lets_makeamarkbxl/",
   "email": "makeamarkbxl@gmail.com",
+  "phone": {
+    "name": "Gwen",
+    "number": "0468 111 978"
+  },
   "globalSiteUrl": "https://www.letsmakeamark.org/",
   "firstEditionYear": 2016,
   "meta": {

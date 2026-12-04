@@ -126,7 +126,7 @@ class EditionCalendarTest extends TestCase
         $this->assertStringNotContainsString('/calendar/2031.ics', $html);
         $document = new \DOMDocument;
         @$document->loadHTML($html);
-        $links = (new \DOMXPath($document))->query('//a');
+        $links = (new \DOMXPath($document))->query('//a[starts-with(@href, "http")]');
         $this->assertCount(4, $links);
         foreach ($links as $link) {
             $this->assertStringNotContainsString('Calendar Tester', urldecode($link->getAttribute('href')));

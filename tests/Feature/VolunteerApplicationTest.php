@@ -106,12 +106,13 @@ class VolunteerApplicationTest extends TestCase
         $this->assertNull($application->assigned_roles);
         $this->assertSame(['English', 'French'], $application->answers['languages']);
         Mail::assertSent(ApplicationReceived::class, fn (ApplicationReceived $mail): bool => $mail->audience === 'volunteers'
-            && str_contains($mail->render(), 'your volunteer application'));
+            && str_contains($mail->render(), 'Your volunteer application has been saved for the 2027 edition.'));
 
         $this->get('/volunteers')->assertOk()
-            ->assertSee('Thanks for offering to capture the day.')
-            ->assertSee('Expect to hear from us by 5 February 2027.')
-            ->assertSee('Your volunteer application has been saved for the 2027 edition.');
+            ->assertSee('Thank you! Your volunteer application has been saved for the 2027 edition.')
+            ->assertSee('We will review your work and availability as part of selection. Applying does not guarantee a place. Expect to hear from us by 5 February 2027.')
+            ->assertSee('Questions?')
+            ->assertSee('0468 111 978');
     }
 
     public function test_a_replayed_form_saves_once(): void

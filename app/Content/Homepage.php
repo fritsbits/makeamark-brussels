@@ -46,6 +46,15 @@ class Homepage
         ];
     }
 
+    /** One edition's authored content, without the derived fields `data()` adds; receipts resolve the edition the application was made for. */
+    public function editionForYear(int $year): array
+    {
+        $file = 'editions/'.$year.'.json';
+        abort_unless($year >= 1000 && $year <= 9999 && is_file(resource_path('content/'.$file)), 404);
+
+        return $this->read($file);
+    }
+
     public function site(): array
     {
         return $this->read('site.json');
