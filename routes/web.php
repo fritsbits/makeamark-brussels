@@ -24,6 +24,9 @@ if (app()->environment('local', 'testing')) {
     Route::get('/tools/messaging/{audience}', [MessagingPreviewController::class, 'audience'])
         ->whereIn('audience', ['makers', 'organisations'])->name('tools.messaging.audience');
 
+    Route::get('/tools/confirmation/{audience}', [MessagingPreviewController::class, 'confirmation'])
+        ->whereIn('audience', Audiences::slugs())->name('tools.confirmation');
+
     Route::get('/tools/riso', function (Homepage $homepage) {
         abort_unless(app()->environment('local', 'testing'), 404);
 

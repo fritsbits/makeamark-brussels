@@ -14,10 +14,15 @@ final readonly class ApplicationConfirmation
 {
     private const TEAM = 'Team Make a Mark Brussels (Gwen & Piet & Bernard & Frederik)';
 
-    /** @param list<string> $next Paragraphs under "What happens next". */
+    /**
+     * @param  list<string>  $next  Paragraphs under "What happens next" (the receipt mail uses these).
+     * @param  list<array{key: string, when: string, title: string, body: ?string}>  $steps  The same story as a sequence, for the page.
+     */
     private function __construct(
         public string $saved,
         public array $next,
+        public array $steps,
+        public ?string $closing,
         public ?string $signoff,
         public string $email,
         public string $phone,
@@ -44,14 +49,42 @@ final readonly class ApplicationConfirmation
             ], null],
         };
 
+        // The last sentence of the maker and organisation text is the warm sign-off line; the page sets it apart.
+        $closing = $audience->slug === 'volunteers' ? null : array_pop($sentences);
+        $selection = implode(' ', array_filter($sentences));
+
         return new self(
             saved: 'Thank you! Your '.$label.' application has been saved for the '.$edition['year'].' edition.',
-            next: [implode(' ', array_filter($sentences))],
+            next: [implode(' ', array_filter([...$sentences, $closing]))],
+            steps: self::steps($audience, $edition, $selection, $reply),
+            closing: $closing,
             signoff: $signoff,
             email: $site['email'],
             phone: $site['phone']['number'],
             phoneContact: $site['phone']['name'],
         );
+    }
+
+    /** Applied, selection, planning meeting, the day. Volunteers get no team, so their story stops at selection. */
+    private static function steps(Audience $audience, array $edition, string $selection, ?string $reply): array
+    {
+        $steps = [
+            ['key' => 'applied', 'when' => 'Done', 'title' => 'You applied', 'body' => null],
+            ['key' => 'selection', 'when' => $reply ? 'By '.(new DateTimeImmutable($edition['selectionReplyDate']))->format('j M') : 'Next', 'title' => 'Selection', 'body' => $selection],
+        ];
+
+        $planning = match ($audience->slug) {
+            'makers' => 'We match teams around each organisation’s challenge. Selected Makers then meet their team and organisation in a planning meeting.',
+            'organisations' => 'We match a team of Makers to your challenge. You meet them in a planning meeting before the event.',
+            default => null,
+        };
+
+        if ($planning) {
+            $steps[] = ['key' => 'planning', 'when' => 'Before the day', 'title' => 'Planning meeting', 'body' => $planning];
+            $steps[] = ['key' => 'day', 'when' => 'The day', 'title' => $edition['dates'], 'body' => $edition['calendar']['location'] ?? null];
+        }
+
+        return $steps;
     }
 
     /** Where a phone link should dial: digits only. */

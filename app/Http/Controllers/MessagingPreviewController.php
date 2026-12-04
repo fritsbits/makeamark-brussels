@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Content\Homepage;
+use App\Support\PreviewClock;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
 class MessagingPreviewController extends Controller
@@ -15,6 +17,16 @@ class MessagingPreviewController extends Controller
     public function audience(string $audience, Homepage $homepage): Response
     {
         return $this->preview('audience', AudiencePageController::pageData($audience, $homepage->data()));
+    }
+
+    /** The "Application received" step without submitting a form. `?mail=0` shows the no-receipt variant. */
+    public function confirmation(string $audience, Request $request, Homepage $homepage): Response
+    {
+        return $this->preview('audience', [
+            ...AudiencePageController::pageData($audience, $homepage->data(PreviewClock::resolve($request))),
+            'submitted' => true,
+            'emailSent' => $request->query('mail') !== '0',
+        ]);
     }
 
     public function compare(Homepage $homepage): Response

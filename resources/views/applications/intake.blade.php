@@ -9,9 +9,37 @@
         <div class="application-receipt__details">
             <div class="application-receipt__next">
                 <flux:heading level="3" class="h-display application-receipt__subtitle">What happens next</flux:heading>
-                @foreach ($confirmation->next as $paragraph)
-                    <flux:text>{{ $paragraph }}</flux:text>
-                @endforeach
+                <ol class="receipt-steps">
+                    @foreach ($confirmation->steps as $step)
+                        <li class="receipt-step receipt-step--{{ $step['key'] }}" style="--i: {{ $loop->index }}"@if ($step['key'] === 'selection') aria-current="step"@endif>
+                            <span class="receipt-step__node" aria-hidden="true">
+                                @if ($step['key'] === 'applied')
+                                    <flux:icon.check class="receipt-step__icon" />
+                                @elseif ($step['key'] === 'day')
+                                    <flux:icon.calendar-days class="receipt-step__icon" />
+                                @else
+                                    {{ $loop->iteration }}
+                                @endif
+                            </span>
+                            <div class="receipt-step__content">
+                                <p class="receipt-step__when">{{ $step['when'] }}</p>
+                                <flux:heading level="4" class="h-display receipt-step__title">{{ $step['title'] }}</flux:heading>
+                                @if ($step['body'])
+                                    <flux:text class="receipt-step__body">{{ $step['body'] }}</flux:text>
+                                @endif
+                                @if ($step['key'] === 'day')
+                                    <x-edition-calendar :edition="$edition" :site="$site" :show-date="false" />
+                                @endif
+                            </div>
+                        </li>
+                    @endforeach
+                </ol>
+                @if ($confirmation->steps[array_key_last($confirmation->steps)]['key'] !== 'day')
+                    <x-edition-calendar :edition="$edition" :site="$site" />
+                @endif
+                @if ($confirmation->closing)
+                    <flux:text class="application-receipt__closing">{{ $confirmation->closing }}</flux:text>
+                @endif
                 @if ($confirmation->signoff)
                     <flux:text class="application-receipt__signoff">{{ $confirmation->signoff }}</flux:text>
                 @endif
@@ -33,7 +61,6 @@
                 </dl>
             </section>
         @endif
-            <x-edition-calendar :edition="$edition" :site="$site" />
             <div class="application-receipt__delivery">
                 @if ($emailSent)
                     <flux:text>A receipt email has been sent to the address you provided.</flux:text>

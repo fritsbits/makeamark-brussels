@@ -99,4 +99,32 @@ class ApplicationConfirmationTest extends TestCase
         $this->travelTo('2027-02-05 22:00:00');
         $this->assertStringContainsString('Expect to hear from us by 5 February 2027.', (new ApplicationReceived('X', 'makers', 2027))->render());
     }
+
+    public function test_the_page_tells_the_story_as_a_sequence(): void
+    {
+        $this->travelTo('2027-01-20 12:00:00');
+        $homepage = app(Homepage::class);
+        $steps = fn (string $slug): array => ApplicationConfirmation::for(Audiences::find($slug), $homepage->editionForYear(2027), $homepage->site())->steps;
+
+        $this->assertSame(['applied', 'selection', 'planning', 'day'], array_column($steps('makers'), 'key'));
+        $this->assertSame(['applied', 'selection', 'planning', 'day'], array_column($steps('organisations'), 'key'));
+        $this->assertSame(['applied', 'selection'], array_column($steps('volunteers'), 'key'));
+        $this->assertSame('By 5 Feb', $steps('makers')[1]['when']);
+        $this->assertSame('Saturday 13 March 2027', $steps('makers')[3]['title']);
+
+        $this->travelTo('2027-02-06 09:00:00');
+        $this->assertSame('Next', $steps('makers')[1]['when']);
+    }
+
+    public function test_the_local_preview_shows_the_confirmation_without_a_submission(): void
+    {
+        foreach (['makers', 'organisations', 'volunteers'] as $slug) {
+            $this->withoutVite()->get('/tools/confirmation/'.$slug)->assertOk()
+                ->assertSee('Application received')
+                ->assertSee('What happens next')
+                ->assertSee('A receipt email has been sent');
+        }
+
+        $this->withoutVite()->get('/tools/confirmation/makers?mail=0')->assertSee('No receipt email has been sent');
+    }
 }

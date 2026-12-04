@@ -720,23 +720,57 @@ main:focus { outline: none; }
 /* Fragment navigation focuses this reading region, rather than a control. */
 .application--inline:focus { outline: none; }
 .audience-page .application.application--submitted { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-.application-receipt { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
-.application-receipt__celebration { padding: clamp(28px, 4vw, 52px); border-radius: var(--radius-block); background: var(--red); color: var(--cream-light); }
-.application-receipt__stamp { display: grid; place-items: center; width: 68px; height: 68px; margin-bottom: 32px; border: 2px solid currentColor; border-radius: 50%; transform: rotate(-8deg); animation: receipt-stamp 420ms cubic-bezier(.16, 1, .3, 1); }
-.application-receipt__check { width: 36px; height: 36px; }
-.application-receipt .application-receipt__title { max-width: 10ch; margin: 0; color: var(--cream-light); font-size: clamp(48px, 5.5vw, 78px); line-height: .98; }
-.application-receipt .application-receipt__thanks { margin: 24px 0 0; color: var(--cream-light); }
+.application-receipt { --receipt-ease: cubic-bezier(.16, 1, .3, 1); display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
+.application-receipt__celebration { position: sticky; top: 110px; padding: clamp(28px, 4vw, 52px); border-radius: var(--radius-block); background: var(--red); color: var(--cream-light); animation: receipt-card-land 360ms var(--receipt-ease) backwards; }
+/* The stamp lands, ink rings out from it, then the check is drawn and the headline is wiped in. One sequence, ~1.9s, then the timeline follows. */
+.application-receipt__stamp { position: relative; display: grid; place-items: center; width: 88px; height: 88px; margin-bottom: 36px; border: 3px solid currentColor; border-radius: 50%; transform: rotate(-8deg); animation: receipt-stamp 460ms var(--receipt-ease) 180ms backwards; }
+.application-receipt__stamp::after { content: ""; position: absolute; inset: -3px; border: 2px solid currentColor; border-radius: 50%; opacity: 0; animation: receipt-ink 900ms ease-out 560ms backwards; }
+.application-receipt__check { width: 46px; height: 46px; }
+.application-receipt__check path { stroke-dasharray: 40; stroke-dashoffset: 0; animation: receipt-draw 420ms var(--receipt-ease) 560ms backwards; }
+.application-receipt .application-receipt__title { max-width: 10ch; margin: 0; color: var(--cream-light); font-size: clamp(48px, 5.5vw, 78px); line-height: .98; animation: receipt-wipe 620ms var(--receipt-ease) 520ms backwards; }
+.application-receipt .application-receipt__thanks { margin: 24px 0 0; color: var(--cream-light); animation: receipt-rise 520ms var(--receipt-ease) 900ms backwards; }
 .application-receipt__details { min-width: 0; max-width: 55ch; }
 .application-receipt .application-receipt__signoff { margin-top: 16px; font-weight: 600; }
-.application-receipt__next { margin-top: 28px; }
-.application-receipt .application-receipt__subtitle { margin: 0 0 12px; color: var(--red-2); font-size: var(--fs-h3); }
-.application-receipt__delivery { margin-block: 28px; padding-top: 20px; border-top: 1px solid var(--cream-rule); }
+.application-receipt__next { margin-top: 0; }
+.application-receipt .application-receipt__subtitle { margin: 0 0 28px; color: var(--red-2); font-size: var(--fs-h2); line-height: .98; animation: receipt-rise 520ms var(--receipt-ease) 1000ms backwards; }
+.application-receipt .application-receipt__closing { margin: 8px 0 0; font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 600; line-height: 1; color: var(--red-2); animation: receipt-rise 520ms var(--receipt-ease) 2000ms backwards; }
+.application-receipt .application-receipt__closing + .application-receipt__signoff { margin-top: 10px; }
+/* What happens next as a sequence: done, now waiting, then the two steps that follow. The day is the destination, so it is the loudest. */
+.receipt-steps { --node: 48px; list-style: none; margin: 0; padding: 0; }
+.receipt-step { --step-delay: calc(1100ms + var(--i) * 230ms); position: relative; display: grid; grid-template-columns: var(--node) minmax(0, 1fr); column-gap: 20px; padding-bottom: 32px; }
+.receipt-step:last-child { padding-bottom: 8px; }
+.receipt-step::before { content: ""; position: absolute; left: calc(var(--node) / 2 - 1px); top: var(--node); bottom: -2px; width: 2px; background: var(--cream-rule); transform-origin: top; animation: receipt-line 380ms var(--receipt-ease) calc(var(--step-delay) + 160ms) backwards; }
+.receipt-step--applied::before { background: var(--red); }
+.receipt-step:last-child::before { display: none; }
+.receipt-step__node { position: relative; display: grid; place-items: center; width: var(--node); height: var(--node); border: 2px solid var(--ink-brown); border-radius: 50%; background: var(--cream); color: var(--ink-brown); font: 600 26px/1 var(--font-display); animation: receipt-node 460ms var(--receipt-ease) var(--step-delay) backwards; }
+.receipt-step__icon { width: 24px; height: 24px; }
+.receipt-step--applied .receipt-step__node { border-color: var(--red); background: var(--red); color: var(--cream-light); }
+.receipt-step--selection .receipt-step__node { border-color: var(--red); color: var(--red); }
+.receipt-step--selection .receipt-step__node::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; box-shadow: 0 0 0 0 rgb(195 63 64 / 45%); animation: receipt-wait 1500ms ease-out calc(var(--step-delay) + 700ms) 3; }
+.receipt-step--day .receipt-step__node { border-color: var(--ink); background: var(--ink); color: var(--cream-light); }
+.receipt-step__content { min-width: 0; padding-top: 2px; animation: receipt-rise 520ms var(--receipt-ease) var(--step-delay) backwards; }
+.application-receipt .receipt-step__when { margin: 0 0 4px; color: var(--ink-brown); font-size: var(--fs-small); font-weight: 600; letter-spacing: var(--track-caps); text-transform: uppercase; }
+.receipt-step--selection .receipt-step__when { color: var(--red); }
+.application-receipt .receipt-step__title { margin: 0; color: var(--ink); font-size: var(--fs-h3); line-height: 1; }
+.application-receipt .receipt-step__body { margin: 10px 0 0; }
+.receipt-step--applied .receipt-step__title { color: var(--ink-brown); }
+.application-receipt .receipt-step--day .receipt-step__title { color: var(--red-2); font-size: clamp(44px, 5vw, 68px); line-height: .94; }
+.application-receipt .receipt-step--day .edition-calendar { margin-top: 12px; padding-top: 4px; border-top: 0; }
+.application-receipt__delivery { margin-block: 32px 28px; padding-top: 20px; border-top: 1px solid var(--cream-rule); }
 .application-receipt__delivery p { margin: 0 0 12px; }
 .application-receipt__delivery a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .application-receipt__delivery a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-@keyframes receipt-stamp { from { transform: translateY(-8px) scale(1.12) rotate(-14deg); } to { transform: rotate(-8deg); } }
-@media (max-width: 860px) { .application-receipt { grid-template-columns: minmax(0, 1fr); } }
-@media (prefers-reduced-motion: reduce) { .application-receipt__stamp { animation: none; transform: none; } }
+@keyframes receipt-card-land { from { opacity: 0; transform: translateY(14px); } }
+@keyframes receipt-stamp { 0% { opacity: 0; transform: translateY(-28px) scale(1.5) rotate(-22deg); } 60% { opacity: 1; } 100% { transform: rotate(-8deg); } }
+@keyframes receipt-ink { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(2.1); } }
+@keyframes receipt-draw { from { stroke-dashoffset: 40; } }
+@keyframes receipt-wipe { from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(18px); } to { clip-path: inset(0 0 -10% 0); } }
+@keyframes receipt-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes receipt-node { from { opacity: 0; transform: scale(.5); } }
+@keyframes receipt-line { from { transform: scaleY(0); } }
+@keyframes receipt-wait { 0% { box-shadow: 0 0 0 0 rgb(195 63 64 / 45%); } 100% { box-shadow: 0 0 0 16px rgb(195 63 64 / 0%); } }
+@media (max-width: 860px) { .application-receipt { grid-template-columns: minmax(0, 1fr); } .application-receipt__celebration { position: static; } .receipt-steps { --node: 40px; } .receipt-step { column-gap: 16px; } }
+@media (prefers-reduced-motion: reduce) { .application-receipt :is(.application-receipt__celebration, .application-receipt__stamp, .application-receipt__stamp::after, .application-receipt__check path, .application-receipt__title, .application-receipt__thanks, .application-receipt__subtitle, .application-receipt__closing, .receipt-step__node, .receipt-step__node::after, .receipt-step::before, .receipt-step__content) { animation: none; } }
 .application--inline .application__title { margin-top: 0; font-size: var(--fs-h2); }
 .application__title { margin-bottom: 28px; }
 .application__notice { max-width: 720px; padding: 16px 0; border-top: 1px solid var(--cream-rule); border-bottom: 1px solid var(--cream-rule); }
