@@ -1,5 +1,7 @@
 # Cascade change log
 
+- 2026-12-04: Widened the space between fields in all application forms to 32px and top-aligned fields that share a row, so an error message no longer pushes the neighbouring input down. The Maker planning-meeting question now has a short label, "When can you meet for the planning meeting?", with Gwen's full wording as hint. [Build note 51](build/51-gwen-form-requests.md)
+
 - 2026-12-04: While applications are open, the homepage card "The 2027 edition" shows two buttons side by side, "As a Maker" and "As an organisation", linking to each form, above the "Apply by" line. Owner request after testing the organiser preview.
 
 - 2026-12-04: Added a secret organiser preview link, `/preview/<token>`, for organisers without an admin account. The session then sees every page at the opening moment and can send the forms until the real opening. The token is `ORGANISER_PREVIEW_TOKEN` on Forge. [Organiser preview link](build/50-applications-closed.md#organiser-preview-link), B-040.

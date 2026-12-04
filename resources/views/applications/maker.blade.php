@@ -52,7 +52,7 @@
         <legend>Practical details</legend>
         <x-application.checkbox name="date_confirmed" id="date_confirmed" required :checked="in_array(old('date_confirmed'), ['1', 1, true], true)">I’m available on {{ $edition['dates'] }}.</x-application.checkbox>
         <x-edition-calendar :edition="$edition" :site="$site" :show-date="false" />
-        <x-application.choice-group name="meeting_slots" prefix="meeting-slot" label="What time of day are you available to meet for your pre-event planning meeting during the week of 15-19 February 2027? We’ll do our best!" :options="\App\Support\MeetingSlots::options()" />
+        <x-application.choice-group name="meeting_slots" prefix="meeting-slot" label="When can you meet for the planning meeting?" hint="What time of day are you available to meet for your pre-event planning meeting during the week of 15–19 February 2027? Choose at least one. We’ll do our best!" :options="\App\Support\MeetingSlots::options()" />
         <x-application.checkbox name="full_commitment" id="full_commitment" required :checked="in_array(old('full_commitment'), ['1', 1, true], true)">If selected, I can take part for the full event and join a planning meeting.</x-application.checkbox>
     </fieldset>
 </x-application.form>
