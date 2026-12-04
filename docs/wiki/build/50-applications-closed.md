@@ -9,8 +9,8 @@ sources:
   - "../../raw/2026-11-05-production-mail-setup.md"
   - "../../raw/2026-11-26-admin-form-preview-decision.md"
 phase: Build
-updated: 2026-11-26
-status: deployed; opening date unknown
+updated: 2026-12-04
+status: deployed; forms open on the edition dates from 2026-12-05 09:00
 ---
 
 # Applications closed until opening
@@ -18,7 +18,7 @@ status: deployed; opening date unknown
 ## Decision
 
 The owner closed 2027 applications until an opening date is set.
-The edition date stays Saturday 27 March 2027.
+The edition date was Saturday 27 March 2027 at the time; it was corrected to Saturday 13 March 2027 on 2026-12-02 ([December dates](#december-dates)).
 [Decision](../../raw/2026-10-21-applications-closed-decision.md)
 
 Before the change, production served both forms with edition status `open`, while mail was disabled and backups were unverified.
@@ -75,12 +75,26 @@ meetings for the week of 15–19 February after 18:00, and selection replies
 by 5 February. Edition content supplies the dates to the audience pages and
 forms. The social image shows the event date. The Volunteer gate follows
 the event and accepts applications through 13 March in Brussels time.
-The 24 January deadline is displayed for Makers and organisations. Their
-intake still follows the manual edition status and its admin preview.
+The 24 January deadline is displayed for Makers and organisations.
+Since 2026-12-04 their intake follows these dates ([date-driven opening](#date-driven-opening)).
+
+## Date-driven opening
+
+Decided by the owner on 2026-12-03 after Gwen's mail of 26 November ("Inschrijvingen mogen open gezet worden vanaf zaterdag 5 december 2026").
+Maker and organisation applications open by themselves on Saturday 5 December 2026 at 09:00 Brussels time and close at the end of Sunday 24 January 2027 (open on 23:59:59, closed from 00:00 on 25 January).
+The edition file holds `applicationOpeningDate`, `applicationOpeningTime` and `applicationDeadline`.
+No scheduler runs: `App\Content\ApplicationWindow` compares the clock with these dates on every request.
+`Homepage::data()` replaces the authored `status` with the result, so the status pill, the deadline line, the audience pages, the closed message and the submission endpoint share one rule.
+Statuses `preparing` and `open` both follow the dates.
+Statuses `closed`, `selected` and `done` are the emergency brake: they keep the forms closed whatever the date.
+Volunteers keep their own rule: open until the event day.
+Admins still see and can send a form that is closed by date ([admin preview](#admin-preview)).
+The closed message and the page say whether the forms are not open yet or the deadline has passed.
+Tests: `tests/Unit/ApplicationWindowTest.php` and `tests/Feature/ApplicationWindowTest.php` freeze the clock at each boundary.
 
 ## Opening-day checklist
 
-Opening stays a content change plus a push to `main`. Confirm afterwards that Forge actually created a release.
+Opening follows the edition dates ([date-driven opening](#date-driven-opening)); the release must be live before 09:00 on 5 December 2026. Confirm afterwards that Forge actually created a release.
 
 1. Outgoing mail works in production and a test receipt arrives (B-035).
    Done on 2026-11-05: a password reset and a receipt reached the owner's inbox with DKIM, SPF and DMARC passing.
@@ -88,6 +102,6 @@ Opening stays a content change plus a push to `main`. Confirm afterwards that Fo
    [Mail setup](46-production-rollout.md#outgoing-mail)
 2. An off-server database backup exists and one restore is tested (B-035).
 3. Server disk use has room for intake (B-035).
-4. Set `status` to `open` in `resources/content/editions/2027.json`, commit and push to `main`.
+4. Keep `status` at `preparing` in `resources/content/editions/2027.json`. The forms open at 09:00 on 5 December without a deploy. Set `closed` only to shut them early.
 5. On production, check the homepage "Apply now!" cue and both forms, then send one test application per audience and delete it in the admin.
 6. Post the opening on Instagram, since the closed pages point visitors there.

@@ -181,7 +181,7 @@ All in `resources/views/privacy.blade.php` unless noted; bump the notice date.
 The rule keeps an application up to three years after the applicant's latest application, then deletes or anonymises it.
 [21](21-application-privacy.md#decisions)
 With the case-study writer dropped, no year-round element is left.
-All three roles are for the day, 27 March 2027 ([Notion brief](../../raw/2026-10-18-notion-make-a-mark-2027.md)).
+All three roles are for the day, 13 March 2027 (the Notion brief says 27 March; the date was corrected on 2026-12-02) ([Notion brief](../../raw/2026-10-18-notion-make-a-mark-2027.md)).
 Interpretation: a volunteer record is therefore like a Maker record, and the existing rule applies unchanged.
 
 Decided (V-06):

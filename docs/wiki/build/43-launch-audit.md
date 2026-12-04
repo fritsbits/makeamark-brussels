@@ -38,7 +38,7 @@ gekozen wijzigingen blijven toegepast.
 | L-01 | Niet geselecteerd in de definitieve feedback. Oorspronkelijke Paper Cream hersteld. | De browser ziet opnieuw `#F5E2CA` op rood, 4,04:1. De oorspronkelijke contrastbevinding blijft open. |
 | L-02 | Afgehandeld. De invoervelden gebruiken een dunne Ink Brown-rand via `--field-border`. | Gemeten randkleur `#6B5645`, 5,46:1 tegen de pagina; desktop en mobiel bekeken. |
 | L-03 | Afgehandeld. De achtergrond wordt inert zolang het mobiele menu open is. Tab en Shift+Tab blijven bij de zichtbare menubediening; Escape herstelt focus. | Vier Tab-stappen geven For makers, For organisations, About, Menu. Linkactivatie en desktop-resize herstellen de achtergrond. |
-| L-04 | Afgehandeld. Het datumcomponent heeft echte, visueel verborgen datumtekst. | De toegankelijkheidsboom bevat `Saturday 27 March 2027`; het ongeldige `aria-label` is verwijderd. |
+| L-04 | Afgehandeld. Het datumcomponent heeft echte, visueel verborgen datumtekst. | De toegankelijkheidsboom bevat `Saturday 27 March 2027` (toen de datum; sinds 2026-12-02 13 maart 2027); het ongeldige `aria-label` is verwijderd. |
 | L-05 | Afgehandeld. Alle publieke pagina's verwijzen naar `/og-2027.png`, met dimensies en alttekst. | HTTP 200; de bytes zijn identiek aan het goedgekeurde 1200×630-voorstel. De afbeelding heeft een nieuwe URL. |
 | L-06 | Afgehandeld. Jongerenwerk in Brussel is verplicht voor deze editie. De intro noemt ongeveer 12 tot 25 jaar; het formulier heeft één verplichte bevestiging. | Servervalidatie vereist `youth_brussels_eligibility`. De oude key volstaat niet. Nieuwe en oude antwoorden hebben aparte adminlabels; oude records zijn niet gewijzigd. |
 

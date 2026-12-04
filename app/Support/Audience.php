@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Content\ApplicationWindow;
 use Closure;
 
 /** One applicant audience: its form, validation, tokens and page wording. Defined in Audiences. */
@@ -82,9 +83,16 @@ final readonly class Audience
             return 'Volunteer applications for '.$edition['year'].' are closed. Your application has not been sent. Contact the organising team if you need help.';
         }
 
-        return $edition['status'] === 'preparing'
-            ? 'Applications aren’t open yet, so your application has not been sent. Contact the organising team if you need help.'
-            : 'Applications are now closed. Your application has not been sent. Contact the organising team if you need help.';
+        if ($edition['status'] === 'preparing') {
+            return 'Applications aren’t open yet, so your application has not been sent. Contact the organising team if you need help.';
+        }
+
+        // A closing status is the emergency brake and says nothing about dates, so only the date can announce a passed deadline.
+        if (ApplicationWindow::deadlinePassed($edition)) {
+            return 'The deadline of '.ApplicationWindow::deadlineDay($edition)->format('j F Y').' has passed, so your application has not been sent. Contact the organising team if you need help.';
+        }
+
+        return 'Applications are now closed. Your application has not been sent. Contact the organising team if you need help.';
     }
 
     /** Maker tokens predate the shared helper; their scope and signature stay unprefixed so open forms keep working. */

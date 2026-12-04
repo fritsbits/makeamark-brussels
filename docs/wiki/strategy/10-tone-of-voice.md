@@ -74,7 +74,7 @@ The owner chose an English-first guide in TOV-004. Refine the English writing re
 
 ### Facts and promises
 
-Before publishing, check edition facts against the current edition source. The owner confirmed **27 March 2027**. The venue and detailed format remain unresolved; older application dates, capacity, meeting times, meals, and deadlines are historical. [E2](#sources) [E3](#sources) [D-004](../discovery/01-concerns.md)
+Before publishing, check edition facts against the current edition source. The owner confirmed **13 March 2027** (first confirmed as 27 March on 2026-10-18, corrected on 2026-12-02). The venue and detailed format remain unresolved; older application dates, capacity, meeting times, meals, and deadlines are historical. [E2](#sources) [E3](#sources) [D-004](../discovery/01-concerns.md)
 
 Do not invent response times, acceptance criteria, accessibility provisions, language support, confidentiality, consent terms, ongoing support, or the right to use someone's story or image. The available forms and data model do not establish current rules for these. Raise missing facts for confirmation. [E3](#sources) [E4](#sources) [D-005](../discovery/01-concerns.md)
 

@@ -4,6 +4,7 @@ namespace Tests;
 
 use App\Content\EditionStatus;
 use App\Content\Homepage;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Support\Facades\Http;
 
@@ -40,5 +41,27 @@ abstract class TestCase extends BaseTestCase
                 return [...$data, 'edition' => $edition];
             }
         });
+    }
+
+    /** Run the real date rule against the live edition file, with the status the editors wrote in it replaced. */
+    protected function withAuthoredEditionStatus(string $status): void
+    {
+        $this->app->instance(Homepage::class, new class($status) extends Homepage
+        {
+            public function __construct(private string $status) {}
+
+            protected function read(string $file): array
+            {
+                $data = parent::read($file);
+
+                return str_starts_with($file, 'editions/') ? [...$data, 'status' => $this->status] : $data;
+            }
+        });
+    }
+
+    /** Freeze the clock at a wall-clock moment in Brussels. */
+    protected function atBrussels(string $moment): void
+    {
+        $this->travelTo(CarbonImmutable::parse($moment, 'Europe/Brussels'));
     }
 }

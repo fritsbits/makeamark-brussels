@@ -20,7 +20,10 @@ class Homepage
         $edition['imageLarge'] = '/images/'.$photo.'.880.webp';
         [$width, $height] = getimagesize(public_path($edition['image']));
         $edition['photoHeight'] = (int) round(440 * $height / $width);
-        // The deadline only makes sense while applications are, or are about to be, open; changing the status closes it.
+        // One rule for the whole site: the edition dates decide whether applications are open, the authored status can only close them.
+        $edition['authoredStatus'] = $edition['status'];
+        $edition['status'] = ApplicationWindow::status($edition, now());
+        // The deadline only makes sense while applications are, or are about to be, open; the date window or a closing status removes it.
         $edition['deadline'] = in_array($edition['status'], ['preparing', 'open'], true) && filled($edition['applicationDeadline'] ?? null)
             ? new \DateTimeImmutable($edition['applicationDeadline'])
             : null;
@@ -45,7 +48,7 @@ class Homepage
         return $this->read('site.json');
     }
 
-    private function read(string $file): array
+    protected function read(string $file): array
     {
         return json_decode(file_get_contents(resource_path('content/'.$file)), true, flags: JSON_THROW_ON_ERROR);
     }

@@ -30,7 +30,7 @@ Attendance and impact matter to the programme but cannot be attributed to the we
 ## Positioning
 
 Make a Mark Brussels is the Brussels chapter of the wider Make a Mark movement ([letsmakeamark.org](https://www.letsmakeamark.org/)).
-It has run since 2016: eight editions and 55 organisations so far, with the ninth edition on 27 March 2027.
+It has run since 2016: eight editions and 55 organisations so far, with the ninth edition on 13 March 2027.
 Organisations and makers both take an active role, and teams are matched in advance around one concrete challenge per organisation.
 
 ## Operating Context

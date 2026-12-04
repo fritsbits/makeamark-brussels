@@ -44,7 +44,7 @@ used by both homepage and Makers page. Evidence-link and team-list rules no
 longer draw the requested borders. [Owner feedback](../../raw/2026-10-19-homepage-detail-feedback.md).
 
 The running homepage and Makers page were checked at 1440px and 390px. Both
-show the same “Saturday 27 March 2027” lockup. The homepage caption and counter
+show the same “Saturday 27 March 2027” lockup (historical; corrected to 13 March 2027 on 2026-12-02). The homepage caption and counter
 are absent, both carousel arrows remain, evidence-link and team-member borders
 compute to zero, and neither width has horizontal overflow or browser errors.
 Desktop and mobile captures were reviewed.

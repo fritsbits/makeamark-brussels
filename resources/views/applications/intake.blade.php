@@ -63,14 +63,16 @@
             <x-pill :href="$site['instagramUrl']">Follow us on Instagram</x-pill>
         @elseif ($edition['status'] === 'preparing')
             <p>
-                @if (filled($edition['applicationOpeningDate'] ?? null) && now('Europe/Brussels')->toDateString() <= $edition['applicationOpeningDate'])
-                    We'll open the {{ $edition['year'] }} {{ $definition->noun }} applications on {{ (new \DateTimeImmutable($edition['applicationOpeningDate']))->format('j F Y') }}.
+                @if ($opens = \App\Content\ApplicationWindow::opens($edition))
+                    We'll open the {{ $edition['year'] }} {{ $definition->noun }} applications on {{ $opens->format('j F Y') }} at {{ $opens->format('H:i') }}.
                 @else
                     Applications aren't open yet.
                 @endif
                 Follow us on Instagram to hear first. Read what you commit to above, so you're ready to apply.
             </p>
             <x-pill :href="$site['instagramUrl']">Follow us on Instagram</x-pill>
+        @elseif (\App\Content\ApplicationWindow::deadlinePassed($edition))
+            <p>The deadline of {{ \App\Content\ApplicationWindow::deadlineDay($edition)->format('j F Y') }} has passed.</p>
         @else
             <p>Applications are not open right now. Please check this page for updates.</p>
         @endunless

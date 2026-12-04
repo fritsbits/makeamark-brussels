@@ -1,5 +1,7 @@
 # Product knowledge index
 
+Applications open and close on the edition dates: [date-driven opening](build/50-applications-closed.md#date-driven-opening) opens the Maker and organisation forms on 5 December 2026 at 09:00 and closes them after 24 January 2027, Brussels time (B-040). The status only brakes.
+
 Calendar saving: [optional save-the-date action](build/56-add-to-calendar.md) implements the owner's chosen application, receipt and email placements using native links and a year-specific calendar download. Deployed 2026-12-04; B-052 tracks calendar-client checks on devices.
 
 The homepage lists Impact House as the [2027 venue](discovery/01-concerns.md#2027-venue) (D-004).

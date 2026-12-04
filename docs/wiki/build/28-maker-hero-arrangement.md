@@ -89,7 +89,7 @@ format remain unchanged. [Template](../../../resources/views/audience.blade.php)
 - **Observed:** the header wordmark links to `/`, and the “Edition” link also
   links to `/`. [Navigation](../../../resources/views/sections/nav.blade.php); [hero](../../../resources/views/audience.blade.php)
 - **Observed:** the edition data provides both a display date and ISO
-  `startDate`, currently 2027-03-27. The lockup formats that ISO date as a large
+  `startDate`, then 2027-03-27 (corrected to 2027-03-13 on 2026-12-02). The lockup formats that ISO date as a large
   day number beside its weekday and month/year. [Edition data](../../../resources/content/editions/2027.json);
   [controller](../../../app/Http/Controllers/AudiencePageController.php);
   [hero](../../../resources/views/audience.blade.php)

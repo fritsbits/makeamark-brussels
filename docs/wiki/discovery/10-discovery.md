@@ -37,7 +37,7 @@ The 2027 project page describes Make a Mark Brussels as an annual one-day
 make-a-thon where volunteer makers help Brussels social organisations with
 communication, design, and digital challenges, with usable results for
 participating organisations. It identifies the upcoming event as the ninth
-edition, scheduled for 27 March 2027, with an umbrella focus on Brussels youth
+edition, scheduled for 27 March 2027 (historical; corrected to 13 March 2027 on 2026-12-02), with an umbrella focus on Brussels youth
 and organisations serving people approximately 12–25. These are statements in
 the project source, not independently verified facts. See the [source
 capture](../../raw/2026-10-18-notion-make-a-mark-2027.md).
@@ -109,7 +109,7 @@ up still need confirmation. The older organisation application screenshot
 mentions March 15, 2025, while the current project brief identifies March 27,
 2027; old date-specific copy should therefore be treated as historical.
 
-The owner confirmed 27 March 2027 as the next edition date, resolving the
+The owner confirmed 27 March 2027 as the next edition date (historical; corrected to 13 March 2027 on 2026-12-02), resolving the
 embedded meeting summary's conflicting “Saturday 17 March” entry with an
 uncertain year. The venues, detailed budget, theme, team responsibilities,
 and event format remain provisional or unresolved in the meeting notes.

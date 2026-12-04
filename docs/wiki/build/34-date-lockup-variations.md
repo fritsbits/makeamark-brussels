@@ -59,6 +59,8 @@ and previews each option with the current hero copy. These are design proposals;
 the product template and CSS have not been changed.
 [Tokens](../../../resources/css/tokens.css); [fonts](../../../resources/css/fonts.css)
 
+The sample dates below use 27 March 2027, the date at the time. The event date was corrected to 13 March 2027 on 2026-12-02.
+
 | ID | Proposed lockup | Design judgement |
 | --- | --- | --- |
 | D01 | Saturday / 27 March 2027 in body type | Recommended for a calm, direct top-to-bottom read. |
