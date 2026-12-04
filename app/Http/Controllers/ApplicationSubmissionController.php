@@ -10,6 +10,7 @@ use App\Support\AdminPreview;
 use App\Support\ApplicationForm;
 use App\Support\ApplicationSpamProtection;
 use App\Support\Audiences;
+use App\Support\OrganiserPreview;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -24,7 +25,7 @@ class ApplicationSubmissionController extends Controller
         $definition = Audiences::find($audience);
         $edition = $homepage->data()['edition'];
 
-        if (! $definition->isOpen($edition) && ! AdminPreview::allowed()) {
+        if (! $definition->isOpen($edition) && ! AdminPreview::allowed() && ! OrganiserPreview::allowsSubmission($request, $edition)) {
             return ApplicationForm::recover($request, $audience, $definition->closedMessage($edition));
         }
 

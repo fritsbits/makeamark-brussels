@@ -1,5 +1,7 @@
 # Cascade change log
 
+- 2026-12-04: Added a secret organiser preview link, `/preview/<token>`, for organisers without an admin account. The session then sees every page at the opening moment and can send the forms until the real opening. The token is `ORGANISER_PREVIEW_TOKEN` on Forge. [Organiser preview link](build/50-applications-closed.md#organiser-preview-link), B-040.
+
 - 2026-12-04: Built the admin tools Gwen asked for, locally. Maker applications get a derived "lives in Brussels" value (yes, no, unknown) from postal code and municipality, backfilled for existing ones, with counted tabs on the Maker list. Every list has an admin-only CSV export with a column for every answer field. Makers have a one-page print sheet without email or phone. A how-to for the organisers is added. No new processor, so the privacy notice is unchanged; whether the team's Drive use needs naming is left to the owner. [Record](build/59-admin-brussels-export-print.md), [how-to](build/60-gwen-admin-how-to.md), B-056.
 
 - 2026-12-04: Made the homepage "The 2027 edition" card white with Ines' flower at the right, as the one owner-approved exception to the two-colour palette (variant W1). The title column is narrower and the body column wider, so the text runs in two long lines. Gwen's role now reads "Co-founder and organiser, interior architect and creative activist." Recorded in DESIGN.md and its sidecar. [Edition card with flower](build/58-homepage-edition-flower.md), B-055.

@@ -12,10 +12,7 @@ class Homepage
     public function data(?CarbonInterface $at = null): array
     {
         $site = $this->read('site.json');
-        $editions = collect(glob(resource_path('content/editions/*.json')))
-            ->map(fn ($file) => $this->read('editions/'.basename($file)))
-            ->sortByDesc('year');
-        $edition = $editions->first() ?? throw new RuntimeException('No edition found in resources/content/editions.');
+        $edition = $this->currentEdition();
         $edition['html'] = $this->markdown($edition['body']);
         $photo = pathinfo($edition['photo'], PATHINFO_FILENAME);
         $edition['image'] = '/images/'.$photo.'.440.webp';
@@ -44,6 +41,15 @@ class Homepage
             'stories' => $this->read('stories.json'),
             'organisations' => collect($this->read('organisations.json'))->sortBy(fn ($org) => Str::lower(Str::ascii($org['name']))),
         ];
+    }
+
+    /** The newest edition's authored content, without the derived fields `data()` adds. */
+    public function currentEdition(): array
+    {
+        return collect(glob(resource_path('content/editions/*.json')))
+            ->map(fn ($file) => $this->read('editions/'.basename($file)))
+            ->sortByDesc('year')
+            ->first() ?? throw new RuntimeException('No edition found in resources/content/editions.');
     }
 
     /** One edition's authored content, without the derived fields `data()` adds; receipts resolve the edition the application was made for. */

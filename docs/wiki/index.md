@@ -50,6 +50,7 @@ Applications: [closed until opening](build/50-applications-closed.md). Status
 page includes the opening-day checklist (B-040). Deployed by a manual release;
 Forge push to deploy works again (release from push on 2026-11-26).
 Logged-in admins get an [admin preview](build/50-applications-closed.md#admin-preview) of the closed forms.
+Organisers without an account get a secret [organiser preview link](build/50-applications-closed.md#organiser-preview-link) that shows the site at opening.
 
 Solumob case-study page: [styled page and selected discovery links](build/47-solumob-case-study.md)
 records approved P01/L01–L03, the recovered native presentation images and

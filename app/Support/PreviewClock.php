@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
  * Only what the application window displays follows this clock.
  * The submission endpoint never asks for it and always uses the real time.
  * For everyone who is not an admin the parameter does not exist.
+ * An organiser preview session ({@see OrganiserPreview}) gets the opening moment on every page instead.
  */
 final class PreviewClock
 {
@@ -31,7 +32,12 @@ final class PreviewClock
         $query = $request->query->all();
 
         if (! array_key_exists(self::PARAMETER, $query) || ! AdminPreview::allowed()) {
-            return null;
+            $at = OrganiserPreview::moment($request);
+            if ($at !== null) {
+                $request->attributes->set(self::PARAMETER, ['raw' => '', 'at' => $at, 'organiser' => true]);
+            }
+
+            return $at;
         }
 
         $raw = $query[self::PARAMETER];
@@ -61,7 +67,7 @@ final class PreviewClock
         return null;
     }
 
-    /** What the banner needs: null when no preview was asked for by an admin. */
+    /** What the banner needs: null when no admin asked for a moment and no organiser preview applies. */
     public static function state(Request $request): ?array
     {
         return $request->attributes->get(self::PARAMETER);

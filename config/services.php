@@ -42,4 +42,9 @@ return [
         ],
     ],
 
+    // Secret link for organisers without an admin account: `/preview/{token}`. Leave empty to disable.
+    'organiser_preview' => [
+        'token' => env('ORGANISER_PREVIEW_TOKEN', ''),
+    ],
+
 ];

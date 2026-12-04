@@ -9,6 +9,7 @@ use App\Http\Controllers\CaseStudyPreviewController;
 use App\Http\Controllers\EditionCalendarController;
 use App\Http\Controllers\HomepageController;
 use App\Http\Controllers\MessagingPreviewController;
+use App\Http\Controllers\OrganiserPreviewController;
 use App\Http\Controllers\PrivacyNoticeController;
 use App\Support\Audiences;
 use Illuminate\Support\Facades\Route;
@@ -38,6 +39,8 @@ if (app()->environment('local', 'testing')) {
 Route::get('/', HomepageController::class)->name('home');
 Route::get('/calendar/{year}.ics', EditionCalendarController::class)->where('year', '[0-9]{4}')->name('edition.calendar');
 Route::get('/privacy', PrivacyNoticeController::class)->name('privacy');
+Route::get('/preview/leave', [OrganiserPreviewController::class, 'leave'])->name('organiser-preview.leave');
+Route::get('/preview/{token}', [OrganiserPreviewController::class, 'enter'])->middleware('throttle:10,1')->name('organiser-preview.enter');
 Route::get('/case-studies/solumob', CaseStudyPreviewController::class)->name('case-studies.solumob');
 Route::get('/case-studies/solumob/media/{image}', [CaseStudyPreviewController::class, 'media'])->name('case-studies.solumob.media');
 Route::get('/{audience}/apply', ApplicationPageController::class)->whereIn('audience', Audiences::slugs())->name('audience.apply');

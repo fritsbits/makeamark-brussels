@@ -8,6 +8,7 @@ sources:
   - "../../raw/2026-10-21-applications-closed-deployment.md"
   - "../../raw/2026-11-05-production-mail-setup.md"
   - "../../raw/2026-11-26-admin-form-preview-decision.md"
+  - "../../raw/2026-12-04-organiser-preview-link-request.md"
 phase: Build
 updated: 2026-12-04
 status: deployed; forms open on the edition dates from 2026-12-05 09:00
@@ -117,6 +118,24 @@ Rules:
 
 Code: `App\Support\PreviewClock` resolves the moment, `Homepage::data($at)` applies it, and the `preview-banner` component shows it.
 Tests: `tests/Feature/PreviewAtTest.php`.
+
+### Organiser preview link
+
+Organisers without an admin account can test the site as it looks at opening ([request](../../raw/2026-12-04-organiser-preview-link-request.md)).
+The owner sends them `https://letsmakeamark.brussels/preview/<token>`.
+The token is the Forge environment value `ORGANISER_PREVIEW_TOKEN`; empty or shorter than 24 characters disables the link.
+
+- The link marks the visitor's session and redirects to the homepage, so the token leaves the address bar.
+- While the session is marked and the real opening has not passed, every page shows the opening moment, also after clicking on.
+- The forms show and accept applications from that session. Visitors without the link are still refused.
+- A dark banner says "Organiser preview of … Brussels. Applications you send are real and get a receipt email." and links to `/preview/leave`.
+- From the real opening on, the mark changes nothing. A closing status (`closed`, `selected`, `done`) is never reopened.
+- Preview applications are ordinary applications; delete them in the admin before the opening.
+- Pages in the preview are sent with `Cache-Control: private, no-store`. A wrong token gives a 404; the route allows 10 tries per minute.
+- To end access early, change or empty the token on Forge.
+
+Code: `App\Support\OrganiserPreview`, `OrganiserPreviewController`, and `PreviewClock::resolve()`, which falls back to the organiser moment.
+Tests: `tests/Feature/OrganiserPreviewTest.php`.
 
 ## Opening-day checklist
 
