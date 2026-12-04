@@ -3,7 +3,9 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Resources\OrganisationResource;
+use App\Http\Controllers\ApplicationExportController;
 use App\Http\Controllers\ApplicationPrintController;
+use App\Support\Audiences;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -52,6 +54,8 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->authenticatedRoutes(function (): void {
                 Route::get('print/organisations/{application}', [ApplicationPrintController::class, 'organisation'])->name('print.organisation');
+                Route::get('print/makers/{application}', [ApplicationPrintController::class, 'maker'])->name('print.maker');
+                Route::get('export/{audience}', ApplicationExportController::class)->whereIn('audience', Audiences::slugs())->name('export');
                 Route::get('print/teams/{team}', [ApplicationPrintController::class, 'team'])->name('print.team');
             })
             ->authMiddleware([

@@ -3,9 +3,9 @@
 namespace App\Filament\Resources\VolunteerResource\Pages;
 
 use App\Filament\Resources\VolunteerResource;
-use Filament\Resources\Pages\ListRecords;
+use App\Filament\Support\ListApplications;
 
-class ListVolunteers extends ListRecords
+class ListVolunteers extends ListApplications
 {
     protected static string $resource = VolunteerResource::class;
 

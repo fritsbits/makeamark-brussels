@@ -8,6 +8,8 @@ use Illuminate\Support\Str;
 /** Builds the data for the two print views; the briefing never carries contact details. */
 class ApplicationPrint
 {
+    private const SEPARATOR = '; ';
+
     /** Briefing for Makers: organisation name, refined brief, skills, themes and languages only. */
     public static function briefing(Application $organisation): array
     {
@@ -22,6 +24,64 @@ class ApplicationPrint
             'skills' => array_map(fn (string $skill): string => Skills::options()[$skill] ?? $skill, $organisation->skills_needed ?? []),
             'themes' => $organisation->themes ?? [],
             'languages' => self::list($languages),
+        ];
+    }
+
+    /** Sheet for one Maker, for the selection team: what matters for matching, never the email address or phone number. */
+    public static function maker(Application $maker): array
+    {
+        $answers = $maker->answers ?? [];
+        $text = fn (string $key): string => is_string($answers[$key] ?? null) ? trim($answers[$key]) : '';
+        $items = fn (string $key): array => AnswerLabels::items($key, $answers[$key] ?? null, $answers);
+
+        $experience = $items('work_experience')[0] ?? null;
+        if (($answers['work_experience'] ?? null) === WorkExperience::OTHER && $text('work_experience_other') !== '') {
+            $experience = $text('work_experience_other');
+        }
+        $experience ??= $text('work_experience_other') ?: null;
+
+        $place = $text('municipality');
+        $languages = collect(['dutch' => 'Dutch', 'english' => 'English', 'french' => 'French'])
+            ->filter(fn (string $label, string $key): bool => $text($key) !== '')
+            ->map(fn (string $label, string $key): string => $label.' '.$text($key).'/5')->values()->all();
+        if ($text('other_languages') !== '') {
+            $languages[] = $text('other_languages');
+        }
+
+        $facts = [
+            'Lives in Brussels' => ucfirst($maker->lives_in_brussels ?? BrusselsResidence::UNKNOWN),
+            'Municipality' => $place !== '' ? $place : 'Not supplied',
+            'Work experience' => $experience ?? 'Not supplied',
+            'Planning meeting slots' => implode(self::SEPARATOR, $items('meeting_slots')) ?: ($text('meeting_availability') ?: 'Not supplied'),
+            'Languages' => implode(self::SEPARATOR, $languages) ?: 'Not supplied',
+        ];
+
+        $lists = array_filter([
+            'Main skills' => $items('main_skills'),
+            'Backup skills' => $items('backup_skills'),
+            'Themes' => self::list($answers['themes'] ?? []),
+        ]);
+
+        $links = [];
+        foreach (['portfolio' => $text('portfolio'), 'social_media' => $text('social_media')] as $key => $value) {
+            if ($value === '') {
+                continue;
+            }
+            $isUrl = filter_var($value, FILTER_VALIDATE_URL) && in_array(strtolower((string) parse_url($value, PHP_URL_SCHEME)), ['http', 'https'], true);
+            $links[] = ['text' => $value, 'url' => $isUrl ? $value : null];
+        }
+
+        return [
+            'name' => $maker->display_name,
+            'edition' => $maker->edition_year,
+            'facts' => $facts,
+            'lists' => $lists,
+            'links' => $links,
+            'texts' => array_filter([
+                'Other skills' => $text('other_skills'),
+                'Motivation' => $text('motivation'),
+                'Team preferences' => $text('team_preferences'),
+            ]),
         ];
     }
 

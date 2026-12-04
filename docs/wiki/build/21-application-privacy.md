@@ -13,8 +13,9 @@ sources:
   - "../../raw/2026-10-18-airtable-forms.md"
   - "../../raw/2026-11-05-production-mail-setup.md"
   - "../../raw/2026-11-05-volunteer-decisions.md"
+  - "59-admin-brussels-export-print.md"
 phase: Build
-updated: 2026-11-26
+updated: 2026-12-04
 status: lawful-basis and retention decisions made; account setup verification remains
 ---
 
@@ -38,6 +39,18 @@ verification is enabled; the forms provide a contact alternative. The
 records the balance and remaining production checks. Account entitlement,
 production widget configuration and activation remain open under B-049.
 [Delivery record](54-application-spam-protection.md).
+
+## CSV export and residence value
+
+The admin export (B-056) adds no data processor.
+It is a download from our server to the signed-in organiser's device, behind the admin login.
+The derived "lives in Brussels" value comes from the postal code and municipality Makers already give.
+It adds no question and no new source.
+The public notice and the legitimate-interests assessment stay as they are.
+What an organiser does with the file afterwards, for example uploading it to Google Sheets, is outside the site.
+The notice names Google (Gmail) for `hello@` mail only; whether the team's Drive use should be named is open and is the owner's decision.
+Copies of the export follow the three-year limit.
+[Record](59-admin-brussels-export-print.md#privacy-check).
 
 ## Decisions
 

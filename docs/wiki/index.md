@@ -1,5 +1,7 @@
 # Product knowledge index
 
+Admin for Gwen: a derived [Brussels residence value with counted tabs, a CSV export and a one-page Maker sheet](build/59-admin-brussels-export-print.md), plus a [how-to for the organisers](build/60-gwen-admin-how-to.md) (B-056).
+
 Edition card: [white card with Ines' flower](build/58-homepage-edition-flower.md) and Gwen's new role, the one owner-approved exception to the two-colour palette (B-055).
 
 Confirmations: [per-audience text](build/57-confirmations-per-audience.md) on the page and in the receipt mail, from one source, with Gwen's phone number and the organisation count as settings (B-054).
@@ -273,6 +275,8 @@ Visual refinement: [Global Make a Mark design review](build/12-global-design-rev
 | [Homepage boldness and motion](build/15-homepage-boldness-review.md) | Owner-selected H01–H04 implemented and verified: growing group photo, poster hero with both photos, larger audience invitations and quiet motion. | Design review and implementation | Build |
 | [Button rollover review](build/16-button-rollover-review.md) | Contrast defect fixed; owner-selected R02 sweep implemented and verified on shared navigation pills. | Fix, design review and implementation | Build |
 | [Admin discovery and screenshot review](build/30-admin-discovery.md) | Eleven screenshots and confirmed responsibility handoffs informing the Filament implementation. | Discovery workflow | Build |
+| [Admin for Gwen, residence, export and Maker sheet](build/59-admin-brussels-export-print.md) | Brussels value, counted tabs, admin-only CSV export, Maker print sheet and privacy check. | Implementation | Build |
+| [How to work with applications in the admin](build/60-gwen-admin-how-to.md) | Plain how-to for the organisers: where forms land, filter, export, print. | How-to | Build |
 | [Filament admin workspace](build/31-admin-workspace.md) | Organisation reviews/briefings, maker selection, team matching, unified skills, account setup and persistent local demo data. | Implementation | Build |
 | [Admin demo data request](../raw/2026-10-18-admin-demo-data-request.md) | Owner request to seed data for testing; implemented with clearly marked fictional applications/reviews/teams. | Source capture | Build |
 | [Admin preview login report](../raw/2026-10-18-admin-preview-login-report.md) | Owner-reported login failure; resolved with a copyable private text file and verified browser sign-in. | Source capture | Build |

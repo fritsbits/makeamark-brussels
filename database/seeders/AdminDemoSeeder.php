@@ -72,7 +72,9 @@ class AdminDemoSeeder extends Seeder
                             'main_skills' => $main, 'backup_skills' => $backup, 'other_skills' => '',
                             'english' => (string) $languages[0], 'dutch' => (string) $languages[1], 'french' => (string) $languages[2],
                             'other_languages' => $index % 3 === 0 ? 'Arabic (demo)' : '',
-                            'meeting_availability' => $index % 2 === 0 ? '18:30–19:30' : '19:30–20:30',
+                            'postal_code' => self::RESIDENCES[$index % count(self::RESIDENCES)][0], 'municipality' => self::RESIDENCES[$index % count(self::RESIDENCES)][1],
+                            'work_experience' => ['student', '2-5-years', 'less-than-2-years', '5-10-years'][$index % 4],
+                            'meeting_slots' => $index % 3 === 0 ? ['1830-1930', '2000-2100'] : [($index % 2 === 0 ? '1830-1930' : '2000-2100')],
                             'team_preferences' => $index % 2 === 0 ? 'Happy to work in a mixed-discipline team.' : 'Interested in a youth-led project with a clear scope.',
                             'themes' => ['Education and learning', 'Culture and community building'],
                             'referral' => 'Fictional demo application', 'date_confirmed' => '1', 'full_commitment' => '1',
@@ -165,6 +167,12 @@ class AdminDemoSeeder extends Seeder
             ],
         ];
     }
+
+    /** Fictional residences for the Brussels filter: inside, outside, a conflict and a missing value. */
+    private const RESIDENCES = [
+        ['1000', 'Brussels'], ['1050', 'Elsene'], ['2000', 'Antwerpen'], ['B-1030', 'Schaerbeek'], ['', ''], ['1060 ', 'Saint-Gilles'],
+        ['3000', 'Leuven'], ['1000', 'Leuven'], ['1190', 'Vorst'], ['75011', 'Paris'],
+    ];
 
     private function makers(): array
     {

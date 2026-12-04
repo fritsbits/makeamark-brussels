@@ -12,8 +12,9 @@ sources:
   - "../../../composer.lock"
   - "../../../app/Providers/Filament/AdminPanelProvider.php"
   - "../../../app/Services/Matchmaking.php"
+  - "59-admin-brussels-export-print.md"
 phase: Build
-updated: 2026-10-18
+updated: 2026-12-04
 status: implemented and verified in running product; real account emails and Airtable import pending
 ---
 
@@ -42,6 +43,7 @@ permissions were changed.
 | Organisation detail | Preserved submission, operational selection status, own 1–5 rating/comment, shared assessment overview, refined briefing, skills needed and contact/internal notes. |
 | `/admin/makers` | Search and filter by edition, status, main/backup skill and team assignment. Edit selection status, operational skills and internal selection notes. |
 | Maker detail | Original motivation, work links, languages, availability and preferences remain visible alongside operational fields. |
+| Export and Maker sheet | Every list has an admin-only CSV export. Makers get Brussels tabs with counts and a one-page print sheet without contact details. [Record](59-admin-brussels-export-print.md). |
 | `/admin/teams` | Create/edit edition-specific teams, choose a selected/confirmed organisation and makers, filter candidates by skill/language, see main/backup coverage and unmet skill needs. Deleting a team releases its assignments and preserves applications/reviews. |
 | `/admin/users` | Active super admins create/edit/deactivate individual admin accounts and manage super-admin access. Other organisers cannot open this area. |
 | Login, profile, password reset | Individual session login, own profile/password changes and standard mail-based password reset. Mail delivery requires working production mail configuration. |

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\BrusselsResidence;
 use App\Support\Skills;
 use App\Support\Themes;
 use App\Support\VolunteerRoles;
@@ -21,6 +22,12 @@ class Application extends Model
 
     protected static function booted(): void
     {
+        // Derived, never typed: recomputed whenever a Maker's answers are saved.
+        static::saving(function (Application $application) {
+            if ($application->audience === 'makers' && ($application->isDirty('answers') || ! $application->exists || $application->lives_in_brussels === null)) {
+                $application->lives_in_brussels = BrusselsResidence::derive($application->answers['postal_code'] ?? null, $application->answers['municipality'] ?? null);
+            }
+        });
         static::creating(function (Application $application) {
             if (! array_key_exists('themes', $application->getAttributes())) {
                 $application->themes = Themes::normalise($application->answers['themes'] ?? []);

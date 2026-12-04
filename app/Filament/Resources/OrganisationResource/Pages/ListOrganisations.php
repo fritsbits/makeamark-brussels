@@ -3,9 +3,9 @@
 namespace App\Filament\Resources\OrganisationResource\Pages;
 
 use App\Filament\Resources\OrganisationResource;
-use Filament\Resources\Pages\ListRecords;
+use App\Filament\Support\ListApplications;
 
-class ListOrganisations extends ListRecords
+class ListOrganisations extends ListApplications
 {
     protected static string $resource = OrganisationResource::class;
 

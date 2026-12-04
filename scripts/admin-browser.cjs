@@ -97,7 +97,7 @@ async function save(page) {
 
         stage = 'organisation briefing save';
         await open(page, `/admin/organisations/${data.organisation}/edit`);
-        await page.getByLabel('Briefing for makers', { exact: true }).fill(`${prefix} revised briefing`);
+        await page.getByLabel('Briefing for Makers', { exact: true }).fill(`${prefix} revised briefing`);
         await page.getByLabel('Contact and internal notes', { exact: true }).fill(`${prefix} contact reviewed`);
         await save(page);
 
