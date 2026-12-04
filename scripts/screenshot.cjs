@@ -26,7 +26,7 @@ fs.mkdirSync(out, { recursive: true });
                 await document.fonts.ready;
             });
             assert.equal(await page.locator('h1').count(), 1);
-            assert.equal(await page.locator('.audience-panel').count(), 2);
+            assert.equal(await page.locator('.audience-panel').count(), 3);
             const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
             assert.equal(overflow, 0, `${name}: horizontal overflow`);
             if (name === 'mobile') {

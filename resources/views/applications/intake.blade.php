@@ -1,6 +1,3 @@
-@unless ($introRendered ?? false)
-    @include('applications.privacy-note')
-@endunless
 @if ($submitted)
     @php($confirmation = \App\Support\ApplicationConfirmation::for($definition, $edition, $site))
     <div class="application-receipt" data-draft-clear="application-draft:{{ $definition->slug }}">

@@ -65,7 +65,7 @@ const scale = async photo => photo.evaluate(element => {
                 assert(await image.isVisible(), `${width}: both hero photos are visible`);
                 assert.equal(await image.evaluate(e => getComputedStyle(e).animationName), 'none');
             }
-            assert.equal(await page.locator('.audience-panel .pill').count(), 2);
+            assert.equal(await page.locator('.audience-panel .pill').count(), 3);
             assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, `${width}: horizontal overflow`);
             assert.deepEqual(errors, []);
             if (screenshots && [1440, 390].includes(width)) {

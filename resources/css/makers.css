@@ -41,7 +41,6 @@
 .audience-page .application { display:grid; grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr); gap:72px; padding-top:32px; align-items:start; }
 .audience-page .application__intro { position:sticky; top:110px; padding-top:24px; border-top:7px solid var(--red); }
 .audience-page .application__title { margin:0 0 24px; }
-.audience-page .application__privacy-note { margin:24px 0 0; color:var(--ink-brown); font-size:var(--reading-size); line-height:1.6; font-weight:400; }
 .audience-page .application__context { margin-top:20px; }
 .audience-page .application-form { max-width:none; margin:0; min-width:0; }
 .audience-page .application-form__group { padding-top:24px; margin-bottom:48px; border-top-color:var(--cream-rule); }

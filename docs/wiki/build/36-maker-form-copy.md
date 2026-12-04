@@ -5,7 +5,6 @@ sources:
   - "../../raw/2026-10-19-maker-form-copy-request.md"
   - "../../../resources/views/audience.blade.php"
   - "../../../resources/views/applications/context.blade.php"
-  - "../../../resources/views/applications/privacy-note.blade.php"
   - "../../../resources/views/applications/maker.blade.php"
   - "../../../resources/css/public-typography.css"
 phase: Build
@@ -25,9 +24,8 @@ required-fields footer note. [Request](../../raw/2026-10-19-maker-form-copy-requ
 The makers FAQ is omitted; the organisation payment FAQ remains. The audience
 commitment now says makers contribute a full day pro-bono and join a planning
 meeting. The maker application introduction uses the shared larger lead size,
-while the organisation introduction retains its existing role. Privacy copy
-now reads: “We keep application records for up to three years after your latest
-application. Privacy notice.” Language
+while the organisation introduction retains its existing role. The privacy line under the intro was removed on 2026-12-04; the footer
+still links the privacy notice. Language
 guidance reads: “Choose an optional level from 1 (beginner) to 5 (fluent).”
 The maker form footer no longer repeats that required fields are marked.
 

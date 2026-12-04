@@ -63,11 +63,11 @@
     line-height: .98;
     text-wrap: balance;
   }
-  .public-site :is(.application__context, .application__privacy-note, .application__notice, .privacy__body p, .privacy__body li) { overflow-wrap: anywhere; }
+  .public-site :is(.application__context, .application__notice, .privacy__body p, .privacy__body li) { overflow-wrap: anywhere; }
   .public-site :is(.application-form__field, .application-form__label, [data-flux-label]) { font-size: var(--reading-size); font-weight: 600; }
   .public-site .application-form :is(input, select, textarea) { font-size: var(--reading-size); font-weight: 400; }
   .public-site .application-form__checks label, .public-site .application-form__check { font-weight: 400; }
-  .public-site :is(.application-form__hint, .application-form__required, .application-form__key, .application-form__draft-note, .application__privacy-note, .application__hint) {
+  .public-site :is(.application-form__hint, .application-form__required, .application-form__key, .application-form__draft-note, .application__hint) {
     color: var(--ink-brown);
     font-size: var(--reading-size);
     font-weight: 300;

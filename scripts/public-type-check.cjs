@@ -63,7 +63,6 @@ async function headingWords(page) {
                     const input = page.locator('input[name=email]');
                     assert.equal(await input.evaluate(el => getComputedStyle(el).fontWeight), '400');
                     assert.equal(await input.evaluate(el => getComputedStyle(el).fontSize), '17px');
-                    assert.equal(await page.locator('.application__privacy-note').evaluate(el => getComputedStyle(el).fontSize), '14px');
                 }
                 if ((width === 1440 || width === 390) && process.env.SCREENSHOTS !== '0') {
                     const target = route === '/' ? '.audience-pair' : route === '/privacy' ? '.privacy__body section' : '.application';

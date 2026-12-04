@@ -40,15 +40,16 @@
                 <flux:text>Work with a Maker team on one communication, design or digital challenge.</flux:text>
                 <x-pill href="/organisations">Organisation details</x-pill>
             </article>
-            <div class="audience-line">
-                <flux:text><span class="audience-line__lead h-display">Volunteers,</span> photograph, film or post the day, and take home work you'll want to show.</flux:text>
+            <article class="audience-panel audience-panel--wide">
+                <flux:heading level="2" class="h-display">Volunteers,</flux:heading>
+                <flux:text>Photograph, film or post the day, and take home work you'll want to show.</flux:text>
                 <x-pill href="/volunteers">Volunteer details</x-pill>
-            </div>
+            </article>
         </section>
 
-        <section id="edition" class="section-block block--white" aria-labelledby="edition-heading">
+        <section id="edition" class="section-block block--white edition-expand" x-data="editionExpand" aria-labelledby="edition-heading">
             <div class="container distilled-edition">
-                <flux:heading level="2" class="h-display distilled__heading distilled-edition__title" id="edition-heading">The 2027 edition</flux:heading>
+                <flux:heading level="2" class="h-display distilled__heading distilled-edition__title" id="edition-heading">The 2027 <br>edition</flux:heading>
                 <x-edition-date class="distilled-edition__date" :date="$edition['startDate']" />
                 <div class="distilled-edition__body">
                     <div class="edition__body distilled__lead">{!! $edition['html'] !!}</div>

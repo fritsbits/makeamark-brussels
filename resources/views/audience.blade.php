@@ -35,7 +35,6 @@
             <div class="application__intro">
                 <flux:heading level="2" id="application-heading" class="h-display application__title">{{ ucfirst($definition->noun) }} application</flux:heading>
                 @include('applications.context')
-                @include('applications.privacy-note')
                 @if ($adminPreview && ! $submitted)
                     <div class="application__preview" role="status">
                         <strong>Admin preview</strong>

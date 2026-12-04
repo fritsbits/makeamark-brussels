@@ -358,6 +358,17 @@ original-colour reveal treatments remain independent.
 [Markup](resources/views/home.blade.php);
 [scroll component](resources/js/scroll-photo.js)
 
+The white edition card swells to the whole viewport in every direction once
+its content is near the centre of the screen (within 14% of the viewport
+height) and settles back when the reader scrolls on (beyond 26%). Scrolling
+only flips the state; time runs the motion: 760ms out, 460ms back, ease-out,
+interruptible. A clip-path on a surface behind the content grows from the card
+to the viewport edges while the corner radius goes to 0. There is no pinning
+and the document height does not change. Reduced-motion mode and no JavaScript
+keep the plain card. The card's three columns (title and date, body, flower)
+sit at the content edges with equal gaps between them at every width above 900px.
+[scroll component](resources/js/edition-expand.js)
+
 Reduced-motion mode removes entrances, arrow translation and photo scaling;
 runtime preference changes restore full size. Without JavaScript, the final
 full-size photo remains visible. Five-width browser checks, keyboard/touch,

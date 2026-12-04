@@ -96,8 +96,9 @@
   .case-feature__visual { display: block; }
   .case-feature__visual img { width: 100%; height: auto; border-radius: var(--radius-card); box-shadow: 0 10px 25px rgb(41 35 29 / 10%); }
   .case-invitation { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: start; border-top: 1px solid var(--cream-rule); padding-block: 40px; }
-  .case-invitation .case-invitation__title { color: var(--red-2); font-size: var(--fs-h3); line-height: 1.12; max-width: 22ch; }
-  .case-invitation__body p { color: var(--ink); font-size: var(--fs-body); font-weight: 300; line-height: 1.65; margin-bottom: 12px; max-width: 55ch; }
+  .case-invitation .case-invitation__kicker { color: var(--ink-brown); margin: 0 0 16px; }
+  .case-invitation .case-invitation__title { color: var(--red-2); font-size: var(--fs-h2); line-height: .98; max-width: 14ch; text-wrap: balance; }
+  .case-invitation__body p { color: var(--ink); font-size: var(--fs-lead); font-weight: 300; line-height: 1.4; margin-bottom: 12px; max-width: 36ch; }
   @media (max-width: 860px) {
     .case-hero, .case-split, .case-next__paths, .case-feature, .case-invitation { grid-template-columns: minmax(0, 1fr); }
     .case-hero { padding-top: 24px; }
@@ -134,10 +135,16 @@
   .distilled .audience-panel .h-display { align-self: end; margin: 0; }
   .distilled .audience-panel p:not(.kicker) { align-self: start; max-width: 34ch; margin: 0; }
   .distilled .audience-panel .pill { justify-self: start; align-self: end; margin-top: 24px; }
+  /* Volunteers: full-width card, copy left, pill right on the text baseline. */
+  .distilled .audience-panel--wide { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; grid-row: auto; min-height: 0; margin-top: 24px; }
+  .distilled .audience-panel--wide .h-display { grid-column: 1; grid-row: 1; align-self: end; }
+  .distilled .audience-panel--wide p:not(.kicker) { grid-column: 1; grid-row: 2; max-width: 60ch; }
+  .distilled .audience-panel--wide .pill { grid-column: 2; grid-row: 1 / span 2; align-self: end; justify-self: end; margin-top: 0; }
   /* Title and date sit left, the body runs in a wide column, the flower closes the row. */
   .distilled-edition {
     display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 2.4fr);
+    grid-template-columns: auto minmax(0, 31rem) clamp(160px, 17vw, 240px);
+    justify-content: space-between;
     grid-template-rows: auto auto;
     grid-template-areas: "title body flower" "date body flower";
     column-gap: clamp(28px, 4vw, 56px);
@@ -156,12 +163,12 @@
   @media (max-width: 900px) {
     .distilled-edition {
       grid-template-columns: minmax(0, 1fr) clamp(140px, 30vw, 200px);
-      grid-template-areas: "title title" "date flower" "body body";
+      grid-template-areas: "title flower" "date flower" "body body";
       row-gap: 0;
       column-gap: 20px;
     }
     .distilled-edition__title { margin-bottom: 16px; }
-    .distilled-edition__flower { justify-self: end; align-self: center; max-width: none; }
+    .distilled-edition__flower { justify-self: end; align-self: start; max-width: none; }
     .distilled-edition__body { margin-top: 28px; }
   }
   .distilled-edition .edition__dates { margin-bottom: 0; }
@@ -228,6 +235,7 @@
     .distilled .audience-pair { grid-template-columns: minmax(0, 1fr); gap: 24px; }
     .distilled .audience-panel { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
     .distilled .audience-panel .h-display, .distilled .audience-panel p, .distilled .audience-panel .pill { align-self: auto; }
+    .distilled .audience-panel--wide .pill { justify-self: start; margin-top: 24px; }
     .distilled-evidence__photo { width: 100%; }
     .distilled-evidence__links { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .distilled-evidence__links p + p { border-top: 0; }
@@ -365,6 +373,13 @@ main:focus { outline: none; }
 .block--red .h-display { color: var(--cream); }
 /* The one white surface: the edition card, so Ines' flower keeps its own colours. Red type stays AA on it (Marker Red 5.12:1). */
 .block--white { background: var(--white); color: var(--ink); }
+/* The white lives on a surface behind the content, so it can grow past the card to fill the viewport (edition-expand.js). Without the script it is the plain card. */
+.edition-expand { position: relative; z-index: 1; isolation: isolate; background: transparent; }
+.edition-expand::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none; background: var(--white); border-radius: var(--radius-block);
+  inset: calc(var(--edition-ext-y, 0px) * -1) calc(var(--edition-ext-x, 0px) * -1);
+  clip-path: var(--edition-clip, none);
+}
 .block--white .h-display { color: var(--red-2); }
 
 .pill {
@@ -677,6 +692,7 @@ main:focus { outline: none; }
 .audience-panel .h-display { margin: 10px 0 14px; color: var(--red-2); font-size: var(--fs-h2); }
 .audience-panel p:not(.kicker) { max-width: 48ch; }
 .audience-panel .pill { margin-top: auto; }
+.audience-panel--wide { grid-column: 1 / -1; min-height: 0; }
 .youth-note__inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(28px, 6vw, 88px); }
 .youth-note h2 { margin-top: 18px; color: var(--cream); font-size: var(--fs-h2); }
 .youth-note__inner > p { max-width: 48ch; font-size: var(--fs-body); }
@@ -695,9 +711,6 @@ main:focus { outline: none; }
 .commitment__steps--plain article { grid-template-columns: minmax(0, 1fr); }
 .commitment__aside { padding-top: 14px; border-top: 1px solid var(--cream-rule); }
 .commitment__aside a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.audience-line { grid-column: 1 / -1; margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 24px clamp(24px, 3vw, 40px) 0; border-top: 1px solid var(--cream-rule); }
-.audience-line p { max-width: 60ch; margin: 0; }
-.audience-line__lead { color: var(--red-2); font-size: var(--fs-h3); }
 .audience-cta__inner { display: flex; justify-content: space-between; align-items: center; gap: 28px; }
 .audience-cta__inner h2 { margin-top: 12px; color: var(--cream); font-size: var(--fs-h2); }
 .application { min-height: 60vh; padding-block: 30px var(--section-y); }
@@ -743,8 +756,6 @@ main:focus { outline: none; }
 .preview-banner__inner { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; padding-block: 8px; }
 .preview-banner__text { margin: 0; color: inherit; font-size: inherit; }
 .preview-banner__leave { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; white-space: nowrap; }
-.application__privacy-note { max-width: 680px; margin: -12px 0 24px; font-size: var(--fs-small); }
-.application__privacy-note a { font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .application-form { max-width: 760px; margin-top: 44px; }
 .privacy { padding-block: 30px var(--section-y); }
 .privacy__title { max-width: 12ch; margin: 18px 0 42px; color: var(--red-2); font-size: clamp(56px, 9vw, 110px); }
