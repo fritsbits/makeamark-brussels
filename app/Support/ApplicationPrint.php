@@ -18,6 +18,7 @@ class ApplicationPrint
             'name' => $organisation->display_name,
             'edition' => $organisation->edition_year,
             'brief' => $organisation->refined_brief,
+            'areas' => ChallengeAreas::labels($answers['challenge_areas'] ?? [], $answers['challenge_other'] ?? null),
             'skills' => array_map(fn (string $skill): string => Skills::options()[$skill] ?? $skill, $organisation->skills_needed ?? []),
             'themes' => $organisation->themes ?? [],
             'languages' => self::list($languages),
@@ -34,7 +35,8 @@ class ApplicationPrint
             'mission' => 'Mission',
             'website' => 'Website',
             'social_media' => 'Social media',
-            'challenge' => 'Challenge',
+            'challenge_areas' => 'Areas for improvement',
+            'challenge' => 'Tell us more',
             'themes' => 'Themes',
             'organisation_languages' => 'Organisation languages',
             'contact_name' => 'Contact person',
@@ -51,8 +53,12 @@ class ApplicationPrint
 
         // Follow the form's order; unknown keys come last.
         foreach (array_merge(array_intersect_key($labels, $answers), $answers) as $key => $_) {
+            if ($key === 'challenge_other') {
+                continue; // Shown with its area, as "Other: …".
+            }
+
             $value = $answers[$key];
-            $value = is_array($value) ? implode(', ', self::list($value)) : (is_scalar($value) ? (string) $value : '');
+            $value = $key === 'challenge_areas' ? implode(', ', ChallengeAreas::labels($value, $answers['challenge_other'] ?? null)) : (is_array($value) ? implode(', ', self::list($value)) : (is_scalar($value) ? (string) $value : ''));
 
             if (in_array($key, $checks, true)) {
                 $value = in_array($value, ['1', 'true', 'yes'], true) ? 'Confirmed' : 'Not confirmed';

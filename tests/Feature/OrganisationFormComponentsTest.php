@@ -10,7 +10,7 @@ class OrganisationFormComponentsTest extends TestCase
 {
     public function test_organisation_fields_keep_their_contract_using_flux_controls(): void
     {
-        $this->withoutVite()->get('/organisations')->assertOk()->assertSee('digital concept');
+        $this->withoutVite()->get('/organisations')->assertOk()->assertSee('Digital concept');
         $xpath = $this->form();
 
         foreach ([
@@ -18,7 +18,7 @@ class OrganisationFormComponentsTest extends TestCase
             'mission' => ['textarea', 'data-flux-textarea', true, 5000],
             'website' => ['input', 'data-flux-control', false, 2000],
             'social_media' => ['textarea', 'data-flux-textarea', false, 2000],
-            'challenge' => ['textarea', 'data-flux-textarea', true, 5000],
+            'challenge' => ['textarea', 'data-flux-textarea', false, 5000],
             'contact_name' => ['input', 'data-flux-control', true, 255],
             'email' => ['input', 'data-flux-control', true, 255],
             'phone' => ['input', 'data-flux-control', true, 80],

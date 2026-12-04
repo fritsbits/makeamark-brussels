@@ -25,7 +25,7 @@
             @endif
         </section>
 
-        @foreach ([['Skills needed', $briefing['skills']], ['Themes', $briefing['themes']], ['Languages', $briefing['languages']]] as [$heading, $items])
+        @foreach ([['Areas for improvement', $briefing['areas']], ['Skills needed', $briefing['skills']], ['Themes', $briefing['themes']], ['Languages', $briefing['languages']]] as [$heading, $items])
             @if ($items)
                 <section class="print-sheet__section">
                     <flux:heading level="2" class="print-sheet__heading">{{ $heading }}</flux:heading>

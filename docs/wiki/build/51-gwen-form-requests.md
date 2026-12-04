@@ -12,7 +12,7 @@ sources:
   - "../../raw/2026-10-18-airtable-forms.md"
 phase: Build
 updated: 2026-12-04
-status: batches A and B built locally; batch C planned; Maker round two built locally
+status: batches A and B built locally; Maker and organisation round two built locally; batch C planned
 ---
 
 # Gwen's 2027 form requests
@@ -47,8 +47,8 @@ Source: [2027 website and application review](https://app.notion.com/p/429d3ecc4
 
 - New Maker applications require a postal code and municipality as text. Store them in the submitted answers and show them in Filament. Historical applications can omit both fields.
 - Both Maker skill groups use the 21 entries in the review. The main group requires at least one choice. Backup and free-text other skills are optional. A skill can appear in both groups. Existing skill keys and historical answers stay readable.
-- The organisation challenge keeps its text field and includes “digital concept” as an example.
-- The review's written labels are the implementation source. Comparison with Gwen's original screenshot is still open, as are the remaining decisions on challenge categories and commitments. Experience and meetings are decided and built in [Maker round two](#maker-round-two).
+- The organisation challenge keeps its text field and includes “digital concept” as an example. Superseded on 2026-12-04 by the [challenge picker](#organisation-form-round-two), where Digital concept is a choice.
+- The review's written labels are the implementation source. Comparison with Gwen's original screenshot is still open, as are the remaining decisions on challenge categories and commitments.
 
 ## Maker round two
 
@@ -217,6 +217,40 @@ Decisions made while building:
 - The language filter is multi-select and lists Makers at level 3 or higher in any chosen language.
 - Fixed in passing: the organisation hero stayed two columns on phones, squeezing its copy to 196px.
 - Left alone: `bootstrap/providers.php` and `routes/console.php` fail the Pint style check; not touched here.
+
+## Organisation form round two
+
+Built on 2026-12-04 on branch `fritsbits/organisation-form-round-two`, from Gwen's mail of 26 November and the owner's decisions of 3 December.
+Gwen's reference is a Google Forms screenshot with the question, twelve areas and "Other".
+
+- **Challenge picker.**
+  A required multi-select, "In which of these areas do you see room for improvement?", sits first in "Your challenge".
+  The choices are Logo design, Branding, Social media toolkit, Microsite or landing page, Digital concept, Printed materials, Photography, Video, Campaign, Advertising, Marketing strategy, Activation or out-of-the-box ideas and Other.
+  "Digital concept" replaces Gwen's "Mobile application" (owner decision).
+- **Other.**
+  Choosing Other shows a required short text ("Which other area?", at most 255 characters).
+  Text left behind after unticking Other is not saved.
+- **Tell us more.**
+  The old challenge text field stays, is optional and is labelled "Tell us more".
+  The "digital concept" example line is gone, because the picker now carries it.
+- **Storage.**
+  Answers hold `challenge_areas` (catalogue keys, from `App\Support\ChallengeAreas`) and `challenge_other`; no migration.
+  Applications from before this change have neither key and still render in the admin, the answers copy and the briefing.
+- **Where the choices show.**
+  The admin detail ("Areas for improvement", before "Tell us more"), the organisation's printable answers and the team briefing print.
+  The briefing still omits contact details.
+- **Timed commitments.**
+  The three timed sentences use Gwen's wording, with only the day and time in bold.
+  The event day comes from the edition's `dates`; the times and the planning week are written in the sentences.
+  The planning-meetings hint line (week of 15 to 19 February, after 18:00) no longer shows on the organisation form, because it contradicts the new 18:30 to 21:00 window.
+  The Maker form keeps its hint, and the edition field `planningMeetings` is unchanged.
+  The materials commitment is unchanged.
+- **Shared code touched.**
+  `x-application.field` accepts `when`, and `application-form.js` hides the whole conditional field and treats `data-required` as required; the volunteer language group keeps working.
+  Group labels are block-level so a wrapped question keeps its required marker on the last line.
+
+Verified locally: 381 PHP tests, `scripts/organisations-hardening-check.cjs` (rewritten for the current form), `scripts/form-validation-check.cjs`, and running-page checks at 1440 and 390 px.
+`scripts/makers-hardening-check.cjs` fails on the Maker phone field, which predates this work.
 
 ## Verification
 

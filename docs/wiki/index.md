@@ -8,6 +8,8 @@ The homepage lists Impact House as the [2027 venue](discovery/01-concerns.md#202
 
 [December dates](build/50-applications-closed.md#december-dates) shows the 13 March 2027 event and the application calendar (B-040).
 
+Organisation form round two: a [challenge picker and Gwen's timed commitments](build/51-gwen-form-requests.md#organisation-form-round-two) are built locally (B-050); release pending.
+
 December application follow-up: [Maker residence, structured skills and the Digital concept example](build/51-gwen-form-requests.md#approved-follow-up-for-the-december-opening) implements the approved part of the 2027 review (B-050).
 
 Maker form round two: [work experience, planning meeting slots and a shorter intro](build/51-gwen-form-requests.md#maker-round-two) replace the free-text availability question (B-053).

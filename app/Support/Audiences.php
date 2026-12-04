@@ -144,6 +144,8 @@ class Audiences
 
     private static function organisations(): Audience
     {
+        $areas = array_keys(ChallengeAreas::options());
+
         return new Audience(
             slug: 'organisations',
             noun: 'organisation',
@@ -154,11 +156,11 @@ class Audiences
             reviewFocus: 'your organisation and challenge',
             fields: [
                 'organisation_name' => 255, 'email' => 255, 'mission' => 5000,
-                'social_media' => 2000, 'website' => 2000, 'challenge' => 5000,
+                'social_media' => 2000, 'website' => 2000, 'challenge' => 5000, 'challenge_other' => 255,
                 'contact_name' => 255, 'phone' => 80,
             ],
             checkboxes: ['youth_brussels_eligibility', 'assets_ready', 'planning_meeting', 'feedback_session', 'evening_presentation'],
-            lists: ['organisation_languages' => 3, 'languages' => 3, 'themes' => 10],
+            lists: ['organisation_languages' => 3, 'languages' => 3, 'themes' => 10, 'challenge_areas' => count($areas)],
             rules: fn (array $input): array => [
                 'email' => ['required', 'email:rfc', 'max:255'],
                 'organisation_name' => ['required', 'string', 'max:255'],
@@ -166,7 +168,13 @@ class Audiences
                 'mission' => ['required', 'string', 'max:5000'],
                 'social_media' => ['nullable', 'string', 'max:2000'],
                 'website' => ['nullable', 'url:http,https', 'max:2000'],
-                'challenge' => ['required', 'string', 'max:5000'],
+                'challenge_areas' => ['required', 'array', 'list', 'min:1', 'max:'.count($areas)],
+                'challenge_areas.*' => ['bail', 'string', 'distinct', Rule::in($areas)],
+                // Text left behind after unticking Other is not an answer: `exclude` keeps it out of the saved answers.
+                'challenge_other' => in_array(ChallengeAreas::OTHER, (array) ($input['challenge_areas'] ?? []), true)
+                    ? ['required', 'string', 'max:255']
+                    : ['exclude'],
+                'challenge' => ['nullable', 'string', 'max:5000'],
                 'contact_name' => ['required', 'string', 'max:255', new NoLinksInPersonName],
                 'phone' => ['required', 'string', 'max:80', 'regex:/^(?:\D*\d){8}/'],
                 'themes' => ['sometimes', 'array', 'max:10'],
@@ -186,7 +194,9 @@ class Audiences
                 'organisation_name.max' => 'Keep the organisation name under :max characters.',
                 'youth_brussels_eligibility.accepted' => 'Make a Mark is for organisations that work with young people in Brussels. Tick this if that’s you.',
                 'mission.required' => 'Tell us what your organisation’s mission is.',
-                'challenge.required' => 'Tell us what you would like Makers to help you work on.',
+                'challenge_areas.required' => 'Choose at least one area where you see room for improvement.',
+                'challenge_areas.min' => 'Choose at least one area where you see room for improvement.',
+                'challenge_other.required' => 'Tell us which other area you mean.',
                 'contact_name.required' => 'Tell us who we should contact.',
                 'contact_name.max' => 'Keep the contact name under :max characters.',
                 'email.required' => 'Add an email address we can reach you on.',

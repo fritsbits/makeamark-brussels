@@ -11,8 +11,9 @@
 
     <fieldset class="application-form__group">
         <legend>Your challenge</legend>
-        <flux:text class="application-form__hint">For example, a visual identity, campaign, digital concept, communications strategy or social media assets.</flux:text>
-        <x-application.field name="challenge" label="What would you like Makers to help you work on?" rows="6" required maxlength="5000" />
+        <x-application.choice-group name="challenge_areas" prefix="challenge-area" label="In which of these areas do you see room for improvement?" hint="Choose all that apply." :options="\App\Support\ChallengeAreas::options()" />
+        <x-application.field name="challenge_other" label="Which other area?" required maxlength="255" when="challenge_areas=other" />
+        <x-application.field name="challenge" label="Tell us more" rows="6" maxlength="5000" hint="What would you like Makers to help you work on? Optional." />
         <x-application.theme-group label="Within your work with young people, which themes does your work address?" />
     </fieldset>
 
@@ -28,18 +29,11 @@
 
     <fieldset class="application-form__group">
         <legend>Time commitment</legend>
-        @if (filled($edition['planningMeetings'] ?? null))
-            <flux:text class="application-form__hint">Planning meetings: {{ $edition['planningMeetings'] }}</flux:text>
-        @endif
         <flux:text class="application-form__hint">Please confirm that your organisation can take part in these steps if selected.</flux:text>
         <x-edition-calendar :edition="$edition" :site="$site" />
-        @foreach ([
-            'assets_ready' => 'We can provide Makers with the information and materials they need to work on our challenge.',
-            'planning_meeting' => 'We can join a planning meeting before the event.',
-            'feedback_session' => 'We can take part in a feedback session during the make-a-thon.',
-            'evening_presentation' => 'We can present the work in the evening.',
-        ] as $key => $commitment)
-            <x-application.checkbox :name="$key" :id="$key" required :checked="in_array(old($key), ['1', 1, true], true)">{{ $commitment }}</x-application.checkbox>
-        @endforeach
+        <x-application.checkbox name="assets_ready" id="assets_ready" required :checked="in_array(old('assets_ready'), ['1', 1, true], true)">We can provide Makers with the information and materials they need to work on our challenge.</x-application.checkbox>
+        <x-application.checkbox name="planning_meeting" id="planning_meeting" required :checked="in_array(old('planning_meeting'), ['1', 1, true], true)">We can join a planning meeting in the week of <strong>15-19 February (between 18:30 and 21:00)</strong> to meet and brief the team of Makers before the event.</x-application.checkbox>
+        <x-application.checkbox name="feedback_session" id="feedback_session" required :checked="in_array(old('feedback_session'), ['1', 1, true], true)">We can take part in a feedback session at <strong>13:00</strong> during the make-a-thon on <strong>{{ $edition['dates'] }}</strong>.</x-application.checkbox>
+        <x-application.checkbox name="evening_presentation" id="evening_presentation" required :checked="in_array(old('evening_presentation'), ['1', 1, true], true)">We can be present in the evening on <strong>{{ $edition['dates'] }}</strong> when the teams present their work (<strong>starts at 19:00</strong>).</x-application.checkbox>
     </fieldset>
 </x-application.form>

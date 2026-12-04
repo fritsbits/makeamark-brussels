@@ -106,13 +106,16 @@ export function applicationForm() {
             return this.checkedValues(name).includes(value);
         },
         syncConditions() {
-            this.$el.querySelectorAll('[data-when]').forEach(item => { item.hidden = !this.isActive(item); });
+            // A conditional text field hides with its label; a conditional group hides as itself.
+            this.$el.querySelectorAll('[data-when]').forEach(item => {
+                (item.closest('.application-form__field') ?? item).hidden = !this.isActive(item);
+            });
         },
 
         message(item) {
             if (!this.isActive(item)) return '';
             if ('applicationControl' in item.dataset) {
-                return checkValue(item.value, { required: item.required, kind: item.dataset.kind || null },
+                return checkValue(item.value, { required: item.required || item.hasAttribute('data-required'), kind: item.dataset.kind || null },
                     { required: item.dataset.msgRequired, type: item.dataset.msgType });
             }
             const required = 'applicationCheck' in item.dataset

@@ -92,7 +92,7 @@ class PrintViewsTest extends TestCase
         config(['mail.default' => 'log']);
         $answers = [
             'organisation_name' => 'Flow Organisation', 'email' => 'flow@example.com', 'youth_brussels_eligibility' => '1',
-            'mission' => 'Support local youth.', 'challenge' => 'Improve our communication.', 'contact_name' => 'Flow Contact',
+            'mission' => 'Support local youth.', 'challenge_areas' => ['branding'], 'challenge' => 'Improve our communication.', 'contact_name' => 'Flow Contact',
             'phone' => '0123456789', 'organisation_languages' => ['Dutch'], 'languages' => ['English'], 'assets_ready' => '1',
             'planning_meeting' => '1', 'feedback_session' => '1', 'evening_presentation' => '1',
         ];

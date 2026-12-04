@@ -3,13 +3,15 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 
 const base = process.env.BASE_URL || 'https://makeamark-southern-ocean.test';
-const commitments = ['brussels_eligibility', 'assets_ready', 'planning_meeting', 'feedback_session', 'evening_presentation'];
+const commitments = ['youth_brussels_eligibility', 'assets_ready', 'planning_meeting', 'feedback_session', 'evening_presentation'];
 const fields = {
     organisation_name: ['input', 'text', true, 255],
     mission: ['textarea', 'textarea', true, 5000],
-    website: ['input', 'url', false, 2000],
+    website: ['input', 'text', false, 2000],
     social_media: ['textarea', 'textarea', false, 2000],
-    challenge: ['textarea', 'textarea', true, 5000],
+    challenge: ['textarea', 'textarea', false, 5000],
+    // Conditional: it carries no native `required`, so a form without Other can still submit.
+    challenge_other: ['input', 'text', false, 255],
     contact_name: ['input', 'text', true, 255],
     email: ['input', 'email', true, 255],
     phone: ['input', 'tel', true, 80],
@@ -34,8 +36,8 @@ async function fill(page) {
     for (const [name, value] of Object.entries(answers)) await page.locator(`[name="${name}"]`).fill(value);
 }
 async function assertContract(page) {
-    assert.equal(await page.locator('ui-checkbox[data-flux-checkbox]').count(), 8);
-    assert.equal(await page.locator('input[data-flux-control]').count(), 5);
+    assert.equal(await page.locator('ui-checkbox[data-flux-checkbox]').count(), 34, 'eligibility 1 + organisation languages 3 + areas 13 + themes 10 + contact languages 3 + commitments 4');
+    assert.equal(await page.locator('input[data-flux-control]').count(), 6);
     assert.equal(await page.locator('textarea[data-flux-textarea]').count(), 3);
     assert.equal(await page.locator('button[type=submit][data-flux-button]').count(), 1);
     for (const [name, [tag, type, required, maxLength]] of Object.entries(fields)) {
@@ -89,23 +91,42 @@ async function assertContract(page) {
             assert.equal(await english.getAttribute('aria-checked'), 'false');
 
             await button(page).click();
-            await page.waitForFunction(() => document.querySelectorAll('.application-form__client-error').length === 6 && [...document.querySelectorAll('.application-form__client-error')].every(el => getComputedStyle(el).display !== 'none'));
-            assert.equal(posts, 0, 'required commitments and language group block POST');
-            assert.equal(await page.locator('.application-form__client-error:visible').count(), 6);
-            assert.equal(await page.locator('#brussels_eligibility-control').getAttribute('aria-invalid'), 'true');
+            await page.waitForFunction(() => document.querySelectorAll('[data-summary-list] a').length === 8);
+            assert.equal(posts, 0, 'required confirmations and choice groups block POST');
+            assert.equal(await page.locator('#youth_brussels_eligibility-control').getAttribute('aria-invalid'), 'true');
+            assert.equal(await page.locator('#challenge_areas-error').isVisible(), true, 'the area picker is required');
+            assert.equal(await page.locator('#challenge_other').isVisible(), false, 'Other text stays hidden until Other is chosen');
             for (const name of commitments) await page.locator(`#${name}-control`).click();
             await button(page).click();
-            assert.equal(posts, 0, 'language group still blocks POST when commitments are confirmed');
-            assert.equal(await page.locator('#languages-client-error').isVisible(), true);
-            assert.equal(await english.evaluate(el => document.activeElement === el), true);
-            assert.ok((await english.getAttribute('aria-describedby')).split(/\s+/).includes('languages-client-error'), 'language error is associated with the focused choice');
+            assert.equal(posts, 0, 'choice groups still block POST when confirmations are ticked');
+            assert.equal(await page.locator('#languages-error').isVisible(), true);
+            assert.equal(await page.locator('[data-summary-list] a').count(), 3);
+
+            // Areas: Other reveals a required short text with the same message the server uses.
+            const other = page.locator('#challenge-area-12-control');
+            await other.click();
+            assert.equal(await page.locator('#challenge_other').isVisible(), true);
+            assert.equal(await page.locator('#challenge_other').getAttribute('required'), null, 'conditional text has no native required');
+            await button(page).click();
+            assert.equal(await page.locator('#challenge_other-error').isVisible(), true);
+            assert.equal((await page.locator('#challenge_other-error').innerText()).trim(), 'Tell us which other area you mean.');
+            assert.equal(posts, 0, 'Other without text blocks POST');
+            await other.click();
+            assert.equal(await page.locator('#challenge_other').isVisible(), false, 'unticking Other hides the text again');
+            assert.equal(await page.locator('#challenge_other-error').isVisible(), false, 'and clears its error');
+            await page.locator('#challenge-area-0-control').click();
+            assert.equal(await page.locator('#challenge_areas-error').isVisible(), false);
+
+            await page.locator('#organisation-language-0-control').click();
+            await english.focus();
             await page.keyboard.press('Space');
-            await page.waitForFunction(() => [...document.querySelectorAll('.application-form__client-error')].every(el => getComputedStyle(el).display === 'none'));
+            await page.waitForFunction(() => document.querySelectorAll('[data-error-line]:not([hidden])').length === 0);
             assert.equal(await english.getAttribute('aria-invalid'), 'false');
             const formData = await page.locator('form').evaluate(form => [...new FormData(form)]);
             for (const [name, value] of Object.entries(answers)) assert.deepEqual(formData.filter(([key]) => key === name), [[name, value]]);
             for (const name of commitments) assert.deepEqual(formData.filter(([key]) => key === name), [[name, '1']]);
             assert.deepEqual(formData.filter(([key]) => key === 'languages[]'), [['languages[]', 'English']]);
+            assert.deepEqual(formData.filter(([key]) => key === 'challenge_areas[]'), [['challenge_areas[]', 'logo-design']]);
             assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, 'no horizontal overflow');
             const brokenReferences = await page.evaluate(() => [...document.querySelectorAll('[aria-labelledby],[aria-describedby]')].flatMap(el => ['aria-labelledby', 'aria-describedby'].flatMap(attr => (el.getAttribute(attr) || '').split(/\s+/).filter(Boolean).filter(id => !document.getElementById(id)))));
             assert.deepEqual(brokenReferences, []);
@@ -133,18 +154,21 @@ async function assertContract(page) {
                 await page.locator('[name=organisation_name]').fill('Retained invalid fixture');
                 await page.locator('[name=email]').fill('invalid');
                 serverErrorsAllowed = true;
+                // A native post skips the widget, so hand the server the stub's token once the form is old enough.
+                await page.waitForTimeout(3200);
+                await page.locator('[name="cf-turnstile-response"]').evaluate(input => { input.value = 'fixture-organisations'; });
                 await Promise.all([
                     page.waitForURL('**/organisations#application'),
                     page.locator('form').evaluate(form => { form.noValidate = true; form.submit(); }),
                 ]);
                 await page.waitForLoadState('networkidle');
-                assert.equal(await page.locator('.application-form__errors:not([data-verification-error])').count(), 1);
-                assert.equal(await page.locator('.application-form__errors:not([data-verification-error])').evaluate(el => document.activeElement === el), true);
+                assert.equal(await page.locator('[data-error-summary]:not([hidden])').count(), 1);
+                assert.equal(await page.locator('[data-error-summary]').evaluate(el => document.activeElement === el), true);
                 assert.equal(await page.locator('[name=organisation_name]').inputValue(), 'Retained invalid fixture');
                 assert.equal(await page.locator('[name=email]').inputValue(), 'invalid');
                 assert.equal(await page.locator('[name=email]').getAttribute('aria-invalid'), 'true');
-                for (const href of await page.locator('.application-form__errors:not([data-verification-error]) a').evaluateAll(links => links.map(link => link.getAttribute('href')))) assert.equal(await page.locator(href).count(), 1, 'summary target exists');
-                await page.locator('.application-form__errors:not([data-verification-error]) a[href="#email"]').click();
+                for (const href of await page.locator('[data-error-summary] a').evaluateAll(links => links.map(link => link.getAttribute('href')))) assert.equal(await page.locator(href).count(), 1, 'summary target exists');
+                await page.locator('[data-error-summary] a[href="#email"]').click();
                 assert.equal(await page.locator('#email').evaluate(el => document.activeElement === el), true);
             }
             assert.deepEqual(errors, [], 'no page JavaScript errors');
@@ -156,7 +180,7 @@ async function assertContract(page) {
         const staticPage = await nojs.newPage();
         await ready(staticPage);
         assert.equal(await staticPage.locator('#languages').getAttribute('aria-describedby'), 'languages-error', 'no-JS group excludes unused client error');
-        assert.equal(await staticPage.locator('input[type=checkbox]').count(), 8);
+        assert.equal(await staticPage.locator('input[type=checkbox]').count(), 34);
         for (const name of commitments) {
             const control = staticPage.locator(`input[type=checkbox][name="${name}"]`);
             assert.equal(await control.isVisible(), true);
@@ -167,12 +191,19 @@ async function assertContract(page) {
         assert.equal(await nativeLanguages.count(), 3);
         assert.deepEqual(await nativeLanguages.evaluateAll(controls => controls.map(el => el.required)), [false, false, false]);
         await nativeLanguages.first().check();
+        const nativeAreas = staticPage.locator('input[type=checkbox][name="challenge_areas[]"]');
+        assert.equal(await nativeAreas.count(), 13);
+        assert.deepEqual(await nativeAreas.evaluateAll(controls => controls.map(el => el.required)), Array(13).fill(false));
+        assert.equal(await staticPage.locator('input[name=challenge_other]').isVisible(), true, 'without JavaScript the Other text stays reachable');
+        assert.equal(await staticPage.locator('input[name=challenge_other]').getAttribute('required'), null);
+        await nativeAreas.first().check();
         const staticData = await staticPage.locator('form').evaluate(form => [...new FormData(form)]);
         for (const name of commitments) assert.deepEqual(staticData.filter(([key]) => key === name), [[name, '1']]);
         assert.deepEqual(staticData.filter(([key]) => key === 'languages[]'), [['languages[]', 'English']]);
+        assert.deepEqual(staticData.filter(([key]) => key === 'challenge_areas[]'), [['challenge_areas[]', 'logo-design']]);
         assert.equal(await button(staticPage).isEnabled(), true);
         assert.equal(await staticPage.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
-        if (await staticPage.locator('[data-application-verification]').getAttribute('data-enabled') === 'true') assert.match(await staticPage.locator('noscript').first().textContent(), /This form needs JavaScript for spam protection/);
+        if (await staticPage.locator('[data-application-verification]').getAttribute('data-enabled') === 'true') assert.match(await staticPage.locator('noscript:has(a[href^="mailto:"])').textContent(), /This form needs JavaScript for spam protection/);
         await nojs.close();
 
         const contrast = await browser.newContext({ ignoreHTTPSErrors: true, forcedColors: 'active', viewport: { width: 720, height: 900 } });
@@ -184,7 +215,7 @@ async function assertContract(page) {
         assert.equal(await contrastPage.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
         assert.ok(await contrastPage.locator('#language-0').evaluate(el => parseFloat(getComputedStyle(el.querySelector('label')).borderTopWidth) >= 1));
         await contrast.close();
-        console.log(JSON.stringify({ passed: true, widths: measurements, checks: ['Flux controls and field contract', 'keyboard and FormData', 'required commitments and one-or-more languages', 'linked inline server errors and retained draft', 'busy/duplicate/pageshow', 'no-JS native fallback', 'forced colors'], screenshots: 0, validApplicationsCreated: 0 }, null, 2));
+        console.log(JSON.stringify({ passed: true, widths: measurements, checks: ['Flux controls and field contract', 'keyboard and FormData', 'required confirmations, one-or-more languages and challenge areas, conditional Other text', 'linked inline server errors and retained draft', 'busy/duplicate/pageshow', 'no-JS native fallback', 'forced colors'], screenshots: 0, validApplicationsCreated: 0 }, null, 2));
     } finally {
         await browser.close();
     }

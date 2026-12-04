@@ -31,7 +31,7 @@ async function fill(page, audience, email) {
         await page.locator('ui-checkbox[name="meeting_slots[]"][value="1830-1930"]').click();
     }
     if (audience === 'organisations') {
-        for (const name of ['languages[]', 'organisation_languages[]']) await page.locator(`ui-checkbox[name="${name}"]`).first().click();
+        for (const name of ['languages[]', 'organisation_languages[]', 'challenge_areas[]']) await page.locator(`ui-checkbox[name="${name}"]`).first().click();
     }
     if (audience === 'volunteers') {
         await page.locator('ui-checkbox[name="roles[]"][value="photographer"]').click();

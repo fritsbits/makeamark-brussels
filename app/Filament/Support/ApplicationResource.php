@@ -4,6 +4,7 @@ namespace App\Filament\Support;
 
 use App\Models\Application;
 use App\Support\ApplicationStatus;
+use App\Support\ChallengeAreas;
 use App\Support\MeetingSlots;
 use App\Support\Skills;
 use App\Support\Themes;
@@ -114,8 +115,25 @@ abstract class ApplicationResource extends Resource
 
         $organisationAnswers = $record->audience === 'organisations';
 
-        foreach ($record->answers ?? [] as $key => $value) {
-            if (in_array($key, ['name', 'email', 'contact_name'], true)) {
+        // List answers are saved after the text answers; the areas read best right before the text they introduce.
+        $answers = $record->answers ?? [];
+        if (array_key_exists('challenge_areas', $answers) && array_key_exists('challenge', $answers)) {
+            $ordered = [];
+            foreach ($answers as $key => $value) {
+                if ($key === 'challenge_areas') {
+                    continue;
+                }
+                if ($key === 'challenge') {
+                    $ordered['challenge_areas'] = $answers['challenge_areas'];
+                }
+                $ordered[$key] = $value;
+            }
+            $answers = $ordered;
+        }
+
+        foreach ($answers as $key => $value) {
+            // The "Other" text is shown with its area, as "Other: …".
+            if (in_array($key, ['name', 'email', 'contact_name', 'challenge_other'], true)) {
                 continue;
             }
 
@@ -127,7 +145,7 @@ abstract class ApplicationResource extends Resource
                 'meeting_slots' => MeetingSlots::options(),
                 default => [],
             };
-            $value = is_array($value) ? implode(', ', array_map(fn ($item) => $options[$item] ?? $item, array_filter($value, 'is_scalar'))) : (is_scalar($value) ? (string) ($options[$value] ?? $value) : '');
+            $value = $key === 'challenge_areas' ? implode(', ', ChallengeAreas::labels($value, $record->answers['challenge_other'] ?? null)) : (is_array($value) ? implode(', ', array_map(fn ($item) => $options[$item] ?? $item, array_filter($value, 'is_scalar'))) : (is_scalar($value) ? (string) ($options[$value] ?? $value) : ''));
             if (in_array($key, $checks, true)) {
                 $value = in_array($value, ['1', 'true', 'yes'], true) ? 'Yes' : 'No';
             }
@@ -136,6 +154,8 @@ abstract class ApplicationResource extends Resource
                 'brussels_eligibility' => 'Supports people in Brussels (original confirmation)',
                 'youth_brussels_eligibility' => 'Works with young people in Brussels',
                 'organisation_languages' => 'Languages the organisation works in',
+                'challenge_areas' => 'Areas for improvement',
+                'challenge' => 'Tell us more',
                 'languages' => $organisationAnswers ? 'Languages the contact person works in' : 'Languages',
                 'municipality' => 'Municipality / city',
                 'roles' => 'Roles requested',

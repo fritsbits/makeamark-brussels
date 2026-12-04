@@ -4,6 +4,8 @@
 
 - 2026-12-04: Built Maker round two locally: a required work-experience choice with year ranges and an "Other" text, two planning-meeting time slots in place of the free-text availability question, and a shorter open intro. Admin shows the new answers with labels; older free-text answers stay readable. [Maker round two](build/51-gwen-form-requests.md#maker-round-two), B-053.
 
+- 2026-12-04: Built the organisation form's second round locally: a required challenge picker (13 areas, "Other" with a short text, "Digital concept" instead of "Mobile application"), an optional "Tell us more" field and the three timed commitments in Gwen's wording. The areas show in the admin, the organisation's printable answers and the team briefing; older applications still render. 381 PHP tests pass and the rewritten organisation browser check passes at 1440 and 390 px. [Organisation form round two](build/51-gwen-form-requests.md#organisation-form-round-two), B-050.
+
 - 2026-12-04: Made Maker and organisation applications open and close on the edition dates: open from 5 December 2026 at 09:00 to the end of 24 January 2027, Brussels time. One rule (`ApplicationWindow`) serves the pill, deadline line, audience pages, closed message and submission endpoint; statuses `closed`, `selected` and `done` still brake; Volunteers unchanged. Corrected the maintained pages that still gave 27 March 2027 as the event date; historical pages carry a note. [Date-driven opening](build/50-applications-closed.md#date-driven-opening), B-040.
 
 - 2026-12-04: Released the calendar action and the form validation hardening to production through a Forge push. The `.ics` download and the volunteer form dropdown work in production. [Release](build/56-add-to-calendar.md#release), B-052.

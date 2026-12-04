@@ -176,7 +176,7 @@ class SharedThemesTest extends TestCase
             ...$this->formMetadata('organisations', $page),
             'organisation_name' => 'Test Organisation', 'email' => 'organisation@example.com',
             'youth_brussels_eligibility' => '1', 'mission' => 'Support local youth.',
-            'challenge' => 'Improve our communication.', 'contact_name' => 'Test Contact',
+            'challenge_areas' => ['branding'], 'challenge' => 'Improve our communication.', 'contact_name' => 'Test Contact',
             'phone' => '0123456789', 'organisation_languages' => ['French'], 'languages' => ['English'],
             'assets_ready' => '1', 'planning_meeting' => '1', 'feedback_session' => '1', 'evening_presentation' => '1',
         ], $changes);
