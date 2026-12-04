@@ -163,7 +163,7 @@ async function assertContract(page) {
                 ]);
                 await page.waitForLoadState('networkidle');
                 assert.equal(await page.locator('[data-error-summary]:not([hidden])').count(), 1);
-                assert.equal(await page.locator('[data-error-summary]').evaluate(el => document.activeElement === el), true);
+                await page.waitForFunction(() => document.activeElement === document.querySelector('[data-error-summary]'), null, { timeout: 5000 });
                 assert.equal(await page.locator('[name=organisation_name]').inputValue(), 'Retained invalid fixture');
                 assert.equal(await page.locator('[name=email]').inputValue(), 'invalid');
                 assert.equal(await page.locator('[name=email]').getAttribute('aria-invalid'), 'true');

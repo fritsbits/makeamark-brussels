@@ -21,9 +21,9 @@ async function fill(page){for(const [name,value]of Object.entries({name:'Élodie
    for(const name of ['postal_code','municipality']) assert.ok(current.some(field=>field.name===name&&field.type==='text'&&field.required));
    assert.ok(!current.some(field=>field.name==='meeting_availability'),'the free-text availability question is gone');
    assert.equal(await page.locator('ui-radio-group[name=work_experience] ui-radio').count(),8);assert.equal(await page.locator('[data-application-group]#work_experience[data-required]').count(),1);
-   assert.ok(current.some(field=>field.name==='work_experience_other'&&field.type==='text'&&field.required));
+   assert.ok(current.some(field=>field.name==='work_experience_other'&&field.type==='text'&&!field.required),'the conditional other-text has no native required, like the organisation one');
    assert.equal(current.filter(field=>field.name==='meeting_slots[]'&&field.type==='checkbox').length,2);assert.equal(await page.locator('#meeting_slots[data-required]').count(),1);
-   assert.equal(await page.locator('[data-when="work_experience=other"]').evaluate(el=>el.hidden),true,'the other-text field starts hidden');
+   assert.equal(await page.locator('#work_experience_other').isVisible(),false,'the other-text field starts hidden');
    for(const name of ['main_skills[]','backup_skills[]']) assert.equal(current.filter(field=>field.name===name&&field.type==='checkbox').length,21);
    assert.equal(await page.locator('[data-flux-select-native]').count(),3);assert.ok(await page.locator('input[data-flux-control]').count()>=5);assert.equal(await page.locator('.application-form__submit[data-flux-button]').count(),1);
    assert.equal(await page.locator('input[name=_submission_token]').inputValue().then(v=>v.length),97);
@@ -66,7 +66,7 @@ async function fill(page){for(const [name,value]of Object.entries({name:'Élodie
   assert.equal(await p.locator('input[type=checkbox][name="main_skills[]"]').count(),21);assert.equal(await p.locator('input[name=date_confirmed]').isVisible(),true);assert.equal(await p.locator('input[name=date_confirmed]').getAttribute('required'),'');
   assert.equal(await p.locator('input[type=radio][name=work_experience]').count(),8);assert.equal(await p.locator('input[type=radio][name=work_experience]').first().isVisible(),true);assert.equal(await p.locator('input[type=checkbox][name="meeting_slots[]"]').count(),2);
   await p.locator('input[name=date_confirmed]').check();assert.equal(await p.locator('form').evaluate(form=>new FormData(form).get('date_confirmed')),'1');
-  assert.equal(await p.locator('[data-flux-select-native]').count(),3);assert.equal(await p.getByRole('button',{name:'Send Maker application'}).isEnabled(),true);if(await p.locator('[data-application-verification]').getAttribute('data-enabled')==='true')assert.match(await p.locator('noscript').first().textContent(),/This form needs JavaScript for spam protection/);await nojs.close();
+  assert.equal(await p.locator('[data-flux-select-native]').count(),3);assert.equal(await p.getByRole('button',{name:'Send Maker application'}).isEnabled(),true);if(await p.locator('[data-application-verification]').getAttribute('data-enabled')==='true')assert.match(await p.locator('noscript:has(a[href^="mailto:"])').first().textContent(),/This form needs JavaScript for spam protection/);await nojs.close();
   const contrast=await browser.newContext({ignoreHTTPSErrors:true,forcedColors:'active',viewport:{width:720,height:900}});const c=await contrast.newPage();await c.goto(base+'/makers');assert.equal(await c.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);await contrast.close();
   fs.writeFileSync(path.join(out,'observations.json'),JSON.stringify(observations,null,2));console.log('Passed: Flux controls, selects/chevrons at five widths, field contract, Unicode drafts, checkbox FormData/keyboard/required validation, inline errors, duplicate-submit guard, pageshow, no-JS and forced-colors. '+out);
  }finally{await browser.close()}
