@@ -39,6 +39,17 @@ class EditionWebsiteTest extends TestCase
             ->assertDontSee('>Interior architect and creative activist.<', false);
     }
 
+    public function test_edition_card_carries_the_flower_as_a_sized_decorative_responsive_image(): void
+    {
+        $html = $this->withoutVite()->get('/')->assertOk()->getContent();
+
+        $this->assertSame(1, substr_count($html, 'flower-ines.640.webp 640w'));
+        $this->assertMatchesRegularExpression('/<img class="distilled-edition__flower"[^>]*srcset="\/images\/flower-ines\.320\.webp 320w, \/images\/flower-ines\.640\.webp 640w"[^>]*alt=""[^>]*width="640" height="765"/', $html);
+        $this->assertStringContainsString('id="edition" class="section-block block--white"', $html);
+        $this->assertFileExists(public_path('images/flower-ines.320.webp'));
+        $this->assertFileExists(public_path('images/flower-ines.640.webp'));
+    }
+
     public function test_audience_pages_explain_each_groups_commitment_and_include_their_application(): void
     {
         $this->withoutVite()->get('/makers')->assertOk()

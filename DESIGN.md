@@ -144,6 +144,7 @@ The hand-drawn Brussels logo is the one human mark among the type.
 - Rounded red blocks inset from the viewport edge, alternating with cream sections.
 - Neutral monochrome photography throughout, revealing full colour on hover, tap or keyboard activation.
 - Tracked uppercase pills as the only button form.
+- One owner-approved exception: the white edition card with Ines' multicolour flower.
 
 ## Colors
 
@@ -164,6 +165,8 @@ A print palette: red does the shouting, warm ink does the reading, cream is the 
 - **Field Border** (`--field-border`): aliases Ink Brown for input, select and textarea boundaries. The owner selected this stronger border in the [visual launch review](docs/raw/2026-10-19-launch-visual-review-selection.md); it has 5.46:1 contrast against Paper Cream and 6.45:1 against the field fill.
 
 ### Named Rules
+**The Flower Exception.** The edition card on the homepage is pure white (`--white`, `#FFFFFF`) and carries Ines' multicolour flower once, as a decorative accent (empty `alt`). Owner-approved on 4 December 2026. Title, date lockup and the "Apply by" line stay red (Marker Red on white is 5.12:1; the Headline Red title is large text at 4.36:1) and the body is Ink. White and the flower's colours appear nowhere else: no other card, block or page may use them, and the flower is never recoloured.
+
 **The Warm Ink Rule.** Red, softened near-black and dark brown on cream. Use dark brown selectively for typographic hierarchy; do not add unrelated accent colours.
 
 **The Large Red Rule.** Headline Red is used for large text and the lighter-red process-number panels. Body-size red text on cream uses Marker Red at minimum, and small cream text sits on the deeper Marker Red. Lighter-red panels carry large numerals only.
@@ -263,6 +266,7 @@ sweep red. The prior audience-arrow translation is superseded by this treatment.
 ### Red Block
 The broadsheet's feature box: Marker Red, 18px radius, inset from the viewport, and padded generously.
 Headings inside are Paper Cream, and body text and links are Paper Cream Light.
+The homepage edition card is the one exception: a white block (see The Flower Exception) with a three-column row on desktop (title and date, body, flower) and, up to 900px, title, then date beside the flower, then the body.
 
 ### Photography and photo strip
 
@@ -314,6 +318,7 @@ Below 760px a 48px Marker Red circle with a cream hamburger opens a full-width c
 - **Do** keep body text Ink on cream or Paper Cream Light on red, at 17px with 1.6 line height.
 
 ### Don't:
+- **Don't** reuse the white surface or the flower's colours outside the homepage edition card.
 - **Don't** add a third interface colour, gradients, or tints beyond the duotone wash. The owner-selected risoprint inks are confined to opted-in photographs.
 - **Don't** set body-size text in Headline Red (3.45:1 on cream fails WCAG AA for normal text).
 - **Don't** add shadows to blocks, pills, or cards that aren't photographs.

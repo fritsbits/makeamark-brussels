@@ -1,5 +1,7 @@
 # Product knowledge index
 
+Edition card: [white card with Ines' flower](build/58-homepage-edition-flower.md) and Gwen's new role, the one owner-approved exception to the two-colour palette (B-055).
+
 Confirmations: [per-audience text](build/57-confirmations-per-audience.md) on the page and in the receipt mail, from one source, with Gwen's phone number and the organisation count as settings (B-054).
 
 Applications open and close on the edition dates: [date-driven opening](build/50-applications-closed.md#date-driven-opening) opens the Maker and organisation forms on 5 December 2026 at 09:00 and closes them after 24 January 2027, Brussels time (B-040). The status only brakes.

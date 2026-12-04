@@ -5,6 +5,8 @@
   --cream-light: #FFF6EA;
   --cream-inset: #EBD5BB;
   --cream-rule: #DFC3A3;
+  /* Edition card only (owner-approved, 4 Dec 2026): the surface that lets Ines' multicolour flower read cleanly. Marker Red on it is 5.12:1. */
+  --white: #FFFFFF;
   --red: #C33F40;
   --red-2: #D14B4C;
   /* Error text and borders: AA on cream (5.50), cream-light (6.50) and cream-inset (4.89); brand red is not. */

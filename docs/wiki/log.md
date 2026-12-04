@@ -1,5 +1,7 @@
 # Cascade change log
 
+- 2026-12-04: Made the homepage "The 2027 edition" card white with Ines' flower at the right, as the one owner-approved exception to the two-colour palette (variant W1). The title column is narrower and the body column wider, so the text runs in two long lines. Gwen's role now reads "Co-founder and organiser, interior architect and creative activist." Recorded in DESIGN.md and its sidecar. [Edition card with flower](build/58-homepage-edition-flower.md), B-055.
+
 - 2026-12-04: Integrated the Maker round two, organisation round two and per-audience confirmation work on one branch. The confirmations concern is now B-054, because B-053 was already taken by Maker round two. The Maker form lost the planning-meetings hint line, which contradicted the 18:30 slots, and the unused edition field `planningMeetings` was removed. The "Describe your work experience" input now has the full field width. [Gwen form requests](build/51-gwen-form-requests.md#maker-round-two).
 
 - 2026-12-04: Gave Makers, organisations and volunteers their own confirmation text, shared by the page and the receipt mail through one class. Gwen's phone number (site setting) and the number of organisations (edition setting) are no longer hard-coded. [Confirmations per audience](build/57-confirmations-per-audience.md), B-054.

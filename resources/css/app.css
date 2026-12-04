@@ -124,8 +124,6 @@
   .distilled__date { font-size: var(--fs-small); }
   .public-site .distilled .distilled__lead,
   .public-site .distilled .distilled__lead p { color: var(--ink); font-size: var(--fs-lead); line-height: 1.4; }
-  .public-site .distilled-edition .distilled__lead,
-  .public-site .distilled-edition .distilled__lead p { color: var(--cream); }
   .distilled__heading { color: var(--red-2); font-size: var(--fs-h2); margin-bottom: 24px; }
   .block--red .distilled__heading { color: var(--cream); }
   .distilled .audience-panel { min-height: 310px; gap: 0; }
@@ -136,7 +134,36 @@
   .distilled .audience-panel .h-display { align-self: end; margin: 0; }
   .distilled .audience-panel p:not(.kicker) { align-self: start; max-width: 34ch; margin: 0; }
   .distilled .audience-panel .pill { justify-self: start; align-self: end; margin-top: 24px; }
-  .distilled-edition { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 88px); align-items: center; }
+  /* Title and date sit left, the body runs in a wide column, the flower closes the row. */
+  .distilled-edition {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 2.4fr);
+    grid-template-rows: auto auto;
+    grid-template-areas: "title body flower" "date body flower";
+    column-gap: clamp(28px, 4vw, 56px);
+    align-content: center;
+    align-items: center;
+  }
+  .distilled-edition__title { grid-area: title; align-self: end; margin-bottom: 24px; }
+  .distilled-edition__date { grid-area: date; align-self: start; }
+  .distilled-edition__body { grid-area: body; }
+  .distilled-edition__flower { grid-area: flower; justify-self: end; width: 100%; max-width: 240px; height: auto; }
+  .block--white .distilled-edition__date { color: var(--red); }
+  .block--white .edition-date__weekday { border-bottom-color: var(--cream-rule); }
+  .block--white .distilled-edition .edition__deadline { color: var(--red); }
+  .block--white .edition__body a { color: var(--ink); }
+  /* Mobile: title, then date beside the flower, then the body. */
+  @media (max-width: 900px) {
+    .distilled-edition {
+      grid-template-columns: minmax(0, 1fr) clamp(140px, 30vw, 200px);
+      grid-template-areas: "title title" "date flower" "body body";
+      row-gap: 0;
+      column-gap: 20px;
+    }
+    .distilled-edition__title { margin-bottom: 16px; }
+    .distilled-edition__flower { justify-self: end; align-self: center; max-width: none; }
+    .distilled-edition__body { margin-top: 28px; }
+  }
   .distilled-edition .edition__dates { margin-bottom: 0; }
   .distilled-edition .pill { margin-top: 8px; }
   .distilled-evidence { padding-block: var(--section-y); }
@@ -197,7 +224,7 @@
   .messaging-comparison__stage { flex: 1; position: relative; min-height: 0; min-width: 0; overflow: hidden; background: var(--cream-inset); }
   .messaging-comparison__frame { display: block; width: 1440px; height: 900px; border: 0; transform-origin: top left; background: var(--cream); }
   @media (max-width: 860px) {
-    .distilled-edition, .distilled-evidence { grid-template-columns: minmax(0, 1fr); }
+    .distilled-evidence { grid-template-columns: minmax(0, 1fr); }
     .distilled .audience-pair { grid-template-columns: minmax(0, 1fr); gap: 24px; }
     .distilled .audience-panel { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
     .distilled .audience-panel .h-display, .distilled .audience-panel p, .distilled .audience-panel .pill { align-self: auto; }
@@ -336,6 +363,9 @@ main:focus { outline: none; }
 }
 .block--red { background: var(--red); color: var(--cream-light); }
 .block--red .h-display { color: var(--cream); }
+/* The one white surface: the edition card, so Ines' flower keeps its own colours. Red type stays AA on it (Marker Red 5.12:1). */
+.block--white { background: var(--white); color: var(--ink); }
+.block--white .h-display { color: var(--red-2); }
 
 .pill {
   --pill-base-fill: transparent;

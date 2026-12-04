@@ -316,9 +316,15 @@
       "Condensed uppercase display type at poster scale, set tight.",
       "Inset rounded red blocks alternate with cream sections.",
       "Monochrome photographs reveal their original colour on activation.",
-      "Tracked uppercase pills are the shared action form."
+      "Tracked uppercase pills are the shared action form.",
+      "One owner-approved exception: the white edition card with Ines' multicolour flower."
     ],
     "rules": [
+      {
+        "name": "The Flower Exception",
+        "body": "The homepage edition card is pure white (#FFFFFF) and carries Ines' multicolour flower once, as a decorative accent with empty alt. Owner-approved 4 Dec 2026. Title, date and the Apply-by line stay red (Marker Red on white 5.12:1; the Headline Red title is large text at 4.36:1), body is Ink. White and the flower's colours appear nowhere else.",
+        "section": "colors"
+      },
       {
         "name": "The Warm Ink Rule",
         "body": "Red, softened near-black and dark brown on cream. Use dark brown selectively for typographic hierarchy; do not add unrelated accent colours.",
@@ -360,7 +366,8 @@
       "Don't add unrelated interface colours, gradients or decorative tints.",
       "Don't set body-size text in Headline Red on cream.",
       "Don't add shadows to blocks, pills or non-photo cards.",
-      "Don't replace the hand-drawn Brussels logo with typeset lettering or recolour it."
+      "Don't replace the hand-drawn Brussels logo with typeset lettering or recolour it.",
+      "Don't reuse the white surface or the flower's colours outside the homepage edition card."
     ]
   }
 }

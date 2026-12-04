@@ -46,19 +46,18 @@
             </div>
         </section>
 
-        <section id="edition" class="section-block block--red" aria-labelledby="edition-heading">
+        <section id="edition" class="section-block block--white" aria-labelledby="edition-heading">
             <div class="container distilled-edition">
-                <div>
-                    <flux:heading level="2" class="h-display distilled__heading" id="edition-heading">The 2027 edition</flux:heading>
-                    <x-edition-date :date="$edition['startDate']" />
-                </div>
-                <div>
+                <flux:heading level="2" class="h-display distilled__heading distilled-edition__title" id="edition-heading">The 2027 edition</flux:heading>
+                <x-edition-date class="distilled-edition__date" :date="$edition['startDate']" />
+                <div class="distilled-edition__body">
                     <div class="edition__body distilled__lead">{!! $edition['html'] !!}</div>
                     @if ($edition['status'] !== 'open')
                         <flux:text>{{ $edition['pill']['label'] }}</flux:text>
                     @endif
                     <x-application-deadline :edition="$edition" class="edition__deadline" />
                 </div>
+                <img class="distilled-edition__flower" src="/images/flower-ines.640.webp" srcset="/images/flower-ines.320.webp 320w, /images/flower-ines.640.webp 640w" sizes="(max-width: 900px) 200px, 240px" alt="" width="640" height="765" loading="lazy" decoding="async">
             </div>
         </section>
 

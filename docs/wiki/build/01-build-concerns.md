@@ -123,10 +123,11 @@ Local [admin test records](31-admin-workspace.md#local-test-data) are fictional;
 B-004 remains open for the actual Airtable migration. Real account setup in
 B-009 is unchanged.
 
-**Status:** 3 Open · 17 Partly · 35 Closed
+**Status:** 3 Open · 17 Partly · 36 Closed
 
 | ID | Concern | Why it remains open | Next step |
 | --- | --- | --- | --- |
+| B-055 | Closed: how does Ines' flower enter the homepage without breaking the two-colour palette, and what does Gwen's role say? | Owner approved variant W1 on 4 December 2026: the whole "The 2027 edition" card is white with the flower once, as a decorative image. The column split gives the body text more room. Gwen's role reads "Co-founder and organiser, interior architect and creative activist." The exception is recorded in DESIGN.md. [Edition card with flower](58-homepage-edition-flower.md). | None. |
 | B-054 | Closed: what should each audience read after applying, and should the receipt mail say the same? | Each audience has Gwen's own text, written once for page and mail, with the phone number and organisation count as settings. [Confirmations per audience](57-confirmations-per-audience.md). | None. Check the receipt mail in a real inbox after the next release. |
 | B-053 | Partly resolved: what do Gwen's second-round Maker requests change in the form? | Built work experience as a required single choice with year ranges, replaced the free-text meeting availability with two time slots, and shortened the open intro. Older free-text answers stay readable in the admin. [Maker round two](51-gwen-form-requests.md#maker-round-two). | Verify the release in production, and check with Gwen that the slot labels and the typed February week match her intent. |
 | B-052 | Partly resolved: how can applicants conveniently save the event to their calendar? | Owner selected native links and an all-day placeholder in applications, receipts and receipt emails, with availability wording. Deployed on 2026-12-04 and checked in production. [Decision and delivery](56-add-to-calendar.md). | Check saving in actual Google, Apple and Microsoft calendars on target devices. |
