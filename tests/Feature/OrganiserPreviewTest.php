@@ -43,6 +43,7 @@ class OrganiserPreviewTest extends TestCase
         $home = $this->get('/')->assertOk()
             ->assertSee('Organiser preview of 5 December 2026 at 09:00 Brussels.')
             ->assertSee('Apply now.')
+            ->assertSeeInOrder(['href="/makers#application"', 'As a Maker', 'href="/organisations#application"', 'As an organisation', 'Apply by'], false)
             ->assertSee('Leave preview');
         $this->assertStringContainsString('no-store', $home->headers->get('Cache-Control'));
 

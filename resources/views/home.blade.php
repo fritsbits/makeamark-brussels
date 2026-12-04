@@ -54,6 +54,11 @@
                     <div class="edition__body distilled__lead">{!! $edition['html'] !!}</div>
                     @if ($edition['status'] !== 'open')
                         <flux:text>{{ $edition['pill']['label'] }}</flux:text>
+                    @else
+                        <div class="distilled-edition__apply">
+                            <x-pill href="/makers#application" :solid="true">As a Maker</x-pill>
+                            <x-pill href="/organisations#application" :solid="true">As an organisation</x-pill>
+                        </div>
                     @endif
                     <x-application-deadline :edition="$edition" class="edition__deadline" />
                 </div>

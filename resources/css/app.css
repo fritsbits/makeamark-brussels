@@ -165,7 +165,7 @@
     .distilled-edition__body { margin-top: 28px; }
   }
   .distilled-edition .edition__dates { margin-bottom: 0; }
-  .distilled-edition .pill { margin-top: 8px; }
+  .distilled-edition__apply { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-top: 16px; }
   .distilled-evidence { padding-block: var(--section-y); }
   .distilled-evidence > .distilled__heading { font-size: clamp(48px, 7.5vw, 104px); margin-bottom: clamp(32px, 4vw, 56px); }
   .distilled-evidence__stage { width: 100%; }
@@ -735,6 +735,7 @@ main:focus { outline: none; }
 .application-deadline time { white-space: nowrap; }
 .audience-hero__deadline { margin: 0; }
 .distilled-edition .edition__deadline { margin: 8px 0 0; }
+.distilled-edition__apply + .edition__deadline { margin-top: 16px; }
 .application__notice .application-deadline { margin-top: 10px; }
 .application__preview { max-width: 680px; margin-top: 28px; padding: 14px 18px; border: 2px dashed var(--red-2); }
 .application__preview p { margin: 6px 0 0; }
