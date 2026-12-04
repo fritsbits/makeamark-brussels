@@ -243,7 +243,7 @@ Gwen's reference is a Google Forms screenshot with the question, twelve areas an
   The three timed sentences use Gwen's wording, with only the day and time in bold.
   The event day comes from the edition's `dates`; the times and the planning week are written in the sentences.
   The planning-meetings hint line (week of 15 to 19 February, after 18:00) no longer shows on the organisation form, because it contradicts the new 18:30 to 21:00 window.
-  The Maker form keeps its hint, and the edition field `planningMeetings` is unchanged.
+  The Maker form dropped the same hint in the integration, and the unused edition field `planningMeetings` was removed.
   The materials commitment is unchanged.
 - **Shared code touched.**
   `x-application.field` accepts `when`, and `application-form.js` hides the whole conditional field and treats `data-required` as required; the volunteer language group keeps working.

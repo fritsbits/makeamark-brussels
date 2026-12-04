@@ -1,5 +1,7 @@
 # Cascade change log
 
+- 2026-12-04: Integrated the Maker round two, organisation round two and per-audience confirmation work on one branch. The confirmations concern is now B-054, because B-053 was already taken by Maker round two. The Maker form lost the planning-meetings hint line, which contradicted the 18:30 slots, and the unused edition field `planningMeetings` was removed. The "Describe your work experience" input now has the full field width. [Gwen form requests](build/51-gwen-form-requests.md#maker-round-two).
+
 - 2026-12-04: Gave Makers, organisations and volunteers their own confirmation text, shared by the page and the receipt mail through one class. Gwen's phone number (site setting) and the number of organisations (edition setting) are no longer hard-coded. [Confirmations per audience](build/57-confirmations-per-audience.md), B-054.
 
 - 2026-12-04: Added an admin-only `preview_at` URL parameter to see the application window at another Brussels moment, for example `/makers?preview_at=2026-12-05T09:00`. It changes only what the pages display. The submission endpoint keeps the real clock, and a banner says so. Guests and invalid values are ignored. [Previewing another moment](build/50-applications-closed.md#previewing-another-moment), B-040.

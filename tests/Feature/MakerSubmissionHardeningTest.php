@@ -124,7 +124,8 @@ class MakerSubmissionHardeningTest extends TestCase
             ->assertSee('18:30–19:30')
             ->assertSee('20:00–21:00')
             ->assertDontSee('When could you join a planning meeting before the event?')
-            ->assertDontSee('name="meeting_availability"', false);
+            ->assertDontSee('name="meeting_availability"', false)
+            ->assertDontSee('Planning meetings: week of');
     }
 
     public function test_the_open_page_intro_is_shorter_and_the_closed_text_is_unchanged(): void

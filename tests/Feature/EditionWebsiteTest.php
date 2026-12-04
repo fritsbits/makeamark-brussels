@@ -43,7 +43,7 @@ class EditionWebsiteTest extends TestCase
             ->assertSee('href="#application"', false)
             ->assertSee('name="portfolio"', false)
             ->assertSee('Send Maker application')
-            ->assertSee('week of 15–19 February 2027 (after 18:00)')
+            ->assertDontSee('week of 15–19 February 2027 (after 18:00)')
             ->assertDontSee('Application details will be published here when they are ready');
 
         $this->withoutVite()->get('/organisations')->assertOk()

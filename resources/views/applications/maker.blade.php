@@ -11,9 +11,7 @@
             <x-application.field name="municipality" label="Municipality / city" autocomplete="address-level2" required maxlength="120" />
         </div>
         <x-application.radio-group name="work_experience" prefix="work-experience" label="What is your work experience?" :options="\App\Support\WorkExperience::options()" />
-        <div class="application-form__other" data-when="work_experience=other">
-            <x-application.field name="work_experience_other" label="Describe your work experience" required maxlength="255" />
-        </div>
+        <x-application.field name="work_experience_other" label="Describe your work experience" required maxlength="255" when="work_experience=other" />
         <x-application.field name="motivation" label="Why would you like to take part?" rows="4" required maxlength="5000" />
         <x-application.field name="referral" label="Where did you hear about Make a Mark?" maxlength="1000" />
     </fieldset>
@@ -52,9 +50,6 @@
 
     <fieldset class="application-form__group">
         <legend>Practical details</legend>
-        @if (filled($edition['planningMeetings'] ?? null))
-            <flux:text class="application-form__hint">Planning meetings: {{ $edition['planningMeetings'] }}</flux:text>
-        @endif
         <x-application.checkbox name="date_confirmed" id="date_confirmed" required :checked="in_array(old('date_confirmed'), ['1', 1, true], true)">I’m available on {{ $edition['dates'] }}.</x-application.checkbox>
         <x-edition-calendar :edition="$edition" :site="$site" :show-date="false" />
         <x-application.choice-group name="meeting_slots" prefix="meeting-slot" label="What time of day are you available to meet for your pre-event planning meeting during the week of 15-19 February 2027? We’ll do our best!" :options="\App\Support\MeetingSlots::options()" />
