@@ -83,6 +83,7 @@ const baseUrl = process.env.BASE_URL || 'https://makeamark-southern-ocean.test';
             if (width === 390) {
                 await previous.click();
                 await page.waitForTimeout(650);
+                await track.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
                 const box = await track.boundingBox();
                 const session = await context.newCDPSession(page);
                 const start = box.x + box.width * .8;
@@ -116,7 +117,7 @@ const baseUrl = process.env.BASE_URL || 'https://makeamark-southern-ocean.test';
         const page = await context.newPage();
         await page.goto(baseUrl);
         const track = page.locator('.day-carousel__track');
-        assert.equal(await page.locator('.day-carousel__controls').isVisible(), false);
+        assert.equal(await page.locator('.day-carousel__arrow').first().isVisible(), false);
         assert.equal(await page.locator('.day-carousel__slide').count(), 11);
         await track.evaluate(el => { el.scrollLeft = el.scrollWidth; });
         assert((await track.evaluate(el => el.scrollLeft)) > 0, 'photos remain scrollable without JavaScript');

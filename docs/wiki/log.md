@@ -1031,3 +1031,8 @@ Append one dated, concise entry whenever the synthesis changes.
   desktop placement stays beneath the intro. Updated the selected CTA record
   and B-034. [Owner request](../raw/2026-10-19-mobile-hero-cta-order-request.md);
   [implementation record](build/42-homepage-apply-now-scribble-options.md).
+
+- 2026-12-04: Enlarged the homepage carousel navigation buttons and moved them
+  to the left and right photo edges, overlapping the photo. The next button
+  slides out once when the carousel enters view. Updated the carousel record.
+  [Implementation record](build/17-homepage-photo-carousel.md).

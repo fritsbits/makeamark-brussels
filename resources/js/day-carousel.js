@@ -1,10 +1,19 @@
 function register() {
     window.Alpine.data('dayCarousel', () => {
         let observer;
+        let seen;
         return {
             current: 0,
             total: 0,
+            armed: false,
             init() {
+                this.armed = this.$refs.track.children.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                seen = new IntersectionObserver(([entry]) => {
+                    if (!entry.isIntersecting) return;
+                    seen.disconnect();
+                    this.armed = false;
+                }, { threshold: 0.6 });
+                seen.observe(this.$el);
                 this.total = this.$refs.track.children.length;
                 observer = new ResizeObserver(() => this.show(this.current, 'instant'));
                 observer.observe(this.$refs.track);
@@ -33,6 +42,7 @@ function register() {
             },
             destroy() {
                 observer.disconnect();
+                seen.disconnect();
             },
         };
     });

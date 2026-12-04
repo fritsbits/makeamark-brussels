@@ -53,6 +53,11 @@ advance automatically. Without JavaScript, the photographs remain scrollable
 and the inactive controls stay hidden. Scroll growth still acts on an outer
 wrapper; every slide retains the shared monochrome and original-colour reveal.
 Reduced motion uses instant navigation.
+Since 2026-12-04 the previous/next buttons are 72px circles (52px on mobile)
+that straddle the left and right photo edges instead of sitting under the
+photo. The previous button is dimmed on the first photo and the next button on
+the last. The next button slides out of the photo once, when the carousel first
+enters view; reduced motion skips this.
 [Markup](../../../resources/views/home.blade.php);
 [interaction](../../../resources/js/day-carousel.js);
 [growth](../../../resources/js/scroll-photo.js);

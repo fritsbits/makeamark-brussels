@@ -72,6 +72,7 @@
             <div class="distilled-evidence__stage" x-data="scrollPhoto">
                 <div class="day-carousel" x-data="dayCarousel" role="region" aria-roledescription="carousel" aria-label="Photos from the day"
                     @keydown.right.prevent="go(1)" @keydown.left.prevent="go(-1)" @keydown.home.prevent="show(0)" @keydown.end.prevent="show(total - 1)">
+                    <div class="day-carousel__viewport">
                     <div class="distilled-evidence__photo">
                         <div class="day-carousel__track" id="day-photos" x-ref="track" @scroll.debounce.100ms="sync()" tabindex="0" aria-label="Day photos, scroll to explore">
                             @foreach ($edition['gallery'] ?? [['file' => $edition['photo'], 'alt' => $edition['photoAlt']]] as $photo)
@@ -81,13 +82,10 @@
                             @endforeach
                         </div>
                     </div>
-                    <div class="day-carousel__footer">
-                        <flux:text class="distilled-evidence__caption">Photos from past editions of Make a Mark.</flux:text>
-                        <div class="day-carousel__controls" x-cloak>
-                            <flux:button class="day-carousel__arrow" variant="ghost" square icon="arrow-left" aria-label="Previous photo" aria-controls="day-photos" @click="go(-1)" ::disabled="current === 0" />
-                            <flux:button class="day-carousel__arrow" variant="ghost" square icon="arrow-right" aria-label="Next photo" aria-controls="day-photos" @click="go(1)" ::disabled="current === total - 1" />
-                        </div>
+                    <flux:button class="day-carousel__arrow day-carousel__arrow--prev" variant="ghost" square icon="arrow-left" aria-label="Previous photo" aria-controls="day-photos" x-cloak @click="go(-1)" ::disabled="current === 0" />
+                    <flux:button class="day-carousel__arrow day-carousel__arrow--next" variant="ghost" square icon="arrow-right" aria-label="Next photo" aria-controls="day-photos" x-cloak ::class="{ 'is-armed': armed }" @click="go(1)" ::disabled="current === total - 1" />
                     </div>
+                    <flux:text class="distilled-evidence__caption">Photos from past editions of Make a Mark.</flux:text>
                 </div>
             </div>
             <div class="distilled-evidence__links">
