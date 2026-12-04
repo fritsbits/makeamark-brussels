@@ -45,7 +45,7 @@ class EditionWebsiteTest extends TestCase
 
         $this->assertSame(1, substr_count($html, 'flower-ines.640.webp 640w'));
         $this->assertMatchesRegularExpression('/<img class="distilled-edition__flower"[^>]*srcset="\/images\/flower-ines\.320\.webp 320w, \/images\/flower-ines\.640\.webp 640w"[^>]*alt=""[^>]*width="640" height="765"/', $html);
-        $this->assertStringContainsString('id="edition" class="section-block block--white"', $html);
+        $this->assertStringContainsString('id="edition" class="section-block block--white edition-expand"', $html);
         $this->assertFileExists(public_path('images/flower-ines.320.webp'));
         $this->assertFileExists(public_path('images/flower-ines.640.webp'));
     }
