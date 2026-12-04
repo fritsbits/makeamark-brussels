@@ -10,6 +10,8 @@ The homepage lists Impact House as the [2027 venue](discovery/01-concerns.md#202
 
 December application follow-up: [Maker residence, structured skills and the Digital concept example](build/51-gwen-form-requests.md#approved-follow-up-for-the-december-opening) implements the approved part of the 2027 review (B-050).
 
+Maker form round two: [work experience, planning meeting slots and a shorter intro](build/51-gwen-form-requests.md#maker-round-two) replace the free-text availability question (B-053).
+
 Application forms: [validation hardening](build/55-form-validation-hardening.md) gives all three forms one validator, one message source, one summary above the send button and a new error colour (B-051).
 The [conditional summary fix](build/55-form-validation-hardening.md#conditional-error-summary-follow-up) removes the language error immediately when a volunteer deselects social media.
 

@@ -11,8 +11,8 @@ sources:
   - "../../raw/2026-10-18-previous-website-copy.md"
   - "../../raw/2026-10-18-airtable-forms.md"
 phase: Build
-updated: 2026-11-05
-status: batches A and B built locally; batch C planned
+updated: 2026-12-04
+status: batches A and B built locally; batch C planned; Maker round two built locally
 ---
 
 # Gwen's 2027 form requests
@@ -48,7 +48,18 @@ Source: [2027 website and application review](https://app.notion.com/p/429d3ecc4
 - New Maker applications require a postal code and municipality as text. Store them in the submitted answers and show them in Filament. Historical applications can omit both fields.
 - Both Maker skill groups use the 21 entries in the review. The main group requires at least one choice. Backup and free-text other skills are optional. A skill can appear in both groups. Existing skill keys and historical answers stay readable.
 - The organisation challenge keeps its text field and includes “digital concept” as an example.
-- The review's written labels are the implementation source. Comparison with Gwen's original screenshot is still open, as are the remaining decisions on experience, meetings, challenge categories, commitments and opening rules.
+- The review's written labels are the implementation source. Comparison with Gwen's original screenshot is still open, as are the remaining decisions on challenge categories and commitments. Experience and meetings are decided and built in [Maker round two](#maker-round-two).
+
+## Maker round two
+
+Source: Gwen's mail of 26 November 2026 and the owner's decisions of 3 and 4 December 2026, as recorded in the local ticket for this change. The ticket is not part of the repository, so the mail text is not archived under `docs/raw/`. Gwen's two screenshots show the old Google Forms questions.
+
+- **Work experience (B-053).** A required single choice, "What is your work experience?". The owner chose year ranges over level labels such as entry, mid, senior or executive, because those labels are debatable. Options: Student or no professional experience, Internship or traineeship, Less than 2 years, 2–5 years, 5–10 years, 10–20 years, More than 20 years, Other. "Other" requires a short text of at most 255 characters. The catalogue is `App\Support\WorkExperience`, stored as `work_experience` (a key) and `work_experience_other`.
+- **Planning meeting slots (B-053).** The free-text availability question is replaced by Gwen's wording: "What time of day are you available to meet for your pre-event planning meeting during the week of 15-19 February 2027? We'll do our best!" Two checkboxes, 18:30–19:30 and 20:00–21:00, at least one required. The catalogue is `App\Support\MeetingSlots`, stored as `meeting_slots`. The week is typed in the question, as in Gwen's wording; it does not follow the edition date.
+- **Shorter intro (B-053).** The open Maker page intro no longer says "and when you can take part". It reads "Tell us what you bring. Makers contribute their time voluntarily." The closed-state text is unchanged.
+- **Existing applications.** No backfill and no migration. Older applications keep their free-text `meeting_availability` answer, which the admin shows as "Planning meeting availability (free text, earlier form)". Applications with neither new answer still render.
+- **Unchanged.** The skill label "Art direction" stays (owner, 3 December 2026).
+- **Interpretation.** The single-choice control is the first radio group in the forms. It reuses the checkbox row styling and the shared validator, with the same server-owned messages.
 
 ## Findings behind the plan
 

@@ -92,12 +92,15 @@ export function applicationForm() {
         itemFor(target) { return target.closest('[data-application-control], [data-application-group], [data-application-check]'); },
 
         checkedValues(name) {
+            const radio = this.$el.querySelector(`ui-radio-group[name="${CSS.escape(name)}"]`);
+            if (radio) return radio.value ? [String(radio.value)] : [];
             return [...this.$el.querySelectorAll('ui-checkbox')]
                 .filter(control => control.getAttribute('name') === `${name}[]` && isChecked(control))
                 .map(control => control.getAttribute('value'));
         },
+        // A condition sits on the item itself or on a wrapper around it, such as a field with its label.
         isActive(item) {
-            const when = item.dataset.when;
+            const when = item.closest('[data-when]')?.dataset.when;
             if (!when) return true;
             const [name, value] = when.split('=');
             return this.checkedValues(name).includes(value);
@@ -180,7 +183,7 @@ export function applicationForm() {
             if (item && this.flagged.has(item) && this.message(item) === '') {
                 this.show(item, '');
             }
-            this.items().filter(other => other.dataset.when && this.flagged.has(other) && !this.isActive(other))
+            this.items().filter(other => this.flagged.has(other) && !this.isActive(other))
                 .forEach(other => this.show(other, ''));
             this.refreshSummary();
             this.queueDraft();
@@ -247,7 +250,10 @@ export function applicationForm() {
                 .map(control => ({ name: control.name, control }))).forEach(({ name, control }) => { text[name] = control.value; });
             [...this.$el.querySelectorAll('ui-checkbox')].filter(control => control.getAttribute('name') && control.checked)
                 .forEach(control => { (checks[control.getAttribute('name')] ??= []).push(control.getAttribute('value')); });
-            return { text, checks };
+            const radios = {};
+            [...this.$el.querySelectorAll('ui-radio-group[name]')].filter(group => group.value)
+                .forEach(group => { radios[group.getAttribute('name')] = String(group.value); });
+            return { text, checks, radios };
         },
         saveDraft() {
             try { sessionStorage.setItem(this.$el.dataset.draft, JSON.stringify(this.collectDraft())); } catch { /* storage unavailable */ }
@@ -267,6 +273,11 @@ export function applicationForm() {
             Object.entries(draft.checks ?? {}).forEach(([name, values]) => {
                 boxes.filter(box => box.getAttribute('name') === name && values.includes(box.getAttribute('value')))
                     .forEach(box => { box.checked = true; });
+            });
+            await customElements.whenDefined('ui-radio-group');
+            Object.entries(draft.radios ?? {}).forEach(([name, value]) => {
+                const group = this.$el.querySelector(`ui-radio-group[name="${CSS.escape(name)}"]`);
+                if (group && typeof value === 'string') group.value = value;
             });
             this.syncConditions();
             this.counters().forEach(counter => this.updateCounter(counter));

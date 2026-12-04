@@ -83,14 +83,20 @@
 .audience-page .application-form__choice-row { display:flex; align-items:flex-start; gap:12px; border:1px solid var(--cream-rule); border-radius:var(--radius-card); padding:14px; min-height:56px; cursor:pointer; }
 .audience-page .application-form__checks .application-form__choice-row { height:100%; }
 .audience-page .application-form__choice-row > span { min-width:0; overflow-wrap:anywhere; }
-.audience-page .application-form__choice-row :is(ui-checkbox,input[type="checkbox"]) { flex:0 0 20px; width:20px; height:20px; margin-top:3px; }
+.audience-page .application-form__choice-row :is(ui-checkbox,ui-radio,input[type="checkbox"],input[type="radio"]) { flex:0 0 20px; width:20px; height:20px; margin-top:3px; }
 .audience-page [data-flux-checkbox] > div { border:1px solid var(--ink); box-shadow:none; }
 .audience-page [data-flux-checkbox][data-checked] > div { background-color:var(--ink); color:var(--cream-light); }
+.audience-page [data-flux-radio] > div { width:20px; height:20px; border:1px solid var(--ink); background-color:var(--cream-light); box-shadow:none; }
+.audience-page [data-flux-radio][data-checked] > div { background-color:var(--ink); }
+.audience-page [data-flux-radio][data-checked] > div > div { width:8px; height:8px; background-color:var(--cream-light); }
 .audience-page .application-form__choice-row:has(:is([data-checked],:checked)) { background-color:var(--red); color:var(--cream-light); }
 .audience-page .application-form__choice-row:focus-within { outline:2px solid var(--ink); outline-offset:3px; }
-.audience-page .application-form__choice-row ui-checkbox:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
-.audience-page .application-form__choice-row:has([data-checked]) ui-checkbox:focus-visible { outline-color:var(--cream-light); }
+.audience-page .application-form__choice-row :is(ui-checkbox,ui-radio):focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+.audience-page .application-form__choice-row:has([data-checked]) :is(ui-checkbox,ui-radio):focus-visible { outline-color:var(--cream-light); }
 .audience-page :is(.application-form__choice[data-invalid],[data-application-group][data-invalid]) .application-form__choice-row { border:2px solid var(--error); padding:13px; }
+/* A long question wraps like text, so its required marker stays on the last line with the final word. */
+.audience-page [data-application-group] > [data-flux-label] { display:block; }
+.audience-page .application-form__other { max-width:620px; }
 .audience-page .application-form__send { background-color:var(--cream-inset); border-radius:var(--radius-block); padding:28px; }
 .audience-page .application-form__submit { display:inline-flex; justify-content:center; align-items:center; border-radius:var(--radius-pill); height:auto; min-height:52px; max-width:100%; padding:14px 22px; white-space:normal; background-color:var(--red); color:var(--cream-light); border:1px solid var(--red); box-shadow:none; }
 .audience-page .application-form__submit:hover { background-color:var(--ink); border-color:var(--ink); }

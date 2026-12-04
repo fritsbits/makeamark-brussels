@@ -10,6 +10,10 @@
             <x-application.field name="postal_code" label="Postal code" autocomplete="postal-code" required maxlength="20" />
             <x-application.field name="municipality" label="Municipality / city" autocomplete="address-level2" required maxlength="120" />
         </div>
+        <x-application.radio-group name="work_experience" prefix="work-experience" label="What is your work experience?" :options="\App\Support\WorkExperience::options()" />
+        <div class="application-form__other" data-when="work_experience=other">
+            <x-application.field name="work_experience_other" label="Describe your work experience" required maxlength="255" />
+        </div>
         <x-application.field name="motivation" label="Why would you like to take part?" rows="4" required maxlength="5000" />
         <x-application.field name="referral" label="Where did you hear about Make a Mark?" maxlength="1000" />
     </fieldset>
@@ -53,7 +57,7 @@
         @endif
         <x-application.checkbox name="date_confirmed" id="date_confirmed" required :checked="in_array(old('date_confirmed'), ['1', 1, true], true)">I’m available on {{ $edition['dates'] }}.</x-application.checkbox>
         <x-edition-calendar :edition="$edition" :site="$site" :show-date="false" />
-        <x-application.field name="meeting_availability" label="When could you join a planning meeting before the event?" rows="3" required maxlength="2000" />
+        <x-application.choice-group name="meeting_slots" prefix="meeting-slot" label="What time of day are you available to meet for your pre-event planning meeting during the week of 15-19 February 2027? We’ll do our best!" :options="\App\Support\MeetingSlots::options()" />
         <x-application.checkbox name="full_commitment" id="full_commitment" required :checked="in_array(old('full_commitment'), ['1', 1, true], true)">If selected, I can take part for the full event and join a planning meeting.</x-application.checkbox>
     </fieldset>
 </x-application.form>

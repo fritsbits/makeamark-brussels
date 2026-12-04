@@ -4,9 +4,11 @@ namespace App\Filament\Support;
 
 use App\Models\Application;
 use App\Support\ApplicationStatus;
+use App\Support\MeetingSlots;
 use App\Support\Skills;
 use App\Support\Themes;
 use App\Support\VolunteerRoles;
+use App\Support\WorkExperience;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
@@ -121,9 +123,11 @@ abstract class ApplicationResource extends Resource
                 'main_skills', 'backup_skills' => Skills::options(),
                 'roles' => VolunteerRoles::options(),
                 'day_parts' => VolunteerRoles::dayParts(),
+                'work_experience' => WorkExperience::options(),
+                'meeting_slots' => MeetingSlots::options(),
                 default => [],
             };
-            $value = is_array($value) ? implode(', ', array_map(fn ($item) => $options[$item] ?? $item, array_filter($value, 'is_scalar'))) : (is_scalar($value) ? (string) $value : '');
+            $value = is_array($value) ? implode(', ', array_map(fn ($item) => $options[$item] ?? $item, array_filter($value, 'is_scalar'))) : (is_scalar($value) ? (string) ($options[$value] ?? $value) : '');
             if (in_array($key, $checks, true)) {
                 $value = in_array($value, ['1', 'true', 'yes'], true) ? 'Yes' : 'No';
             }
@@ -137,6 +141,10 @@ abstract class ApplicationResource extends Resource
                 'roles' => 'Roles requested',
                 'day_parts' => 'Can be there',
                 'role_notes' => 'Notes for the role',
+                'work_experience' => 'Work experience',
+                'work_experience_other' => 'Work experience (other)',
+                'meeting_slots' => 'Planning meeting slots',
+                'meeting_availability' => 'Planning meeting availability (free text, earlier form)',
                 default => Str::headline($key),
             };
             $entry = TextEntry::make('submitted_'.$key)->label($label)->state($value)->placeholder('Not supplied');

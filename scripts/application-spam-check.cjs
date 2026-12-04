@@ -21,11 +21,15 @@ async function fill(page, audience, email) {
         ...(audience === 'organisations'
             ? { organisation_name: 'Browser Youth', contact_name: 'José', mission: 'Support youth.', challenge: 'Better communication.' }
             : { name: 'José', portfolio: 'https://example.com/work' }),
-        ...(audience === 'makers' ? { motivation: 'Help local projects.', postal_code: '1000', municipality: 'Brussels', meeting_availability: 'Evenings' } : {}),
+        ...(audience === 'makers' ? { motivation: 'Help local projects.', postal_code: '1000', municipality: 'Brussels' } : {}),
     };
     for (const [name, value] of Object.entries(values)) await page.locator(`[name="${name}"]`).fill(value);
     for (const control of await page.locator('ui-checkbox[required]').all()) await control.click();
-    if (audience === 'makers') await page.locator('ui-checkbox[name="main_skills[]"][value="graphic-design"]').click();
+    if (audience === 'makers') {
+        await page.locator('ui-checkbox[name="main_skills[]"][value="graphic-design"]').click();
+        await page.locator('#work-experience-2-label').click();
+        await page.locator('ui-checkbox[name="meeting_slots[]"][value="1830-1930"]').click();
+    }
     if (audience === 'organisations') {
         for (const name of ['languages[]', 'organisation_languages[]']) await page.locator(`ui-checkbox[name="${name}"]`).first().click();
     }
@@ -92,19 +96,22 @@ async function fill(page, audience, email) {
                 // Only desktop saves reach Laravel. Other viewports intercept production-like POSTs.
                 if (width !== 1440) await page.route(`**/${audience}/apply`, route => route.fulfill({ status: 204, body: '' }));
                 if (width === 1440 && audience === 'makers') {
-                    // Server-only validation failure, followed by a fresh token and retained answers.
-                    await form.evaluate(el => { el.noValidate = true; el.querySelector('[name="email"]').value = 'invalid'; });
+                    // Server-only validation failure (a link in the name passes the browser checks), followed by a fresh token and retained answers.
+                    await page.locator('[name="name"]').fill('José https://example.com');
                     await form.locator('[type="submit"]').click();
                     await page.waitForURL(`**/${audience}#application`);
-                    await page.locator('.application-form__errors:not([data-verification-error])').waitFor({ state: 'visible' });
-                    assert.equal(await page.locator('[name="name"]').inputValue(), 'José');
-                    await page.locator('[name="email"]').fill(email);
+                    await page.locator('[data-error-summary]:not([hidden])').waitFor({ state: 'visible' });
+                    assert.equal(await page.locator('[name="name"]').inputValue(), 'José https://example.com');
+                    assert.equal(await page.locator('[name="email"]').inputValue(), email);
+                    assert.equal(await page.locator('ui-radio-group[name="work_experience"]').evaluate(el => el.value), 'less-than-2-years');
+                    assert.equal(await page.locator('ui-checkbox[name="meeting_slots[]"][value="1830-1930"]').getAttribute('aria-checked'), 'true');
+                    await page.locator('[name="name"]').fill('José');
                     await page.waitForTimeout(3100);
                 }
                 await page.locator('[type="submit"]').click();
                 if (width === 1440) {
                     await page.getByText('Application received.', { exact: true }).waitFor({ timeout: 8000 }).catch(async () => {
-                        throw new Error(`${audience}: ${await page.locator('.application-form__errors:not([data-verification-error])').allTextContents()}`);
+                        throw new Error(`${audience}: ${await page.locator('[data-error-summary]').allTextContents()}`);
                     });
                     await page.goto(`${base}/admin/${audience}`);
                     const searched = page.waitForResponse(response => response.url().includes('/livewire') && response.request().method() === 'POST');
@@ -126,7 +133,7 @@ async function fill(page, audience, email) {
         const context = await browser.newContext({ ignoreHTTPSErrors: true, javaScriptEnabled: false });
         const page = await context.newPage();
         await page.goto(`${base}/volunteers`);
-        const notice = page.locator('noscript').first();
+        const notice = page.locator('noscript:has(a[href^="mailto:"])').first();
         assert.match(await notice.textContent(), /This form needs JavaScript for spam protection/);
         assert.equal(await notice.locator('p').isVisible(), true);
         assert.equal(await notice.locator('a[href="mailto:hello@letsmakeamark.brussels"]').count(), 1);

@@ -93,7 +93,7 @@ class AdminFormPreviewTest extends TestCase
             'name' => 'Test Maker', 'email' => 'maker@example.com',
             'motivation' => 'Contribute to a local project.', 'portfolio' => 'https://example.com/work',
             'phone' => '0470 12 34 56', 'postal_code' => '1000', 'municipality' => 'Brussels', 'main_skills' => ['graphic-design'], 'date_confirmed' => '1',
-            'meeting_availability' => 'Weekday evenings', 'full_commitment' => '1',
+            'work_experience' => 'less-than-2-years', 'meeting_slots' => ['1830-1930'], 'full_commitment' => '1',
         ];
     }
 }

@@ -6,6 +6,7 @@ use App\Content\Homepage;
 use App\Mail\ApplicationReceived;
 use App\Models\Application;
 use App\Models\User;
+use App\Support\WorkExperience;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
@@ -36,6 +37,16 @@ class MakerSubmissionHardeningTest extends TestCase
             'array language' => [['english' => ['nested']], 'english'],
             'duplicate themes' => [['themes' => ['Culture and community building', 'Culture and community building']], 'themes.0'],
             'too many themes' => [['themes' => array_fill(0, 11, 'Culture and community building')], 'themes'],
+            'missing work experience' => [['work_experience' => ''], 'work_experience'],
+            'unknown work experience' => [['work_experience' => 'wizard'], 'work_experience'],
+            'array work experience' => [['work_experience' => ['other']], 'work_experience'],
+            'other work experience without text' => [['work_experience' => 'other', 'work_experience_other' => ' '], 'work_experience_other'],
+            'overlong other work experience' => [['work_experience' => 'other', 'work_experience_other' => str_repeat('a', 256)], 'work_experience_other'],
+            'no meeting slot' => [['meeting_slots' => []], 'meeting_slots'],
+            'missing meeting slots' => [['meeting_slots' => null], 'meeting_slots'],
+            'scalar meeting slots' => [['meeting_slots' => '1830-1930'], 'meeting_slots'],
+            'unknown meeting slot' => [['meeting_slots' => ['0300-0400']], 'meeting_slots.0'],
+            'duplicate meeting slot' => [['meeting_slots' => ['1830-1930', '1830-1930']], 'meeting_slots.0'],
         ];
     }
 
@@ -78,6 +89,69 @@ class MakerSubmissionHardeningTest extends TestCase
             ->assertSee('00100')
             ->assertSee('Helsinki')
             ->assertSee('Graphic design, Media offline');
+    }
+
+    public static function workExperienceChoices(): array
+    {
+        return array_map(fn (string $key): array => [$key], WorkExperience::keys());
+    }
+
+    #[DataProvider('workExperienceChoices')]
+    public function test_every_work_experience_choice_saves_and_other_keeps_its_text(string $choice): void
+    {
+        $answers = [...$this->answers(), 'work_experience' => $choice, 'work_experience_other' => $choice === 'other' ? 'Retired architect' : 'Ignored text'];
+        $this->post('/makers/apply', $answers)->assertSessionHasNoErrors();
+        $saved = Application::sole()->answers;
+        $this->assertSame($choice, $saved['work_experience']);
+        $this->assertSame($choice === 'other' ? 'Retired architect' : null, $saved['work_experience_other'] ?? null);
+    }
+
+    public function test_one_or_both_meeting_slots_save(): void
+    {
+        $this->post('/makers/apply', [...$this->answers(), 'meeting_slots' => ['2000-2100']])->assertSessionHasNoErrors();
+        $this->post('/makers/apply', [...$this->answers(), 'meeting_slots' => ['1830-1930', '2000-2100']])->assertSessionHasNoErrors();
+        $this->assertSame(['2000-2100'], Application::oldest('id')->firstOrFail()->answers['meeting_slots']);
+        $this->assertSame(['1830-1930', '2000-2100'], Application::latest('id')->firstOrFail()->answers['meeting_slots']);
+    }
+
+    public function test_the_form_asks_the_new_questions_and_no_longer_the_free_text_one(): void
+    {
+        $this->withoutVite()->get('/makers')->assertOk()
+            ->assertSee('What is your work experience?')
+            ->assertSee('Student or no professional experience')
+            ->assertSee('More than 20 years')
+            ->assertSee('What time of day are you available to meet for your pre-event planning meeting during the week of 15-19 February 2027? We’ll do our best!', false)
+            ->assertSee('18:30–19:30')
+            ->assertSee('20:00–21:00')
+            ->assertDontSee('When could you join a planning meeting before the event?')
+            ->assertDontSee('name="meeting_availability"', false);
+    }
+
+    public function test_the_open_page_intro_is_shorter_and_the_closed_text_is_unchanged(): void
+    {
+        $this->withoutVite()->get('/makers')->assertOk()
+            ->assertSee('Tell us what you bring. Makers contribute their time voluntarily.')
+            ->assertDontSee('when you can take part');
+        $this->withEditionStatus('preparing');
+        $this->withoutVite()->get('/makers')->assertOk()
+            ->assertSee('Selection happens in advance so that teams can be matched around each organisation’s challenge.');
+    }
+
+    public function test_the_admin_shows_new_answers_with_labels_and_old_applications_still_render(): void
+    {
+        $this->post('/makers/apply', [...$this->answers(), 'work_experience' => 'other', 'work_experience_other' => 'Retired architect', 'meeting_slots' => ['1830-1930', '2000-2100']])->assertSessionHasNoErrors();
+        $new = Application::sole();
+        $old = Application::create([
+            'audience' => 'makers', 'edition_year' => 2027, 'contact_name' => 'Earlier Maker', 'email' => 'earlier@example.com',
+            'answers' => ['name' => 'Earlier Maker', 'email' => 'earlier@example.com', 'meeting_availability' => 'Weekday evenings after eight'],
+        ]);
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+
+        $this->get('/admin/makers/'.$new->id.'/edit')->assertOk()
+            ->assertSee('Work experience')->assertSee('Other')->assertSee('Retired architect')
+            ->assertSee('Planning meeting slots')->assertSee('18:30–19:30, 20:00–21:00');
+        $this->get('/admin/makers/'.$old->id.'/edit')->assertOk()
+            ->assertSee('Planning meeting availability (free text, earlier form)')->assertSee('Weekday evenings after eight');
     }
 
     public function test_replaying_a_form_saves_and_sends_its_receipt_once(): void
@@ -237,7 +311,7 @@ class MakerSubmissionHardeningTest extends TestCase
             'name' => 'Test Maker', 'email' => 'maker@example.com',
             'motivation' => 'Contribute to a local project.', 'portfolio' => 'https://example.com/work',
             'phone' => '0470 12 34 56', 'postal_code' => '1000', 'municipality' => 'Brussels', 'main_skills' => ['graphic-design'], 'date_confirmed' => '1',
-            'meeting_availability' => 'Weekday evenings', 'full_commitment' => '1',
+            'work_experience' => 'less-than-2-years', 'meeting_slots' => ['1830-1930'], 'full_commitment' => '1',
         ];
     }
 }
