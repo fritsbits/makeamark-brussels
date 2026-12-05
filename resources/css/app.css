@@ -229,6 +229,19 @@
   }
 }
 
+/* Share image (og:image), rendered at 1200x630 by scripts/build-social-images.cjs. Headline leads, Ines' flower answers it. */
+@layer components {
+  .social-card-page { margin: 0; background: var(--cream); }
+  .social-card { position: relative; box-sizing: border-box; width: 1200px; height: 630px; overflow: hidden; display: flex; flex-direction: column; padding: 56px 64px 52px; background: var(--cream); color: var(--ink); font-family: var(--font-body); }
+  .social-card__wordmark { font: 600 34px/1 var(--font-display); letter-spacing: .01em; text-transform: uppercase; }
+  .social-card__title { max-width: 760px; margin: auto 0 30px; color: var(--red-2); font: 600 118px/.9 var(--font-display); letter-spacing: .01em; text-transform: uppercase; text-wrap: balance; }
+  .social-card__title--long { font-size: 100px; }
+  .social-card__flower { position: absolute; right: 60px; bottom: 40px; width: 330px; height: auto; transform: rotate(8deg); }
+  .social-card__footer { display: flex; align-items: center; gap: 28px; }
+  .social-card__label { padding: 12px 22px; border: 2px solid var(--red); border-radius: var(--radius-pill); color: var(--red); font: 600 18px/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
+  .social-card__date { font-size: 28px; line-height: 1.2; }
+}
+
 @layer components {
   .riso { --riso-rule: rgba(195, 63, 64, .35); max-width: 1600px; padding: 0 clamp(20px, 3.5vw, 56px); margin: auto; }
   .riso [x-cloak] { display: none !important; }

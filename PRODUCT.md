@@ -68,7 +68,7 @@ Applying, being selected, being assigned a team, and registering future interest
 ## Evidence on Hand
 
 - Event photos with credits: `public/images/story-*`, `edition-2026-group`, and `resources/content/stories.json`.
-- Logo: `public/images/logo-brussels.*`. Social artwork: `public/og.png`.
+- Logo: `public/images/logo-brussels.*`. Share images: `public/social/*.png`, one per public page.
 - 55 past organisations: `resources/content/organisations.json`.
 - Two 2023 organisation testimonials and historical maker material: [additional materials](docs/raw/2026-10-18-additional-mam-materials.md).
 - No measured impact data, current audience research, or attendance numbers for 2027.

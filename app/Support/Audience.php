@@ -23,6 +23,7 @@ final readonly class Audience
         public string $nameField,
         public string $pageTitle,
         public string $pageDescription,
+        public string $headline,
         public array $fields,
         public array $checkboxes,
         public array $lists,

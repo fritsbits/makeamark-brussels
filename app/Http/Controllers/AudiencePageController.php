@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Content\Homepage;
+use App\Content\SocialCards;
 use App\Support\AdminPreview;
 use App\Support\ApplicationForm;
 use App\Support\ApplicationSpamProtection;
@@ -49,6 +50,8 @@ class AudiencePageController extends Controller
             'spamStartedToken' => ApplicationSpamProtection::issue(request(), (string) $data['edition']['year'], $audience, $submissionToken),
             'pageTitle' => $definition->pageTitle.' · Make a Mark Brussels',
             'pageDescription' => $definition->pageDescription,
+            'socialImage' => app(SocialCards::class)->url($audience),
+            'socialImageAlt' => app(SocialCards::class)->card($audience)['alt'],
         ];
     }
 }

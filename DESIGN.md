@@ -165,9 +165,11 @@ A print palette: red does the shouting, warm ink does the reading, cream is the 
 - **Field Border** (`--field-border`): aliases Ink Brown for input, select and textarea boundaries. The owner selected this stronger border in the [visual launch review](docs/raw/2026-10-19-launch-visual-review-selection.md); it has 5.46:1 contrast against Paper Cream and 6.45:1 against the field fill.
 
 ### Named Rules
-**The Flower Exception.** The edition card on the homepage is pure white (`--white`, `#FFFFFF`) and carries Ines' multicolour flower once, as a decorative accent (empty `alt`). Owner-approved on 4 December 2026. Title, date lockup and the "Apply by" line stay red (Marker Red on white is 5.12:1; the Headline Red title is large text at 4.36:1) and the body is Ink. The flower's colours appear nowhere else and the flower is never recoloured. White has one other use: the application band (see below).
+**The Flower Exception.** The edition card on the homepage is pure white (`--white`, `#FFFFFF`) and carries Ines' multicolour flower once, as a decorative accent (empty `alt`). Owner-approved on 4 December 2026. Title, date lockup and the "Apply by" line stay red (Marker Red on white is 5.12:1; the Headline Red title is large text at 4.36:1) and the body is Ink. The flower's colours appear nowhere else on the site and the flower is never recoloured. Outside the site, the share images carry the flower too (see The Share Card). White has one other use: the application band (see below).
 
 **The Application Band.** On `/makers`, `/organisations` and `/volunteers` the whole application section (title, context and form) sits on a full-bleed white band, edge to edge, with `--section-y` above and below. The layout inside is unchanged: sticky intro left, form right. Fields stay cream (`--cream-light`) so they read on the white. Owner-approved on 5 December 2026, picked as variant A of three.
+
+**The Share Card.** Every share image (og:image) is a 1200×630 cream card: the wordmark top left, the page headline large in Headline Red, a red outline label and the date below, and Ines' flower at the right, turned 8 degrees. No photos. Owner-approved on 5 December 2026 (variant C2). Its sizes are fixed pixels because it is rendered as an image, not a page. Source: `.social-card` in `app.css`.
 
 **The Warm Ink Rule.** Red, softened near-black and dark brown on cream. Use dark brown selectively for typographic hierarchy; do not add unrelated accent colours.
 

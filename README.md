@@ -55,7 +55,7 @@ Use the [tone of voice guide](docs/wiki/strategy/10-tone-of-voice.md) as the dra
 - `resources/content/stories.json`: photo order, alt text, and photographer credits.
 - `public/images`: responsive WebP photos and logo.
 - `public/fonts`: the original self-hosted fonts.
-- `public/og-2027.png`: owner-approved 2027 social sharing artwork, referenced by the public layout with a fresh image URL.
+- `public/social/{home,makers,organisations,volunteers}.png`: share images (og:image), one per public page. Other pages use the home image. Regenerate after changing a headline, the edition or the card design: `BASE_URL=https://<site>.test NODE_PATH="$(npm root -g)" node scripts/build-social-images.cjs`. The source is `/tools/social-cards/{page}`, local only.
 
 When adding an edition, update its content, the shared meta description,
 About intro, and social sharing artwork as needed. Keep canonical URLs and

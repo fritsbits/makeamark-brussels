@@ -1,4 +1,4 @@
-<x-layouts.app :site="$site" :page-title="$pageTitle" :page-description="$pageDescription" :public-typography="true">
+<x-layouts.app :site="$site" :page-title="$pageTitle" :page-description="$pageDescription" :public-typography="true" :social-image="$socialImage" :social-image-alt="$socialImageAlt">
     @include('sections.nav')
     <main id="main" class="distilled audience-page {{ $audience }}-page" tabindex="-1">
         <section class="audience-hero container">

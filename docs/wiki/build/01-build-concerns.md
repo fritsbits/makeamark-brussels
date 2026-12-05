@@ -2,6 +2,7 @@
 title: Build concerns
 tags: [concerns, build, website]
 sources:
+  - "61-social-share-images.md"
   - "59-admin-brussels-export-print.md"
   - "60-gwen-admin-how-to.md"
   - "51-gwen-form-requests.md"
@@ -125,10 +126,11 @@ Local [admin test records](31-admin-workspace.md#local-test-data) are fictional;
 B-004 remains open for the actual Airtable migration. Real account setup in
 B-009 is unchanged.
 
-**Status:** 3 Open · 17 Partly · 37 Closed
+**Status:** 3 Open · 18 Partly · 37 Closed
 
 | ID | Concern | Why it remains open | Next step |
 | --- | --- | --- | --- |
+| B-057 | Partly resolved: what should a shared link to the site look like? | Owner picked C2 "Type and flower" on 5 December 2026 from two prototype rounds. Home, Makers, organisations and volunteers each share their own card with the page headline and Ines' flower; other pages share the home card. [Share images](61-social-share-images.md). | Check the previews in WhatsApp, LinkedIn and Facebook after release. |
 | B-056 | Closed: how can Gwen see where applications land, count Makers in Brussels, export to a sheet and print a Maker sheet? | Built locally on 4 December 2026: a derived Brussels value (yes, no, unknown) on every Maker, backfilled, with counted tabs on the Maker list; an admin-only CSV export per audience with a column for every answer field; a one-page Maker sheet without email or phone, in the style of the organisation briefing; and a how-to for Gwen. No new processor, so the privacy notice is unchanged. [Record](59-admin-brussels-export-print.md); [how-to](60-gwen-admin-how-to.md); [privacy check](21-application-privacy.md#csv-export-and-residence-value). | Release with the next push. Owner decides whether the team's Drive use needs naming in the privacy notice. |
 | B-055 | Closed: how does Ines' flower enter the homepage without breaking the two-colour palette, and what does Gwen's role say? | Owner approved variant W1 on 4 December 2026: the whole "The 2027 edition" card is white with the flower once, as a decorative image. The column split gives the body text more room. Gwen's role reads "Co-founder and organiser, interior architect and creative activist." The exception is recorded in DESIGN.md. [Edition card with flower](58-homepage-edition-flower.md). | None. |
 | B-054 | Closed: what should each audience read after applying, and should the receipt mail say the same? | Each audience has Gwen's own text, written once for page and mail, with the phone number and organisation count as settings. [Confirmations per audience](57-confirmations-per-audience.md). | None. Check the receipt mail in a real inbox after the next release. |

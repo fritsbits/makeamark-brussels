@@ -14,7 +14,7 @@ class EditionWebsiteTest extends TestCase
             ->assertSee('Make a Mark Brussels')
             ->assertSee('13 March 2027')
             ->assertSee('datetime="2027-03-13"', false)
-            ->assertSee('/og-2027.png?v=20270313')
+            ->assertSee('/social/home.png?v=', false)
             ->assertDontSee('27 March 2027')
             ->assertSee('For Makers')
             ->assertSee('organisations that support young people in Brussels')

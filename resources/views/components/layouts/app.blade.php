@@ -1,8 +1,13 @@
-@props(['site', 'pageTitle' => null, 'pageDescription' => null, 'publicTypography' => false, 'canonicalPath' => null, 'ogType' => 'website', 'socialImage' => '/og-2027.png?v=20270313', 'socialImageAlt' => 'Make a Mark for Brussels youth. Saturday 13 March 2027. The ninth edition.', 'socialImageWidth' => 1200, 'socialImageHeight' => 630, 'robots' => null])
+@props(['site', 'pageTitle' => null, 'pageDescription' => null, 'publicTypography' => false, 'canonicalPath' => null, 'ogType' => 'website', 'socialImage' => null, 'socialImageAlt' => null, 'socialImageWidth' => 1200, 'socialImageHeight' => 630, 'robots' => null])
 @php
     $pageTitle = $pageTitle ?? $site['meta']['title'];
     $pageDescription = $pageDescription ?? $site['meta']['description'];
     $canonical = rtrim($site['domain'], '/').($canonicalPath ?? request()->getPathInfo());
+    if ($socialImage === null) {
+        $socialCards = app(\App\Content\SocialCards::class);
+        $socialImage = $socialCards->url('home');
+        $socialImageAlt ??= $socialCards->card('home')['alt'];
+    }
 @endphp
 <!DOCTYPE html>
 <html lang="en">

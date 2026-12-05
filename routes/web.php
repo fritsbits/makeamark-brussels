@@ -1,6 +1,7 @@
 <?php
 
 use App\Content\Homepage;
+use App\Content\SocialCards;
 use App\Content\SolumobCaseStudy;
 use App\Http\Controllers\ApplicationPageController;
 use App\Http\Controllers\ApplicationSubmissionController;
@@ -32,6 +33,13 @@ if (app()->environment('local', 'testing')) {
 
         return response()->view('tools.riso', ['site' => $homepage->site()])->header('X-Robots-Tag', 'noindex, nofollow');
     })->name('tools.riso');
+    // Source for the share images; scripts/build-social-images.cjs captures each one to public/social/.
+    Route::get('/tools/social-cards/{page}', function (string $page, Homepage $homepage, SocialCards $cards) {
+        abort_unless(app()->environment('local', 'testing') && in_array($page, $cards->pages(), true), 404);
+
+        return response()->view('tools.social-card', ['site' => $homepage->site(), 'page' => $page, 'card' => $cards->card($page)])
+            ->header('X-Robots-Tag', 'noindex, nofollow');
+    })->name('tools.social-cards');
     Route::get('/tools/riso/sample', function () {
         abort_unless(app()->environment('local', 'testing'), 404);
 
