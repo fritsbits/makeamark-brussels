@@ -30,6 +30,7 @@
 
         <x-case-study-invitation :audience="$audience" />
 
+        <div class="application-band">
         <section id="application" class="application application--inline {{ $submitted ? 'application--submitted' : '' }} container" aria-labelledby="application-heading" tabindex="-1">
             @unless ($submitted)
             <div class="application__intro">
@@ -46,6 +47,7 @@
             @endunless
             @include('applications.intake', ['introRendered' => true])
         </section>
+        </div>
     </main>
     @include('sections.footer')
 </x-layouts.app>

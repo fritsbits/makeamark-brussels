@@ -144,7 +144,7 @@ The hand-drawn Brussels logo is the one human mark among the type.
 - Rounded red blocks inset from the viewport edge, alternating with cream sections.
 - Neutral monochrome photography throughout, revealing full colour on hover, tap or keyboard activation.
 - Tracked uppercase pills as the only button form.
-- One owner-approved exception: the white edition card with Ines' multicolour flower.
+- Two owner-approved white surfaces: the edition card with Ines' multicolour flower, and the full-bleed application band on the Makers, Organisations and Volunteers pages.
 
 ## Colors
 
@@ -165,7 +165,9 @@ A print palette: red does the shouting, warm ink does the reading, cream is the 
 - **Field Border** (`--field-border`): aliases Ink Brown for input, select and textarea boundaries. The owner selected this stronger border in the [visual launch review](docs/raw/2026-10-19-launch-visual-review-selection.md); it has 5.46:1 contrast against Paper Cream and 6.45:1 against the field fill.
 
 ### Named Rules
-**The Flower Exception.** The edition card on the homepage is pure white (`--white`, `#FFFFFF`) and carries Ines' multicolour flower once, as a decorative accent (empty `alt`). Owner-approved on 4 December 2026. Title, date lockup and the "Apply by" line stay red (Marker Red on white is 5.12:1; the Headline Red title is large text at 4.36:1) and the body is Ink. White and the flower's colours appear nowhere else: no other card, block or page may use them, and the flower is never recoloured.
+**The Flower Exception.** The edition card on the homepage is pure white (`--white`, `#FFFFFF`) and carries Ines' multicolour flower once, as a decorative accent (empty `alt`). Owner-approved on 4 December 2026. Title, date lockup and the "Apply by" line stay red (Marker Red on white is 5.12:1; the Headline Red title is large text at 4.36:1) and the body is Ink. The flower's colours appear nowhere else and the flower is never recoloured. White has one other use: the application band (see below).
+
+**The Application Band.** On `/makers`, `/organisations` and `/volunteers` the whole application section (title, context and form) sits on a full-bleed white band, edge to edge, with `--section-y` above and below. The layout inside is unchanged: sticky intro left, form right. Fields stay cream (`--cream-light`) so they read on the white. Owner-approved on 5 December 2026, picked as variant A of three.
 
 **The Warm Ink Rule.** Red, softened near-black and dark brown on cream. Use dark brown selectively for typographic hierarchy; do not add unrelated accent colours.
 
@@ -319,7 +321,7 @@ Below 760px a 48px Marker Red circle with a cream hamburger opens a full-width c
 - **Do** keep body text Ink on cream or Paper Cream Light on red, at 17px with 1.6 line height.
 
 ### Don't:
-- **Don't** reuse the white surface or the flower's colours outside the homepage edition card.
+- **Don't** reuse the white surface outside the homepage edition card and the application band, and don't use the flower's colours outside the edition card.
 - **Don't** add a third interface colour, gradients, or tints beyond the duotone wash. The owner-selected risoprint inks are confined to opted-in photographs.
 - **Don't** set body-size text in Headline Red (3.45:1 on cream fails WCAG AA for normal text).
 - **Don't** add shadows to blocks, pills, or cards that aren't photographs.
@@ -391,9 +393,10 @@ inline required markers. The send button is a full pill. Rules live in
 their own content and the existing process treatment.
 [Owner selection and implementation](docs/wiki/build/23-makers-polish-review.md#selected-implementation-receipt).
 
-Audience pages separate the red hero panel from the sticky nav with a fluid
-20–36px gap. The nav uses a fine cream-rule bottom edge. The panel has equal
-80px vertical padding at desktop widths and equal 56px padding on phones.
+Audience pages run the red hero full-bleed, edge to edge, flush against the
+sticky nav: no card, no rounded corners, no gap above. The nav keeps its fine
+cream-rule bottom edge. The hero has equal 80px vertical padding at desktop
+widths and equal 56px padding on phones. Changed on 5 December 2026.
 [Hero arrangement](docs/wiki/build/28-maker-hero-arrangement.md#vertical-spacing-refinement).
 
 

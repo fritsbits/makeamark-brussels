@@ -1,5 +1,7 @@
 # Cascade change log
 
+- 2026-12-05: The application section on `/makers`, `/organisations` and `/volunteers` now sits on a full-bleed white band. Layout and cream fields are unchanged. Picked from three prototypes (split on white, centred column, cream form card); the prototype lives on branch `prototype/application-band-variants`. [Design note](../../DESIGN.md). The red hero on the same pages now runs full-bleed and flush against the navigation, without rounded corners.
+
 - 2026-12-05: The Solumob case study is shorter and the making-of video now follows the challenge. The website "before" image, the separate photography block and the long behind-the-scenes text are gone; credits are one caption. Owner picked variant A of three prototypes (branch `prototype/solumob-distill`). [Case study](build/47-solumob-case-study.md#shorter-page-with-the-making-of-up-front-5-december-2026).
 
 - 2026-12-05: Application forms give feedback sooner after send. Spam verification now runs when the send area comes into view, so the post usually leaves at once. The button shows a spinner, the send area scrolls into view, and after 8 seconds a note says the application is still on its way. The verification timeout is 30 seconds instead of 120. The receipt mail still goes out inside the request. [Send feedback](build/54-application-spam-protection.md#send-feedback).
