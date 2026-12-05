@@ -3,10 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Content\Homepage;
-use App\Models\Application;
 use App\Support\AdminPreview;
 use App\Support\ApplicationForm;
-use App\Support\ApplicationPrint;
 use App\Support\ApplicationSpamProtection;
 use App\Support\Audiences;
 use App\Support\PreviewClock;
@@ -20,16 +18,10 @@ class AudiencePageController extends Controller
         $confirmation = request()->session()->pull('application_confirmations.'.$audience);
         $submitted = is_array($confirmation) && ($confirmation['expires_at'] ?? 0) >= time();
 
-        // Organisations print their own answers from this one view; nothing is emailed.
-        $printable = $submitted && $audience === 'organisations'
-            ? Application::query()->where('audience', 'organisations')->find($confirmation['application_id'] ?? null)
-            : null;
-
         $page = self::pageData($audience, $homepage->data(PreviewClock::resolve($request)));
         $response = response()->view('audience', [
             ...$page,
             'submitted' => $submitted,
-            'printableAnswers' => $printable ? ApplicationPrint::answers($printable) : [],
             'emailSent' => $submitted && ($confirmation['email_sent'] ?? false),
         ]);
 
@@ -52,7 +44,6 @@ class AudiencePageController extends Controller
             'adminPreview' => $adminPreview,
             'applicationUrl' => '#application',
             'submitted' => false,
-            'printableAnswers' => [],
             'emailSent' => false,
             'submissionToken' => $submissionToken,
             'spamStartedToken' => ApplicationSpamProtection::issue(request(), (string) $data['edition']['year'], $audience, $submissionToken),

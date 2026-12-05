@@ -180,7 +180,7 @@ Start after batch A is merged.
   "Print briefing" per team and per organisation in the admin: refined brief, skills needed, themes, languages.
   No contact name, email or phone.
 - **Printable answers (G-08).**
-  The organisation confirmation page shows the submitted answers with a print control.
+  Built, then removed on 2026-12-05: the confirmation page no longer shows the submitted answers or a print control.
   No email copy.
 - One print stylesheet in `@layer components` serves both print views.
 
@@ -237,7 +237,7 @@ Gwen's reference is a Google Forms screenshot with the question, twelve areas an
   Answers hold `challenge_areas` (catalogue keys, from `App\Support\ChallengeAreas`) and `challenge_other`; no migration.
   Applications from before this change have neither key and still render in the admin, the answers copy and the briefing.
 - **Where the choices show.**
-  The admin detail ("Areas for improvement", before "Tell us more"), the organisation's printable answers and the team briefing print.
+  The admin detail ("Areas for improvement", before "Tell us more"), and the team briefing print.
   The briefing still omits contact details.
 - **Timed commitments.**
   The three timed sentences use Gwen's wording, with only the day and time in bold.
@@ -263,9 +263,7 @@ Batch B shared themes (G-11) are built on the same branch; batch C is not starte
 - G-09: `/admin/print/organisations/{id}` and `/admin/print/teams/{id}` behind the admin panel login.
   "Print briefing" sits on the Organisations list and edit page, and the Teams list and edit page.
   It shows no contact name, email or phone; `tests/Feature/PrintViewsTest.php` pins that.
-- G-08: the organisation confirmation page shows the submitted answers with a "Print your answers" control.
-  The answers live only in the session confirmation, so a reload loses them.
-  Makers see no answers copy.
+- G-08: removed on 2026-12-05. The confirmation page shows no answers and no print control for any audience.
 - One stylesheet, `resources/css/print.css`, under `@layer components`, serves both views.
 - Print output was checked as PDF from Chromium print emulation, not a manual print dialog.
 

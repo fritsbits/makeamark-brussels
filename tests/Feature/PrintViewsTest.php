@@ -60,50 +60,16 @@ class PrintViewsTest extends TestCase
         Livewire::test(ListTeams::class)->assertTableActionVisible('printBriefing', $team);
     }
 
-    public function test_an_organisation_can_print_its_own_answers_after_submitting(): void
+    public function test_the_organisation_confirmation_does_not_repeat_the_answers(): void
     {
         $organisation = $this->organisation();
 
         $this->withSession(['application_confirmations.organisations' => ['email_sent' => false, 'application_id' => $organisation->id, 'expires_at' => time() + 600]])
             ->withoutVite()->get('/organisations')->assertOk()
             ->assertSee('Application received')
-            ->assertSee('Print your answers')
-            ->assertSee('Zinneke Youth House')
-            ->assertSee('Youth communication challenge')
-            ->assertSee('Marie Contact')
-            ->assertSee('marie@zinneke.example')
-            ->assertSee('0470 12 34 56');
-    }
-
-    public function test_answers_are_only_shown_for_the_organisation_confirmation(): void
-    {
-        $this->withEditionStatus('preparing');
-        $maker = Application::create(['audience' => 'makers', 'edition_year' => 2027, 'contact_name' => 'A Maker', 'email' => 'maker@example.com', 'answers' => ['motivation' => 'Secret motivation']]);
-
-        $this->withSession(['application_confirmations.makers' => ['email_sent' => false, 'application_id' => $maker->id, 'expires_at' => time() + 600]])
-            ->withoutVite()->get('/makers')->assertOk()->assertSee('Application received')
-            ->assertDontSee('Print your answers')->assertDontSee('Secret motivation');
-
-        $this->withoutVite()->get('/organisations')->assertOk()->assertDontSee('Print your answers');
-    }
-
-    public function test_a_submitted_organisation_application_leads_to_the_printable_answers(): void
-    {
-        config(['mail.default' => 'log']);
-        $answers = [
-            'organisation_name' => 'Flow Organisation', 'email' => 'flow@example.com', 'youth_brussels_eligibility' => '1',
-            'mission' => 'Support local youth.', 'challenge_areas' => ['branding'], 'challenge' => 'Improve our communication.', 'contact_name' => 'Flow Contact',
-            'phone' => '0123456789', 'organisation_languages' => ['Dutch'], 'languages' => ['English'], 'assets_ready' => '1',
-            'planning_meeting' => '1', 'feedback_session' => '1', 'evening_presentation' => '1',
-        ];
-        $answers = [...$answers, ...$this->formMetadata('organisations')];
-        $this->withCookie(config('session.cookie'), session()->getId());
-
-        $this->post('/organisations/apply', $answers)->assertRedirect('/organisations#application');
-
-        $this->withoutVite()->get('/organisations')->assertOk()
-            ->assertSee('Print your answers')->assertSee('Flow Organisation')->assertSee('Improve our communication.');
-        $this->get('/organisations')->assertDontSee('Print your answers');
+            ->assertDontSee('Your answers')
+            ->assertDontSee('Print your answers')
+            ->assertDontSee('marie@zinneke.example');
     }
 
     private function organisation(): Application

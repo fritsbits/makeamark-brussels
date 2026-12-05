@@ -37,7 +37,7 @@ from 20 October. Owner decisions: ten to build including a volunteer form,
 logo and keywords skipped; organisations use the Makers' ten themes. Tracked as B-041 to B-048.
 Batch A is [built and verified locally](build/51-gwen-form-requests.md#batch-a-implementation):
 Maker capitalisation, deadline field (date pending), language hint,
-organisation language and required Maker mobile number. The printable team briefing (G-09, B-045) and organisation answers (G-08, B-046) are built and verified locally; shared themes (G-11, B-044) are built on the same branch; batch C waits.
+organisation language and required Maker mobile number. The printable team briefing (G-09, B-045) is built and verified locally; the organisation answers copy (G-08, B-046) was built and then removed; shared themes (G-11, B-044) are built on the same branch; batch C waits.
 
 Volunteer form: [scoping and owner decisions](build/52-volunteer-form-scoping.md) for the
 third audience. Three roles (photographer, videographer, social media manager),

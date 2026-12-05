@@ -1,5 +1,7 @@
 # Cascade change log
 
+- 2026-12-05: Removed the "Your answers" summary and print control from the organisation confirmation page; the owner found it unnecessary. G-08 and B-046 now record the removal. [Plan](build/51-gwen-form-requests.md).
+
 - 2026-12-05: The application section on `/makers`, `/organisations` and `/volunteers` now sits on a full-bleed white band. Layout and cream fields are unchanged. Picked from three prototypes (split on white, centred column, cream form card); the prototype lives on branch `prototype/application-band-variants`. [Design note](../../DESIGN.md). The red hero on the same pages now runs full-bleed and flush against the navigation, without rounded corners.
 
 - 2026-12-05: The Solumob case study is shorter and the making-of video now follows the challenge. The website "before" image, the separate photography block and the long behind-the-scenes text are gone; credits are one caption. Owner picked variant A of three prototypes (branch `prototype/solumob-distill`). [Case study](build/47-solumob-case-study.md#shorter-page-with-the-making-of-up-front-5-december-2026).
