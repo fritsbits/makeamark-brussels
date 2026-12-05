@@ -17,7 +17,6 @@ class EditionWebsiteTest extends TestCase
             ->assertSee('/og-2027.png?v=20270313')
             ->assertDontSee('27 March 2027')
             ->assertSee('For Makers')
-            ->assertSee('Social organisations,')
             ->assertSee('organisations that support young people in Brussels')
             ->assertSee('<a href="https://impacthouse.be/">Impact House</a>', false)
             ->assertSee('alt="Impact House"', false)
@@ -26,10 +25,11 @@ class EditionWebsiteTest extends TestCase
             ->assertDontSee('Venue to be confirmed')
             ->assertSee('href="/makers"', false)
             ->assertSee('href="/organisations"', false)
+            ->assertSee('href="/volunteers"', false)
             ->assertDontSee('How it works')
             ->assertDontSee('application details are still being prepared')
             ->assertDontSee('/tools/messaging');
-        $response->assertSee('aria-label="Apply now. Explore ways to take part."', false);
+        $response->assertDontSee('Apply now.')->assertDontSee('audience-panel');
         $this->assertNull($response->headers->get('X-Robots-Tag'));
 
         $this->assertSame(1, substr_count($response->getContent(), '<h1'));

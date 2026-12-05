@@ -1,5 +1,7 @@
 # Cascade change log
 
+- 2026-12-05: Moved the edition card directly under the hero, removed the audience cards and the hero "Apply now" link, put the deadline before the apply buttons and added a volunteer link in the card. The card starts compact, swells to the viewport and pins at the centre; "A feel for the day." slides over it as a cream sheet (owner chose prototype variant C). More room between the hero and the card. [Implementation record](build/58-homepage-edition-flower.md).
+
 - 2026-12-05: The Solumob case-study invitation on `/makers` and `/organisations` is now a rounded cream block, aligned with the other blocks, with a fan of three Solumob designs next to the text. The earlier rule line, which ran wider than the text, is gone. [Case study links](build/47-solumob-case-study.md).
 
 - 2026-12-05: Removed the "Your answers" summary and print control from the organisation confirmation page; the owner found it unnecessary. G-08 and B-046 now record the removal. [Plan](build/51-gwen-form-requests.md).

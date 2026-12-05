@@ -363,12 +363,17 @@ original-colour reveal treatments remain independent.
 
 The white edition card swells to the whole viewport in every direction once
 its content is near the centre of the screen (within 14% of the viewport
-height) and settles back when the reader scrolls on (beyond 26%). Scrolling
-only flips the state; time runs the motion: 760ms out, 460ms back, ease-out,
-interruptible. A clip-path on a surface behind the content grows from the card
-to the viewport edges while the corner radius goes to 0. There is no pinning
-and the document height does not change. Reduced-motion mode and no JavaScript
-keep the plain card. The card's three columns (title and date, body, flower)
+height). Scrolling only flips the state; time runs the motion: 760ms out,
+460ms back, ease-out, interruptible. A clip-path on a surface behind the
+content grows from the card to the viewport edges while the corner radius goes
+to 0. The card starts compact, at its own content height.
+When the card fits the screen it pins at the centre (sticky), and the
+"A feel for the day." section slides over it as an opaque cream sheet. A gap
+above that sheet keeps its title below the fold while the white opens; it
+arrives only when the reader scrolls on. The white settles back unseen once
+the sheet covers the screen. Cards taller than the screen (phones) do not pin.
+Reduced-motion mode keeps the pin without the swell; no JavaScript keeps the
+plain card. The card's three columns (title and date, body, flower)
 sit at the content edges with equal gaps between them at every width above 900px.
 [scroll component](resources/js/edition-expand.js)
 

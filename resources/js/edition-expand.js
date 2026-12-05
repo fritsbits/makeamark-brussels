@@ -1,9 +1,11 @@
-// The white edition card swells to the whole viewport once its content is near the centre of the screen,
-// and settles back once the reader scrolls on. Scrolling only flips the state; time runs the motion.
+// The white edition card swells to the whole viewport once its content is near the centre of the screen.
+// It then pins at the centre while the next section slides over it as an opaque sheet; the white settles back
+// once that sheet covers the screen. Scrolling only flips the state; time runs the motion.
 const ENTER = 0.14; // distance of the card centre from the viewport centre, as a share of the viewport height
 const LEAVE = 0.26; // wider than ENTER, so the card does not flicker at the threshold
 const GROW_MS = 760;
 const SHRINK_MS = 460;
+const NAV = 64; // room for the sticky navigation above and the same below, before the card is allowed to pin
 
 function register() {
     window.Alpine.data('editionExpand', () => {
@@ -13,7 +15,10 @@ function register() {
         let last = 0;
         let frame = null;
         let update;
+        let layout;
         let tick;
+        let sheet;
+        let observer;
 
         const ease = (t) => 1 - Math.pow(1 - t, 4); // exponential-style ease-out, confident arrival
 
@@ -46,6 +51,25 @@ function register() {
             init() {
                 motion = window.matchMedia('(prefers-reduced-motion: reduce)');
                 const el = this.$el;
+                sheet = el.nextElementSibling;
+                // Pin only when the card fits the screen, at the centre. The sheet's heading arrives below the fold,
+                // a little later than the swell, so the white is seen whole before it is covered.
+                layout = () => {
+                    const vh = window.innerHeight;
+                    const h = el.offsetHeight;
+                    const fits = h <= vh - 2 * NAV;
+                    el.classList.toggle('is-pinned', fits);
+                    const docTop = (node) => {
+                        let top = 0;
+                        for (; node; node = node.offsetParent) top += node.offsetTop;
+                        return top;
+                    };
+                    // The card's bottom margin collapses into this gap.
+                    const heading = sheet.querySelector('h2');
+                    const below = heading ? docTop(heading) - docTop(sheet) : 0;
+                    el.style.setProperty('--edition-top', `${Math.max(0, (vh - h) / 2)}px`);
+                    sheet.style.setProperty('--edition-gap', fits ? `${Math.max(0, (vh - h) / 2 + ENTER * vh - below)}px` : '0px');
+                };
                 tick = (now) => {
                     frame = null;
                     const dt = Math.min(64, now - last);
@@ -60,7 +84,9 @@ function register() {
                     const rect = el.getBoundingClientRect();
                     const vh = window.innerHeight;
                     const distance = Math.abs(rect.top + rect.height / 2 - vh / 2) / vh;
-                    const wanted = motion.matches ? false : open ? distance < LEAVE : distance < ENTER;
+                    // Once the sheet covers the screen the white settles back unseen, before the stage releases the card.
+                    const covered = sheet.getBoundingClientRect().top <= 0;
+                    const wanted = motion.matches || covered ? false : open ? distance < LEAVE : distance < ENTER;
                     if (wanted !== open) {
                         open = wanted;
                         if (frame === null) {
@@ -75,13 +101,23 @@ function register() {
                 window.addEventListener('scroll', update, { passive: true });
                 window.addEventListener('resize', update);
                 motion.addEventListener('change', update);
-                this.$nextTick(update);
+                observer = new ResizeObserver(() => {
+                    layout();
+                    update();
+                });
+                observer.observe(el);
+                observer.observe(document.documentElement);
+                this.$nextTick(() => {
+                    layout();
+                    update();
+                });
             },
             destroy() {
                 if (frame !== null) window.cancelAnimationFrame(frame);
                 window.removeEventListener('scroll', update);
                 window.removeEventListener('resize', update);
                 motion.removeEventListener('change', update);
+                observer.disconnect();
             },
         };
     });

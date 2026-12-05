@@ -19,40 +19,17 @@
                     @endforeach
                 </div>
             </figure>
-            <a class="hero__status" href="#take-part" aria-label="{{ $edition['status'] === 'open' ? 'Apply now. Explore ways to take part.' : $edition['pill']['label'].'. Explore ways to take part.' }}">
-                @if ($edition['status'] === 'open')
-                    <span class="hero__status-art" aria-hidden="true"></span>
-                @else
-                    <span class="hero__status-label"><span class="status-dot" aria-hidden="true"></span>{{ $edition['pill']['label'] }}</span>
-                @endif
-            </a>
         </section>
 
-
-        <section id="take-part" class="audience-pair container" aria-label="Take part">
-            <article class="audience-panel">
-                <flux:heading level="2" class="h-display">Makers,</flux:heading>
-                <flux:text>Give your creative skills to a local project and meet other Makers.</flux:text>
-                <x-pill href="/makers">Maker details</x-pill>
-            </article>
-            <article class="audience-panel">
-                <flux:heading level="2" class="h-display">Social organisations,</flux:heading>
-                <flux:text>Work with a Maker team on one communication, design or digital challenge.</flux:text>
-                <x-pill href="/organisations">Organisation details</x-pill>
-            </article>
-            <article class="audience-panel audience-panel--wide">
-                <flux:heading level="2" class="h-display">Volunteers,</flux:heading>
-                <flux:text>Photograph, film or post the day, and take home work you'll want to show.</flux:text>
-                <x-pill href="/volunteers">Volunteer details</x-pill>
-            </article>
-        </section>
-
+        {{-- The card pins at the centre while the next section slides over it; the stage ends the pin (edition-expand.js). --}}
+        <div class="edition-stage">
         <section id="edition" class="section-block block--white edition-expand" x-data="editionExpand" aria-labelledby="edition-heading">
             <div class="container distilled-edition">
                 <flux:heading level="2" class="h-display distilled__heading distilled-edition__title" id="edition-heading">The 2027 <br>edition</flux:heading>
                 <x-edition-date class="distilled-edition__date" :date="$edition['startDate']" />
                 <div class="distilled-edition__body">
                     <div class="edition__body distilled__lead">{!! $edition['html'] !!}</div>
+                    <x-application-deadline :edition="$edition" class="edition__deadline" />
                     @if ($edition['status'] !== 'open')
                         <flux:text>{{ $edition['pill']['label'] }}</flux:text>
                     @else
@@ -61,7 +38,7 @@
                             <x-pill href="/organisations#application" :solid="true">As an organisation</x-pill>
                         </div>
                     @endif
-                    <x-application-deadline :edition="$edition" class="edition__deadline" />
+                    <flux:text class="distilled-edition__volunteer">Prefer to help on the day? <a href="/volunteers">See how to volunteer</a></flux:text>
                 </div>
                 <img class="distilled-edition__flower" src="/images/flower-ines.640.webp" srcset="/images/flower-ines.320.webp 320w, /images/flower-ines.640.webp 640w" sizes="(max-width: 900px) 200px, 240px" alt="" width="640" height="765" loading="lazy" decoding="async">
                 @if (! empty($site['partners']))
@@ -108,6 +85,7 @@
                     <flux:text><a class="evidence-resource" href="{{ $site['instagramUrl'] }}" target="_blank" rel="noopener"><span>More from past editions on Instagram</span><flux:icon.arrow-up-right class="evidence-resource__icon" aria-hidden="true" /></a></flux:text>
             </div>
         </section>
+        </div>
 
         <x-case-study-invitation />
 

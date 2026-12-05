@@ -55,7 +55,7 @@ class VolunteerApplicationTest extends TestCase
     {
         $this->get('/')->assertOk()
             ->assertSee('For volunteers')
-            ->assertSee("take home work you'll want to show", false)
+            ->assertSee('See how to volunteer')
             ->assertSee('href="/volunteers"', false);
         $this->get('/sitemap-0.xml')->assertOk()->assertSee('/volunteers</loc>', false);
     }

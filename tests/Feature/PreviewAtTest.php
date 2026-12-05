@@ -76,7 +76,7 @@ class PreviewAtTest extends TestCase
             ->assertDontSee('Admin preview')
             ->assertSee('Start your application')
             ->assertDontSee('Applications open soon');
-        $this->get('/?preview_at=2026-12-05T09:00')->assertOk()->assertSee('Apply now.')->assertSee('Apply by');
+        $this->get('/?preview_at=2026-12-05T09:00')->assertOk()->assertSee('As a Maker')->assertSee('Apply by');
     }
 
     public function test_an_admin_sees_the_closed_state_after_the_deadline_on_the_homepage_and_audience_pages(): void

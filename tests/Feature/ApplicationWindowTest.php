@@ -54,7 +54,7 @@ class ApplicationWindowTest extends TestCase
             ->assertSee('Apply by')
             ->assertSee('24 January 2027')
             ->assertDontSee('Applications open soon');
-        $this->get('/')->assertOk()->assertSee('Apply now.')->assertSee('Apply by');
+        $this->get('/')->assertOk()->assertSee('As a Maker')->assertSee('Apply by');
     }
 
     public function test_the_last_second_of_the_deadline_day_is_open_and_the_next_second_is_closed(): void

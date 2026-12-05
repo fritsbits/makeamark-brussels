@@ -8,7 +8,7 @@ sources:
   - "../../../tests/Feature/EditionWebsiteTest.php"
   - "../../../DESIGN.md"
 phase: Build
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # Edition card with Ines' flower
@@ -36,3 +36,20 @@ The owner chose one accent in the "The 2027 edition" card and approved variant W
 ## Verified
 
 Running homepage at 1440, 1024, 768 and 390px, in the three window states (opens soon, open, closed), with no horizontal overflow.
+
+## 5 December 2026 layout pass
+
+- The card now follows the hero directly.
+  The three audience cards below it and the hero "Apply now" link are removed.
+- Order in the card: "Apply by" line, the Maker and organisation buttons, then a text link to `/volunteers`.
+  The volunteer page keeps one entry point on the homepage.
+- The card keeps its swell to the viewport (`resources/js/edition-expand.js`) and starts compact, at its own content height.
+  A `min-height: 100svh` card was tried and dropped: the card was already full-screen before it opened, so the swell was lost.
+- The owner chose variant C of a three-way prototype (5 December 2026): the card pins at the centre and "A feel for the day." slides over it as an opaque cream sheet.
+  The rejected variants kept the card unpinned with a gap below it, timed (A) or scroll-scrubbed (B); both left a large cream gap under the closed card.
+  A gap above the sheet keeps its title below the fold while the white opens, matching the earlier feedback that the title must not sit in the white.
+  The white settles back once the sheet covers the screen, so no white shows behind later sections.
+  Cards taller than the screen do not pin.
+- More room between the hero and the card: hero bottom padding `clamp(72px, 10vw, 144px)`.
+
+Verified on the running homepage at 1440×900 and 390×844: compact on approach, full white when centred, sheet slides over, no white after the stage.
