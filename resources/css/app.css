@@ -211,9 +211,6 @@
   .distilled-evidence a { text-underline-offset: 4px; }
   .distilled .audience-hero > .pill { margin-top: 24px; }
   .distilled .faq { padding-top: 0; }
-  .distilled .about__people { margin-bottom: 28px; }
-  .distilled .about__people li { display: grid; grid-template-columns: 155px minmax(0, 1fr); gap: 12px; padding: 12px 0; margin: 0; }
-  .distilled .about__people a { margin: 0; text-underline-offset: 4px; }
   .distilled-evidence__links p { margin: 0; }
   .evidence-resource { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; min-height: 48px; }
   .distilled .distilled-evidence__links .evidence-resource { border: 0; height: 100%; }
@@ -241,7 +238,6 @@
     .distilled-evidence__photo { width: 100%; }
     .distilled-evidence__links { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .distilled-evidence__links p + p { border-top: 0; }
-    .distilled .about__people li { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 14px 0; }
     .messaging-comparison__toolbar { padding: 16px; gap: 12px; }
     .messaging-comparison__label { padding: 12px; }
   }
@@ -440,6 +436,22 @@ main:focus { outline: none; }
   /* the drawing is cut off at the globe's base, so it stands on the footer: bottom-aligned and pulled through the section's bottom padding */
   .about__logo { justify-self: center; align-self: end; margin-bottom: calc(-1 * var(--section-y)); max-width: 420px; width: 100%; mix-blend-mode: multiply; }
   @media (max-width: 860px) { .about { grid-template-columns: 1fr; grid-template-areas: "heading" "text" "logo"; } .about__logo { max-width: 280px; } }
+  /* Organisers: black-and-white portraits pinned like prints beside the intro. */
+  .organisers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; padding-block: var(--section-y); }
+  .organisers .organisers__intro { max-width: 46ch; margin: 24px 0 28px; }
+  .organisers__prints { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px) clamp(16px, 2.5vw, 32px); }
+  .organisers__print { margin: 0; }
+  .organisers__print a { display: block; height: 100%; padding: 10px 10px 14px; background: var(--cream-light); box-shadow: 0 10px 24px rgb(41 35 29 / 14%); color: var(--ink); text-decoration: none; transform: rotate(var(--tilt, -2deg)); transition: transform .2s ease; }
+  .organisers__print:nth-child(2) a { --tilt: 2.5deg; translate: 0 18px; }
+  .organisers__print:nth-child(3) a { --tilt: 1.5deg; }
+  .organisers__print:nth-child(4) a { --tilt: -3deg; translate: 0 18px; }
+  .organisers__print a:hover, .organisers__print a:focus-visible { transform: rotate(0deg) scale(1.03); }
+  .organisers__print a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  .organisers__print img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .organisers__name { display: block; margin-top: 12px; font: 600 22px/1 var(--font-display); text-transform: uppercase; color: var(--red-2); }
+  .organisers__role { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; color: var(--ink-brown); }
+  @media (max-width: 860px) { .organisers { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .organisers__print a { transition: none; } }
 
 
   .edition__grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 64px); align-items: center; }

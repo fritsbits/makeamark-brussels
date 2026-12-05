@@ -1,5 +1,7 @@
 # Cascade change log
 
+- 2026-12-05: "The people behind Make a Mark" now shows the four organisers as black-and-white portraits, pinned as tilted prints beside the intro and contact button. The name list and the Brussels logo left this section. Photo permissions are still open. [Build note 61](build/61-homepage-organiser-portraits.md)
+
 - 2026-12-04: Widened the space between fields in all application forms to 32px and top-aligned fields that share a row, so an error message no longer pushes the neighbouring input down. The Maker planning-meeting question now has a short label, "When can you meet for the planning meeting?", with Gwen's full wording as hint. [Build note 51](build/51-gwen-form-requests.md)
 
 - 2026-12-04: While applications are open, the homepage card "The 2027 edition" shows two buttons side by side, "As a Maker" and "As an organisation", linking to each form, above the "Apply by" line. Owner request after testing the organiser preview.

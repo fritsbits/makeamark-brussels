@@ -89,21 +89,25 @@
     "organisers": [
       {
         "name": "Gwen Dubois",
+        "photo": "organiser-gwen-dubois",
         "role": "Co-founder and organiser, interior architect and creative activist.",
         "url": "https://www.gwentibold.com/"
       },
       {
         "name": "Piet Lambrechts",
+        "photo": "organiser-piet-lambrechts",
         "role": "Co-founder and organiser.",
         "url": "https://www.brusseleir.eu/neus/piet-lambrechts-brussel-komen-kijken-en-het-willen-zien/"
       },
       {
         "name": "Frederik Vincx",
+        "photo": "organiser-frederik-vincx",
         "role": "Digital products for social organisations.",
         "url": "https://frederikvincx.com/"
       },
       {
         "name": "Bernard Polet",
+        "photo": "organiser-bernard-polet",
         "role": "Founder of //gaggarin//.",
         "url": "https://www.linkedin.com/in/bernardpolet"
       }

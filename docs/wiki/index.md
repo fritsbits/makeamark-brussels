@@ -179,6 +179,9 @@ included in the 56-name list.
 Homepage About: [Full-width heading](build/33-homepage-about-heading.md) sits
 above the organiser list and logo so “Mark” does not wrap onto a line alone.
 
+Homepage organisers: [Black-and-white portraits as pinned prints](build/61-homepage-organiser-portraits.md)
+replace the name list and logo; photo permissions are still open.
+
 Button rollovers: [Selected R02 ink sweep](build/16-button-rollover-review.md#selected-implementation-receipt)
 is implemented and browser-verified across shared navigation pills. The label
 and background change together; the edition action remains removed.

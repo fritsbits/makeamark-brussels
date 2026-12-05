@@ -98,19 +98,23 @@
 
         @include('sections.organisations')
 
-        <section id="about" class="about container">
-            <flux:heading level="2" class="h-display about__heading">The people behind Make a Mark</flux:heading>
-            <div class="about__text">
-                <ul class="about__people" role="list">
-                    @foreach ($site['about']['organisers'] as $person)
-                        <li><a href="{{ $person['url'] }}" rel="noopener" target="_blank">{{ $person['name'] }}</a> <span>{{ $person['role'] }}</span></li>
-                    @endforeach
-                </ul>
+        <section id="about" class="organisers container">
+            <div class="organisers__text">
+                <flux:heading level="2" class="h-display about__heading">The people behind Make a Mark</flux:heading>
+                <flux:text class="organisers__intro">{{ $site['about']['intro'] }}</flux:text>
                 <x-pill :href="'mailto:'.$site['email']">Contact us</x-pill>
             </div>
-            <div class="about__logo">
-                <img src="/images/logo-brussels.420.webp" srcset="/images/logo-brussels.420.webp 420w, /images/logo-brussels.840.webp 840w" sizes="(max-width: 860px) 280px, 420px" alt="Make a Mark Brussels, hand-drawn logo" width="420" height="407" loading="lazy">
-            </div>
+            <ul class="organisers__prints" role="list">
+                @foreach ($site['about']['organisers'] as $person)
+                    <li class="organisers__print">
+                        <a href="{{ $person['url'] }}" rel="noopener" target="_blank">
+                            <img src="/images/{{ $person['photo'] }}.480.webp" srcset="/images/{{ $person['photo'] }}.240.webp 240w, /images/{{ $person['photo'] }}.480.webp 480w" sizes="(max-width: 860px) 42vw, 240px" alt="" width="480" height="480" loading="lazy" decoding="async">
+                            <span class="organisers__name">{{ $person['name'] }}</span>
+                            <span class="organisers__role">{{ $person['role'] }}</span>
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
         </section>
     </main>
     @include('sections.footer')
