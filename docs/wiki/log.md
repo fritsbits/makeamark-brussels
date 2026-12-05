@@ -1,5 +1,7 @@
 # Cascade change log
 
+- 2026-12-05: The Solumob case study is shorter and the making-of video now follows the challenge. The website "before" image, the separate photography block and the long behind-the-scenes text are gone; credits are one caption. Owner picked variant A of three prototypes (branch `prototype/solumob-distill`). [Case study](build/47-solumob-case-study.md#shorter-page-with-the-making-of-up-front-5-december-2026).
+
 - 2026-12-05: Application forms give feedback sooner after send. Spam verification now runs when the send area comes into view, so the post usually leaves at once. The button shows a spinner, the send area scrolls into view, and after 8 seconds a note says the application is still on its way. The verification timeout is 30 seconds instead of 120. The receipt mail still goes out inside the request. [Send feedback](build/54-application-spam-protection.md#send-feedback).
 
 - 2026-12-05: The homepage card "The 2027 edition" now fills the viewport and closes with a "Hosted by" row: the Impact House logo with "Daytime venue" and the Beursschouwburg logo with "Evening venue". Logos are monochrome and show their colours on hover. The page no longer scrolls 2px sideways while the card is expanded. [Build note 62](build/62-homepage-partner-logos.md), D-004.

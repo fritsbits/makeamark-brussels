@@ -16,7 +16,7 @@ class SolumobCaseStudy
 
     public function mediaPath(string $image): ?string
     {
-        $originals = ['website-before', 'website-after', 'facebook-cover', 'volunteer-story', 'beneficiary-story', 'recruitment-post', 'hero'];
+        $originals = ['website-after', 'facebook-cover', 'volunteer-story', 'beneficiary-story', 'recruitment-post', 'hero'];
         if (in_array($image, $originals, true)) {
             return resource_path('images/case-studies/solumob/'.$image.'.jpg');
         }

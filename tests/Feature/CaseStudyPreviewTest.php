@@ -82,7 +82,7 @@ class CaseStudyPreviewTest extends TestCase
 
     public function test_original_presentation_media_use_only_the_selected_aliases(): void
     {
-        foreach (['website-before', 'website-after', 'facebook-cover', 'volunteer-story', 'beneficiary-story', 'recruitment-post', 'hero'] as $image) {
+        foreach (['website-after', 'facebook-cover', 'volunteer-story', 'beneficiary-story', 'recruitment-post', 'hero'] as $image) {
             $this->get('/case-studies/solumob/media/'.$image)->assertOk()
                 ->assertHeader('Content-Type', 'image/jpeg');
         }

@@ -24,14 +24,14 @@ fs.mkdirSync(out, { recursive: true });
             assert.equal(response.status(), 200);
             assert.equal(response.headers()['x-robots-tag'], 'noindex, nofollow');
             assert.equal(await page.locator('h1').count(), 1);
-            assert.equal(await page.locator('main img').count(), 10);
+            assert.equal(await page.locator('main img').count(), 8);
             assert.equal(await page.locator('iframe').count(), 0);
             assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, `${width}: overflow`);
             assert.equal(await page.getByRole('link', { name: 'Explore organisation details' }).getAttribute('href'), '/organisations');
             assert.equal(await page.getByRole('link', { name: 'Explore maker details' }).getAttribute('href'), '/makers');
             if (width !== 320) await page.screenshot({ path: `${out}/built-${width}.png`, fullPage: true });
             assert.deepEqual(errors, []);
-            results.push({ width, status: 200, overflow: 0, pageErrors: errors, imagesDecoded: 10 });
+            results.push({ width, status: 200, overflow: 0, pageErrors: errors, imagesDecoded: 8 });
             // Verify player creation by keyboard without relying on third-party playback.
             await context.route('https://www.youtube-nocookie.com/**', route => route.fulfill({ status: 200, contentType: 'text/html', body: '<p>Player request verified</p>' }));
             await page.getByRole('button', { name: 'Play the making-of', exact: true }).focus();

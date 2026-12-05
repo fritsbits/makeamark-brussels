@@ -11,12 +11,13 @@ sources:
   - "../../raw/2026-10-19-solumob-preview-verification.json"
   - "../../raw/2026-11-08-solumob-link-approval.md"
   - "../../raw/2026-11-08-solumob-link-verification.json"
+  - "../../raw/2026-12-05-solumob-distill-choice.md"
   - "https://app.notion.com/p/3fed3ecc475c81f4b46bdef7939b038d"
   - "https://app.notion.com/p/3fed3ecc475c81138ac2cdf39db1d527"
   - "../../ux/_structure.md"
   - "44-solumob-video-analysis.md"
 phase: Build
-updated: 2026-11-08
+updated: 2026-12-05
 status: P01 and L01–L03 implemented and verified; publication enabled by owner instruction
 ---
 
@@ -155,3 +156,22 @@ Verified on the current branch: 175 PHP tests pass, the build passes, and a brow
 The homepage feature, both audience invitations and the absence of one on `/volunteers` were checked in the rendered pages.
 [Verification record](../../raw/2026-11-08-solumob-link-verification.json).
 Production deployment is not done.
+
+## Shorter page with the making-of up front (5 December 2026)
+
+The owner found the page too long, asked to drop the website "before" image and wanted the making-of higher.
+Of three prototypes, the owner chose A.
+[Request and choice](../../raw/2026-12-05-solumob-distill-choice.md).
+The prototype is kept on branch `prototype/solumob-distill`.
+
+New order: hero, challenge, making-of video, what we made, afterwards, next steps.
+
+- The making-of follows the challenge. Its intro now says what the video shows, after the owner flagged the first draft as a loose list.
+- "Look what we made" has three parts: the updated website, the story with the tagline and Facebook cover, and the three social designs.
+- Removed: the before/after comparison, the separate photography block (the film covers it) and the long behind-the-scenes text.
+- Credits are one caption under "And afterwards?". The 56-second service film and the repeat application stay.
+- The `website-before` media alias is no longer served.
+
+Copy was shortened from the approved text without adding new claims.
+Desktop height at 1440px went from 7,863px to 5,381px (measured in a local browser).
+Verified: 487 PHP tests pass, the build passes, and the page was checked at 1440 and 390px.
