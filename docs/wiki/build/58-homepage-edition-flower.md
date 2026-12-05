@@ -66,3 +66,11 @@ The owner asked for more room between the lines of the card body:
 - 32px above "Apply by", 20px above the apply buttons, 32px above the volunteer link.
 - The sentence "The event takes place at Impact House." is removed from the edition text; the "Hosted by" row names the venue.
 
+
+## Big tilted flower on desktop (5 December 2026)
+
+From 901px up, the flower moves left of the title, up to 400px wide (`clamp(240px, 28vw, 400px)`) and turned -9°.
+Its top reaches 72px above the card; `.edition-stage` pads that overhang, and the card keeps its height.
+The owner picked F3 "big tilted corner" from three prototypes (F1 peeking, F2 head out, F3).
+Source: `.distilled-edition__flower` in `resources/css/app.css`.
+The prototype was never committed; it survived only in a Bloom workspace snapshot and was not kept.

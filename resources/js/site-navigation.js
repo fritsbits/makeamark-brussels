@@ -3,13 +3,22 @@ function register() {
         const inertState = new Map();
         let mobile;
         let resize;
+        let hero;
 
         return {
             open: false,
-            compact: window.scrollY > 64,
+            // On the homepage the navigation stays out of sight until the hero has scrolled past (app.css, .nav--homepage).
+            revealed: false,
 
             init() {
                 mobile = window.matchMedia('(max-width: 760px)');
+                const top = this.$el.classList.contains('nav--homepage') && document.getElementById('top');
+                if (top && 'IntersectionObserver' in window) {
+                    hero = new IntersectionObserver(([entry]) => { this.revealed = !entry.isIntersecting; }, { rootMargin: '-64px 0px 0px 0px' });
+                    hero.observe(top);
+                } else {
+                    this.revealed = true;
+                }
                 this.$watch('open', () => this.syncBackground());
                 resize = () => { if (!mobile.matches) this.close(false); };
                 mobile.addEventListener('change', resize);
@@ -18,11 +27,6 @@ function register() {
             toggle() {
                 if (this.open) this.close();
                 else this.open = true;
-            },
-
-            updateCompact() {
-                const scrollY = window.scrollY;
-                this.compact = this.compact ? scrollY > 8 : scrollY > 64;
             },
 
             close(restoreFocus = true) {
@@ -65,6 +69,7 @@ function register() {
             destroy() {
                 this.restoreBackground();
                 mobile?.removeEventListener('change', resize);
+                hero?.disconnect();
             },
         };
     });

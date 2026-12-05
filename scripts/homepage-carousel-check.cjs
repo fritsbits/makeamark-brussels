@@ -20,14 +20,14 @@ const baseUrl = process.env.BASE_URL || 'https://makeamark-southern-ocean.test';
             const slides = carousel.locator('.day-carousel__slide');
             const previous = carousel.getByRole('button', { name: 'Previous photo', exact: true });
             const next = carousel.getByRole('button', { name: 'Next photo', exact: true });
-            assert.equal(await slides.count(), 11);
+            assert.equal(await slides.count(), 10);
             assert.equal(await previous.isDisabled(), true);
             await page.evaluate(async () => {
                 for (const image of document.querySelectorAll('.day-carousel__slide img')) image.loading = 'eager';
                 await Promise.all([...document.querySelectorAll('.day-carousel__slide img')].map(image => image.decode()));
             });
             const imageWidths = await carousel.locator('.day-carousel__slide img').evaluateAll(images => images.map(image => image.naturalWidth));
-            assert.equal(imageWidths.length, 22, `${width}: two image treatments for each of eleven slides`);
+            assert.equal(imageWidths.length, 20, `${width}: two image treatments for each of ten slides`);
             assert(imageWidths.every(imageWidth => imageWidth > 0), `${width}: every responsive carousel image loads`);
             await page.evaluate(() => {
                 const stage = document.querySelector('.distilled-evidence__stage');
@@ -118,7 +118,7 @@ const baseUrl = process.env.BASE_URL || 'https://makeamark-southern-ocean.test';
         await page.goto(baseUrl);
         const track = page.locator('.day-carousel__track');
         assert.equal(await page.locator('.day-carousel__arrow').first().isVisible(), false);
-        assert.equal(await page.locator('.day-carousel__slide').count(), 11);
+        assert.equal(await page.locator('.day-carousel__slide').count(), 10);
         await track.evaluate(el => { el.scrollLeft = el.scrollWidth; });
         assert((await track.evaluate(el => el.scrollLeft)) > 0, 'photos remain scrollable without JavaScript');
         console.log('No JavaScript: all photos reachable by native scrolling; inactive controls hidden');

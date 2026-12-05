@@ -184,6 +184,7 @@ above the organiser list and logo so “Mark” does not wrap onto a line alone.
 Homepage organisers: [Black-and-white portraits as pinned prints](build/61-homepage-organiser-portraits.md)
 Homepage partners: [Partner logos in the edition card](build/62-homepage-partner-logos.md)
 replace the name list and logo; photo permissions are still open.
+Homepage hero: [Group photo in colour with the site name](build/63-homepage-group-hero.md); the navigation shows after the hero.
 
 Button rollovers: [Selected R02 ink sweep](build/16-button-rollover-review.md#selected-implementation-receipt)
 is implemented and browser-verified across shared navigation pills. The label

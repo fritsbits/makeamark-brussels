@@ -473,14 +473,10 @@ main:has(.edition-expand) { overflow-x: clip; }
   .nav { position: sticky; top: 0; z-index: 50; background: var(--cream); border-bottom: 1px solid var(--cream-rule); }
   .nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 18px; }
   .nav__wordmark { font-size: var(--fs-display-sm); color: var(--ink); text-decoration: none; }
-  .nav--homepage { display: grid; grid-template-rows: 104px; transition: grid-template-rows 240ms cubic-bezier(.2, .7, .2, 1); }
-  .nav--homepage.is-compact { grid-template-rows: 56px; }
-  .nav--homepage .nav__inner { min-height: 0; padding-block: 0; overflow: hidden; }
-  .nav--homepage .nav__wordmark { transform: scale(2.5); transform-origin: left center; transition: transform 240ms cubic-bezier(.2, .7, .2, 1); }
-  .nav--homepage.is-compact .nav__wordmark { transform: scale(1); }
-  .nav--homepage + main.distilled .hero--edition { padding-top: clamp(28px, 4.2vw, 60px); }
-  @media (max-width: 1020px) {
-    .nav--homepage .nav__wordmark { transform: scale(1.8); }
+  /* Homepage: the hero carries the name, so the navigation stays out of sight until the hero has scrolled past (site-navigation.js). It returns when a link inside it takes focus. Without scripts it is the plain sticky bar. */
+  @media (scripting: enabled) {
+    .nav--homepage { position: fixed; inset: 0 0 auto; transition: transform 260ms cubic-bezier(.2, .7, .2, 1); }
+    .nav--homepage:not(.is-revealed, .is-open, :focus-within) { transform: translateY(-100%); }
   }
   .nav__links { display: flex; gap: 28px; }
   .nav__links a { font-size: 12px; font-weight: 600; letter-spacing: var(--track-caps); text-transform: uppercase; text-decoration: none; color: var(--ink); }
@@ -493,9 +489,6 @@ main:has(.edition-expand) { overflow-x: clip; }
   .nav.is-open .nav__toggle i::before, .nav.is-open .nav__toggle i::after { content: ''; position: absolute; inset: 0; background: var(--cream); transform: rotate(45deg); }
   .nav.is-open .nav__toggle i::after { transform: rotate(-45deg); }
   @media (max-width: 760px) {
-    .nav--homepage { grid-template-rows: 104px; }
-    .nav--homepage.is-compact { grid-template-rows: 85px; }
-    .nav--homepage .nav__wordmark { transform: scale(1.45); }
     .nav__toggle { display: grid; }
     .nav.is-open { background: var(--red); border-bottom-color: transparent; }
     .nav.is-open::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--red); }
@@ -508,11 +501,8 @@ main:has(.edition-expand) { overflow-x: clip; }
     .nav.is-open .nav__links { display: flex; }
     body:has(.nav.is-open) { overflow: hidden; }
   }
-  @media (max-width: 380px) {
-    .nav--homepage .nav__wordmark { transform: scale(1.25); }
-  }
   @media (prefers-reduced-motion: reduce) {
-    .nav--homepage, .nav--homepage .nav__wordmark { transition: none; }
+    .nav--homepage { transition: none; }
   }
 
 
@@ -596,6 +586,19 @@ main:has(.edition-expand) { overflow-x: clip; }
 .strip__item:nth-child(9n) { --rot: -1deg; }
 .strip__item { --lift: 0px; }
 .strip__item:nth-child(even) { --lift: 18px; }
+
+/* Homepage hero: the edition's group photo on the white card's outer edges, the site name on its content edges, straddling the photo's bottom edge. The title fills the content width. */
+.hero-group { padding-top: var(--block-margin); }
+.hero-group__frame { margin-inline: var(--block-margin); aspect-ratio: 3 / 2; border-radius: var(--radius-block); overflow: hidden; }
+.hero-group__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.hero-group__content { margin-inline: var(--block-margin); padding-inline: clamp(20px, 4vw, 56px); padding-bottom: clamp(64px, 9vw, 128px); }
+.hero-group__content > .container { container-type: inline-size; }
+.distilled .hero-group__title { position: relative; z-index: 1; margin: -.4em 0 0 -.035em; color: var(--red-2); font-size: calc(100cqi / 7.4); line-height: .86; letter-spacing: .005em; white-space: nowrap; }
+.distilled .hero-group__intro { max-width: 46ch; margin: clamp(24px, 3vw, 40px) auto 0; text-align: center; }
+@media (max-width: 760px) {
+  .hero-group__frame { aspect-ratio: 4 / 3.4; }
+  .distilled .hero-group__title { white-space: normal; font-size: calc(100cqi / 4.34); margin-top: -.26em; }
+}
 
 .hero--edition { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding-bottom: clamp(48px, 7vw, 88px); text-align: left; }
 .distilled .hero--edition { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-areas: "copy visual"; gap: 0; padding-bottom: clamp(72px, 10vw, 144px); }

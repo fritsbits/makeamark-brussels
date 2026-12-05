@@ -1,24 +1,17 @@
 <x-layouts.app :site="$site" :public-typography="true">
     @include('sections.nav')
     <main id="main" class="distilled" tabindex="-1">
-        <section id="top" class="hero container hero--edition">
-            <div class="hero__copy">
-                <flux:heading level="1" class="h-display hero__headline">
-                    @foreach (preg_split('/(?<=\.)\s+/', $site['hero']['headline']) as $line)
-                        <span class="hero__headline-line">{{ $line }}</span>
-                    @endforeach
-                </flux:heading>
-                <flux:text class="hero__intro distilled__lead">{{ $site['hero']['intro'] }}</flux:text>
+        {{-- The edition's group photo on the card's outer edges, the site name on its content edges. The navigation stays out of sight until this hero has scrolled past (site-navigation.js). --}}
+        <section id="top" class="hero-group" aria-labelledby="hero-title">
+            <div class="hero-group__frame">
+                <x-photo class="hero-group__img" :file="$edition['photo']" :widths="[880, 1200]" :default-width="1200" sizes="100vw" :alt="$edition['photoAlt']" width="440" :height="$edition['photoHeight']" loading="eager" fetchpriority="high" />
             </div>
-            <figure class="hero__visual">
-                <div class="hero__photos">
-                    @foreach ($site['hero']['photos'] as $photo)
-                        <div class="hero__photo">
-                            <x-photo-reveal :file="$photo['file']" :widths="[480, 960]" :default-width="480" :alt="$photo['alt']" sizes="(max-width: 860px) 90vw, 42vw" width="1000" :height="$loop->first ? 636 : 486" loading="eager" :fetchpriority="$loop->first ? 'high' : null" />
-                        </div>
-                    @endforeach
+            <div class="hero-group__content">
+                <div class="container">
+                    <flux:heading level="1" class="h-display hero-group__title" id="hero-title">{{ $site['name'] }}</flux:heading>
+                    <flux:text class="hero-group__intro distilled__lead">{{ $site['hero']['intro'] }}</flux:text>
                 </div>
-            </figure>
+            </div>
         </section>
 
         {{-- The card pins at the centre while the next section slides over it; the stage ends the pin (edition-expand.js). --}}
@@ -67,7 +60,7 @@
                     <div class="day-carousel__viewport">
                     <div class="distilled-evidence__photo">
                         <div class="day-carousel__track" id="day-photos" x-ref="track" @scroll.debounce.100ms="sync()" tabindex="0" aria-label="Day photos, scroll to explore">
-                            @foreach ($edition['gallery'] ?? [['file' => $edition['photo'], 'alt' => $edition['photoAlt']]] as $photo)
+                            @foreach ($edition['gallery'] ?? [] as $photo)
                                 <div class="day-carousel__slide" role="group" aria-roledescription="slide" aria-label="{{ $loop->iteration }} of {{ $loop->count }}">
                             <x-photo-reveal :file="$photo['file']" :widths="[440, 880, 1200]" sizes="(max-width: 1360px) 94vw, 1280px" :alt="$photo['alt']" :label="'photo from the day, '.$loop->iteration.' of '.$loop->count" width="440" :height="$edition['photoHeight']" loading="lazy" />
                                 </div>

@@ -7,13 +7,13 @@ use Tests\TestCase;
 
 class PhotoTreatmentTest extends TestCase
 {
-    public function test_all_homepage_photos_share_monochrome_treatment_and_original_reveal(): void
+    public function test_gallery_photos_share_monochrome_treatment_and_original_reveal_while_the_hero_stays_in_colour(): void
     {
         $html = $this->withoutVite()->get('/')->assertOk()->getContent();
-        $this->assertStringContainsString('/images/edition-2026-group.440.webp', $html);
-        $this->assertStringContainsString('/images/edition-2026-group.880.webp', $html);
-        $this->assertSame(13, substr_count($html, 'data-photo-treatment="monochrome"'));
-        $this->assertSame(13, substr_count($html, 'class="photo-reveal__original"'));
+        $this->assertMatchesRegularExpression('/<img src="\/images\/edition-2026-group\.1200\.webp" srcset="[^"]+"\s+class="hero-group__img"/', $html);
+        $this->assertSame(1, substr_count($html, '/images/edition-2026-group.1200.webp 1200w'), 'The group photo shows once, in the hero, not again in the gallery.');
+        $this->assertSame(10, substr_count($html, 'data-photo-treatment="monochrome"'));
+        $this->assertSame(10, substr_count($html, 'class="photo-reveal__original"'));
         $this->assertStringContainsString('Return to desaturated photo:', $html);
         $this->assertStringNotContainsString('polaroid__photo duo', $html);
         $this->assertStringNotContainsString('/images/story-3.320.webp', $html);

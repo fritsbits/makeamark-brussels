@@ -1,6 +1,7 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const baseUrl = process.env.BASE_URL || 'https://makeamark-southern-ocean.test';
 const out = '/tmp/makeamark-site-monochrome';
 fs.mkdirSync(out, { recursive: true });
 
@@ -20,12 +21,8 @@ async function prepare(page, button) {
     } finally { await handle.dispose(); }
 }
 
-async function hover(button, hero = false) {
-    // Enter the exposed upper part of each overlapping hero frame.
-    if (hero) {
-        const box = await button.boundingBox();
-        await button.hover({ position: { x: box.width * 0.2, y: box.height * 0.15 } });
-    } else await button.hover();
+async function hover(button) {
+    await button.hover();
 }
 
 (async () => {
@@ -38,15 +35,19 @@ async function hover(button, hero = false) {
             const errors = [];
             page.on('pageerror', e => errors.push(e.message));
             page.on('response', r => { if (r.status() >= 400) errors.push(r.status() + ' ' + r.url()); });
-            await page.goto('https://makeamark-southern-ocean.test/');
+            await page.goto(baseUrl);
             await page.evaluate(() => document.fonts.ready);
-            assert.equal(await page.locator('img[data-photo-treatment="monochrome"]').count(), 13);
-            assert.equal(await page.locator('.photo-reveal').count(), 13);
-            assert.equal(await page.locator('.photo-reveal__original').count(), 13);
+            assert.equal(await page.locator('img[data-photo-treatment="monochrome"]').count(), 10);
+            assert.equal(await page.locator('.photo-reveal').count(), 10);
+            assert.equal(await page.locator('.photo-reveal__original').count(), 10);
+            // The hero group photo is shown in colour: no monochrome treatment, no reveal control.
+            assert.equal(await page.locator('#top .hero-group__img').count(), 1);
+            assert.equal(await page.locator('#top [data-photo-treatment], #top .photo-reveal').count(), 0);
+            assert.equal(await page.locator('#top .hero-group__img').evaluate(img => getComputedStyle(img).filter), 'none');
             assert.equal(await page.locator('#edition .duo').count(), 0);
             assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
 
-            for (const [section, selector, count] of [['hero', '.hero__photo .photo-reveal', 2], ['evidence', '.distilled-evidence .photo-reveal', 8]]) {
+            for (const [section, selector, count] of [['evidence', '.distilled-evidence .photo-reveal', 10]]) {
                 const buttons = page.locator(selector);
                 assert.equal(await buttons.count(), count);
                 let exercised = 0;
@@ -63,12 +64,12 @@ async function hover(button, hero = false) {
                     const label = await button.getAttribute('aria-label');
                     assert.match(label, /^Show original photo: .+/);
                     if (section === 'evidence') {
-                        assert.equal(label, `Show original photo: photo from the day, ${index + 1} of 9`);
-                        if (index === 0) assert.ok((await photo.evaluate(img => img.currentSrc)).includes('/images/edition-2026-group.'));
+                        assert.equal(label, `Show original photo: photo from the day, ${index + 1} of 10`);
+                        if (index === 0) assert.ok((await photo.evaluate(img => img.currentSrc)).includes('/images/audience-in-bright-workshop.'));
                     }
 
                     if (mobile) await button.tap();
-                    else await hover(button, section === 'hero');
+                    else await hover(button);
                     await waitProgress(page, button, '1');
                     assert.equal(await original.evaluate(img => getComputedStyle(img).opacity), '1');
                     if (process.env.SCREENSHOTS === '1' && name === 'desktop' && section === 'evidence') await page.locator('.distilled-evidence').screenshot({ path: out + '/desktop-color.png' });
@@ -96,8 +97,8 @@ async function hover(button, hero = false) {
             }
 
             // A pinned image stays revealed while a different image is used.
-            const first = page.locator('.hero__photo .photo-reveal').first();
-            const second = page.locator('.distilled-evidence .photo-reveal').first();
+            const first = page.locator('.distilled-evidence .photo-reveal').nth(0);
+            const second = page.locator('.distilled-evidence .photo-reveal').nth(1);
             await prepare(page, first);
             if (mobile) await first.tap();
             else { await first.focus(); await page.keyboard.press('Enter'); }
@@ -127,15 +128,15 @@ async function hover(button, hero = false) {
                 await page.screenshot({ path: out + '/' + name + '-homepage.png', fullPage: true });
             }
             assert.deepEqual(errors, []);
-            console.log(name + ': all 10 monochrome bases; hero and gallery reveals restore; independent states; no errors or overflow');
+            console.log(name + ': colour hero; all 10 monochrome gallery bases; reveals restore; independent states; no errors or overflow');
             await context.close();
         }
         const context = await browser.newContext({ ignoreHTTPSErrors: true, javaScriptEnabled: false, viewport: { width: 1440, height: 1000 } });
         const page = await context.newPage();
-        await page.goto('https://makeamark-southern-ocean.test/');
+        await page.goto(baseUrl);
         const buttons = page.locator('.photo-reveal');
-        assert.equal(await buttons.count(), 6);
-        for (let index = 0; index < 6; index++) {
+        assert.equal(await buttons.count(), 10);
+        for (let index = 0; index < 10; index++) {
             const button = buttons.nth(index);
             const photo = button.locator('img[data-photo-treatment="monochrome"]');
             await photo.evaluate(img => {
@@ -147,7 +148,7 @@ async function hover(button, hero = false) {
             assert.equal(await button.isDisabled(), true);
             assert.equal(await button.locator('.photo-reveal__original').evaluate(img => getComputedStyle(img).opacity), '0');
         }
-        console.log('JavaScript disabled: all 6 monochrome bases remain reachable');
+        console.log('JavaScript disabled: all 10 monochrome bases remain reachable');
         await context.close();
     } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exit(1); });

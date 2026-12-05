@@ -11,6 +11,25 @@ const scale = async photo => photo.evaluate(element => {
     return box.width / element.offsetWidth;
 });
 
+// The hero is one colour group photo; the homepage navigation appears only once the hero has scrolled past.
+async function assertGroupHero(page, width) {
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    await page.waitForTimeout(400);
+    const image = page.locator('#top .hero-group__img');
+    assert.equal(await page.locator('#top .photo-reveal, #top [data-photo-treatment]').count(), 0, `${width}: hero photo is in colour`);
+    assert(await image.isVisible(), `${width}: hero group photo is visible`);
+    assert.equal(await image.evaluate(e => e.complete && e.naturalWidth > 0), true, `${width}: hero group photo loads`);
+    assert.equal(await image.evaluate(e => getComputedStyle(e).filter), 'none', `${width}: hero photo has no filter`);
+    const nav = page.locator('header.nav.nav--homepage');
+    assert.equal(await nav.evaluate(el => el.classList.contains('is-revealed')), false, `${width}: navigation hidden at the top`);
+    assert((await nav.boundingBox()).y + (await nav.boundingBox()).height <= 1, `${width}: navigation is out of view at the top`);
+    await page.evaluate(() => scrollTo({ top: document.getElementById('top').getBoundingClientRect().bottom + scrollY + 200, behavior: 'instant' }));
+    await page.waitForFunction(() => document.querySelector('header.nav--homepage').classList.contains('is-revealed'));
+    await page.waitForTimeout(500);
+    assert((await nav.boundingBox()).y >= -1, `${width}: navigation revealed after the hero`);
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+}
+
 (async () => {
     const browser = await chromium.launch();
     try {
@@ -60,12 +79,7 @@ const scale = async photo => photo.evaluate(element => {
             await page.emulateMedia({ reducedMotion: 'reduce' });
             await page.waitForTimeout(100);
             assert(Math.abs(await scale(photo) - 1) < .01, 'runtime reduced motion restores full size');
-            assert.equal(await page.locator('.hero__photo').count(), 2);
-            for (const image of await page.locator('.hero__photo').all()) {
-                assert(await image.isVisible(), `${width}: both hero photos are visible`);
-                assert.equal(await image.evaluate(e => getComputedStyle(e).animationName), 'none');
-            }
-            assert.equal(await page.locator('.audience-panel .pill').count(), 3);
+            await assertGroupHero(page, width);
             assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, `${width}: horizontal overflow`);
             assert.deepEqual(errors, []);
             if (screenshots && [1440, 390].includes(width)) {
@@ -73,18 +87,19 @@ const scale = async photo => photo.evaluate(element => {
                 await page.evaluate(() => { document.activeElement.blur(); scrollTo({ top: 0, behavior: 'instant' }); });
                 await page.screenshot({ path: path.join(out, `${width}.png`), fullPage: true });
             }
-            console.log(`${width}: scroll growth/reversal, stable layout, full-size frame, keyboard reveal, both photos and reduced motion pass`);
+            console.log(`${width}: scroll growth/reversal, stable layout, full-size frame, keyboard reveal, group hero photo and reduced motion pass`);
             await context.close();
         }
         const context = await browser.newContext({ ignoreHTTPSErrors: true, javaScriptEnabled: false, viewport: { width: 390, height: 1000 } });
         const page = await context.newPage();
         await page.goto(baseUrl);
-        assert.equal(await page.locator('.hero__photo:visible').count(), 2);
+        assert.equal(await page.locator('.hero-group__img:visible').count(), 1);
+        assert.equal(await page.locator('header.nav').evaluate(el => getComputedStyle(el).position), 'sticky', 'no JavaScript: navigation is a normal sticky bar');
         const photo = page.locator('.distilled-evidence__photo .photo-reveal').first();
         assert.equal(await scale(photo), 1, 'no JavaScript leaves the full-size photograph visible');
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
         await context.close();
-        console.log('No JavaScript: both hero photos and full-size group photograph remain visible');
+        console.log('No JavaScript: group hero photo and full-size group photograph remain visible');
     } finally {
         await browser.close();
     }

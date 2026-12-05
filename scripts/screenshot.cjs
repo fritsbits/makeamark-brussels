@@ -26,10 +26,17 @@ fs.mkdirSync(out, { recursive: true });
                 await document.fonts.ready;
             });
             assert.equal(await page.locator('h1').count(), 1);
-            assert.equal(await page.locator('.audience-panel').count(), 3);
+            assert.equal(await page.locator('#top .hero-group__img').isVisible(), true, `${name}: colour group photo in the hero`);
+            assert.equal(await page.locator('#top [data-photo-treatment]').count(), 0, `${name}: hero photo is in colour`);
+            const homeNav = page.locator('header.nav.nav--homepage');
+            assert.equal(await homeNav.evaluate(el => el.classList.contains('is-revealed')), false, `${name}: navigation hidden at the top`);
             const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
             assert.equal(overflow, 0, `${name}: horizontal overflow`);
             if (name === 'mobile') {
+                // The homepage navigation appears once the hero has scrolled past.
+                await page.evaluate(() => scrollTo({ top: document.getElementById('top').getBoundingClientRect().bottom + scrollY + 200, behavior: 'instant' }));
+                await page.waitForFunction(() => document.querySelector('header.nav--homepage').classList.contains('is-revealed'));
+                await page.waitForTimeout(400);
                 const toggle = page.getByRole('button', { name: 'Menu', exact: true });
                 await toggle.click();
                 assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
@@ -41,7 +48,7 @@ fs.mkdirSync(out, { recursive: true });
             }
             assert.equal(await page.getByRole('heading', { name: 'How it works', exact: true }).count(), 0);
             assert.equal(await page.locator('.faq__item, .strip__list').count(), 0);
-            assert.equal(await page.locator('.photo-reveal').count(), 13);
+            assert.equal(await page.locator('.photo-reveal').count(), 10);
             const photo = page.locator('.photo-reveal').first();
             await page.waitForFunction(() => !document.querySelector('.photo-reveal').disabled);
             await photo.focus();
@@ -79,7 +86,7 @@ fs.mkdirSync(out, { recursive: true });
             assert.equal(await page.locator('input[name="name"]').inputValue(), 'Validation check');
             assert.equal(await page.locator('input[name="email"]').inputValue(), 'invalid');
             assert.deepEqual(errors, [], `${name}: browser errors`);
-            console.log(`${name}: navigation, six images, keyboard reveal and audience/application routes passed; overflow ${overflow}px; ${out}/${name}.png`);
+            console.log(`${name}: navigation, hero image, ten gallery photos, keyboard reveal and audience/application routes passed; overflow ${overflow}px; ${out}/${name}.png`);
             await context.close();
         }
     } finally {

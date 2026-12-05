@@ -1,5 +1,11 @@
 # Cascade change log
 
+- 2026-12-06: The homepage hero is now the 2026 group photo in colour, on the outer edges of the white edition card, with "Make a Mark Brussels" in Headline Red across its bottom edge and the introduction centred below. The navigation stays out of sight until the hero has scrolled past. The group photo left the day gallery, so it shows once. The headline "Design and creativity are for everyone" and the two archive photos no longer appear on the homepage. Owner picked variant B1 with B2's intro and navigation from seven prototypes. [Group-photo hero](build/63-homepage-group-hero.md).
+
+- 2026-12-05: Moved the reds to the hue of Ines' flower centre (`#F0694B`, about 11°). Marker Red is now `#B44F38` (was `#C33F40`) and Headline Red `#CC5237` (was `#D14B4C`). Same saturation and luminance as before, so every contrast ratio is unchanged. Updated `DESIGN.md` and the tokens.
+
+- 2026-12-05: On desktop, Ines' flower leads the edition card: up to 400px wide, turned -9°, its top reaching 72px out of the card. The card keeps its height. Owner picked F3 "big tilted corner" from three prototypes. [Edition card](build/58-homepage-edition-flower.md).
+
 - 2026-12-05: Fixed the audit findings. Small text on red (date lockup, hero introductions, footer wordmark) now uses Paper Cream Light (4.78:1 instead of 4.04:1), and organiser names use Marker Red. axe reports no violations on the six public pages at 1440 and 390px. Tailwind no longer scans the unused Flux Pro stubs: CSS goes from 63 to 53 KB gzip; no removed class appears on any rendered page. Loose font sizes and radii became tokens (`--fs-page-title`, `--fs-feature`, `--fs-h4`, `--fs-display-sm`) and are recorded in [DESIGN.md](../../DESIGN.md).
 
 - 2026-12-05: Removed the local Riso tool (`/tools/riso`) at the owner's request, together with the unused Riso photo treatment: engine, preset, `photos:build` step and generated images. Public photos keep the monochrome treatment. [Tool record](build/10-risoprint-tool.md), [photo treatments](build/11-site-photo-treatments.md).
@@ -1064,8 +1070,3 @@ Append one dated, concise entry whenever the synthesis changes.
   to the left and right photo edges, overlapping the photo. The next button
   slides out once when the carousel enters view. Updated the carousel record.
   [Implementation record](build/17-homepage-photo-carousel.md).
-
-- 2026-12-05: Moved the reds to the hue of Ines' flower centre (`#F0694B`, about 11°).
-  Marker Red is now `#B44F38` (was `#C33F40`) and Headline Red `#CC5237` (was
-  `#D14B4C`). Same saturation and luminance as before, so every contrast ratio
-  is unchanged. Updated `DESIGN.md` and the tokens.
