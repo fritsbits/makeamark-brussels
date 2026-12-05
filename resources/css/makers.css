@@ -15,7 +15,7 @@
 .audience-page:is(.organisations-page, .volunteers-page) .audience-hero { grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); align-items:start; }
 .audience-page:is(.organisations-page, .volunteers-page) .audience-hero__heading { grid-column:1; grid-row:1; min-width:0; }
 .audience-page:is(.organisations-page, .volunteers-page) .audience-hero__support { grid-column:2; grid-row:1; display:flex; flex-direction:column; align-self:stretch; gap:36px; min-width:0; }
-.edition-date { display:grid; width:max-content; max-width:100%; gap:10px; color:var(--cream); text-decoration:none; --date-weekday-size:24px; --date-day-size:52px; --date-copy-size:18px; }
+.edition-date { display:grid; width:max-content; max-width:100%; gap:10px; color:var(--cream-light); text-decoration:none; --date-weekday-size:24px; --date-day-size:52px; --date-copy-size:18px; }
 .edition-date__weekday { display:block; padding-bottom:9px; border-bottom:1px solid var(--cream-rule); font:600 var(--date-weekday-size)/1.35 var(--font-body); }
 .edition-date__row { display:flex; align-items:center; gap:14px; }
 .edition-date__day { font:600 var(--date-day-size)/.9 var(--font-display); }
@@ -29,8 +29,8 @@
 .audience-page.makers-page .audience-hero__details { display:grid; justify-items:start; gap:24px; margin-top:auto; }
 .audience-page:is(.organisations-page, .volunteers-page) .audience-hero__details { display:grid; justify-items:start; gap:24px; margin-top:auto; }
 .audience-page .audience-hero__intro { grid-column:2; margin:0; max-width:43ch; }
-.audience-page.makers-page .audience-hero__intro { grid-column:auto; align-self:start; color:var(--cream); font-size:var(--fs-lead); line-height:1.4; }
-.audience-page:is(.organisations-page, .volunteers-page) .audience-hero__intro--lead { grid-column:auto; align-self:start; color:var(--cream); font-size:var(--fs-lead); line-height:1.4; }
+.audience-page.makers-page .audience-hero__intro { grid-column:auto; align-self:start; color:var(--cream-light); font-size:var(--fs-lead); line-height:1.4; }
+.audience-page:is(.organisations-page, .volunteers-page) .audience-hero__intro--lead { grid-column:auto; align-self:start; color:var(--cream-light); font-size:var(--fs-lead); line-height:1.4; }
 .audience-page .audience-hero > p:not(.audience-hero__intro) { grid-column:2; margin:0; }
 .audience-page .audience-hero .pill { --pill-base-fill:var(--cream-light); --pill-base-label:var(--red); --pill-outline:var(--cream-light); --pill-sweep-fill:var(--red); --pill-sweep-label:var(--cream-light); --pill-focus-ring:var(--cream-light); justify-self:start; margin:0; color:var(--red); background:var(--cream-light); border-color:var(--cream-light); }
 .audience-page .audience-hero > .pill { grid-column:2; }

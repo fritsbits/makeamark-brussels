@@ -13,41 +13,61 @@ colors:
   duotone-tint: "rgba(121, 26, 27, 0.3)"
 typography:
   homepage-display:
-    fontFamily: "Big Shoulders Display, Impact, sans-serif"
+    fontFamily: "Big Shoulders Display, Big Shoulders Display fallback: Arial, Impact, sans-serif"
     fontSize: "clamp(72px, 10.5vw, 150px)"
     fontWeight: 600
     lineHeight: 0.92
     letterSpacing: "0.01em"
   display:
-    fontFamily: "Big Shoulders Display, Impact, sans-serif"
+    fontFamily: "Big Shoulders Display, Big Shoulders Display fallback: Arial, Impact, sans-serif"
     fontSize: "clamp(56px, 9vw, 118px)"
     fontWeight: 600
     lineHeight: 0.92
     letterSpacing: "0.01em"
   headline:
-    fontFamily: "Big Shoulders Display, Impact, sans-serif"
+    fontFamily: "Big Shoulders Display, Big Shoulders Display fallback: Arial, Impact, sans-serif"
     fontSize: "clamp(40px, 6vw, 78px)"
     fontWeight: 600
     lineHeight: 0.92
     letterSpacing: "0.01em"
   application-heading:
-    fontFamily: "Big Shoulders Display, Impact, sans-serif"
+    fontFamily: "Big Shoulders Display, Big Shoulders Display fallback: Arial, Impact, sans-serif"
     fontSize: "clamp(2rem, 5vw, 4.25rem)"
     fontWeight: 600
     lineHeight: 0.98
+  page-title:
+    fontFamily: "Big Shoulders Display, Big Shoulders Display fallback: Arial, Impact, sans-serif"
+    fontSize: "clamp(56px, 9vw, 110px)"
+    fontWeight: 600
+    lineHeight: 0.92
+  feature-title:
+    fontFamily: "Big Shoulders Display, Big Shoulders Display fallback: Arial, Impact, sans-serif"
+    fontSize: "clamp(44px, 5vw, 68px)"
+    fontWeight: 600
+    lineHeight: 0.94
   title:
-    fontFamily: "Big Shoulders Display, Impact, sans-serif"
+    fontFamily: "Big Shoulders Display, Big Shoulders Display fallback: Arial, Impact, sans-serif"
     fontSize: "clamp(26px, 3vw, 34px)"
     fontWeight: 600
     lineHeight: 0.92
     letterSpacing: "0.01em"
+  question:
+    fontFamily: "Big Shoulders Display, Big Shoulders Display fallback: Arial, Impact, sans-serif"
+    fontSize: "clamp(20px, 2.2vw, 28px)"
+    fontWeight: 600
+    lineHeight: 1
+  display-small:
+    fontFamily: "Big Shoulders Display, Big Shoulders Display fallback: Arial, Impact, sans-serif"
+    fontSize: "22px"
+    fontWeight: 600
+    lineHeight: 1
   numeral:
-    fontFamily: "Big Shoulders Display, Impact, sans-serif"
+    fontFamily: "Big Shoulders Display, Big Shoulders Display fallback: Arial, Impact, sans-serif"
     fontSize: "clamp(48px, 5vw, 64px)"
     fontWeight: 300
     lineHeight: 0.92
   process-numeral:
-    fontFamily: "Big Shoulders Display, Impact, sans-serif"
+    fontFamily: "Big Shoulders Display, Big Shoulders Display fallback: Arial, Impact, sans-serif"
     fontSize: "clamp(72px, 7vw, 104px)"
     fontWeight: 300
     lineHeight: 1
@@ -151,7 +171,7 @@ The hand-drawn Brussels logo is the one human mark among the type.
 A print palette: red does the shouting, warm ink does the reading, cream is the paper.
 
 ### Primary
-- **Marker Red** (`marker-red`): the main ink. Fills the red blocks, the footer, solid pills, the mobile menu button, and the photo-strip focus ring and scrollbar. Text inside a red block is cream.
+- **Marker Red** (`marker-red`): the main ink. Fills the red blocks, the footer, solid pills, the mobile menu button, and the photo-strip focus ring and scrollbar. Display text inside a red block is Paper Cream; smaller text (the date lockup, hero introductions, footer wordmark) is Paper Cream Light, because Paper Cream reaches only 4.04:1 on Marker Red. Organiser names on Paper Cream Light also use Marker Red (4.78:1).
 - **Headline Red** (`headline-red`): a slightly brighter red for display type, numerals, FAQ questions, and the wordmark on cream. It also supplies `--red-surface` for the homepage process-number panels. At 3.45:1 on cream it is for large text only; small cream text does not appear on the lighter red panels.
 
 ### Neutral
@@ -185,12 +205,15 @@ A friendly, open geometric sans carries the explanations.
 
 ### Hierarchy
 - **Display** (600, `clamp(56px, 9vw, 118px)`, 0.92): the homepage hero is left aligned and capped at 13ch, paired with the photo collage on desktop.
+- **Page title** (600, `--fs-page-title`, `clamp(56px, 9vw, 110px)`): the h1 on audience, application and privacy pages.
 - **Headline** (600, `clamp(40px, 6vw, 78px)`, 0.92): section headings such as "Info for Makers" and "FAQ".
-- **Title** (600, `clamp(26px, 3vw, 34px)`, 0.92): step titles. FAQ questions use the same face at `clamp(20px, 2.2vw, 28px)`.
-- **Numeral** (300, `clamp(48px, 5vw, 64px)`): zero-padded step and FAQ numbers ("01", "02"), light weight against the semibold titles.
+- **Feature title** (600, `--fs-feature`, `clamp(44px, 5vw, 68px)`, 0.94): the event-day step on the application receipt.
+- **Title** (600, `clamp(26px, 3vw, 34px)`, 0.92): step titles. FAQ questions use the same face at `--fs-h4` (`clamp(20px, 2.2vw, 28px)`).
+- **Display small** (600, `--fs-display-sm`, 22px, 1): the nav and footer wordmarks and the organiser names.
+- **Numeral** (300, `clamp(48px, 5vw, 64px)`): zero-padded step and FAQ numbers ("01", "02"), light weight against the semibold titles. On narrow screens FAQ numbers drop to the Title size.
 - **Process numeral** (300, `clamp(72px, 7vw, 104px)`, 1): homepage process numbers on lighter-red panels; uses `--fs-process-num`.
 - **Body** (400, 17px, 1.6): all prose. The hero intro rises to `clamp(16px, 1.4vw, 19px)`. Measure stays between 560 and 680px.
-- **Lead** (300, `--fs-lead`, 1.4): the makers-page hero introduction, in Paper Cream.
+- **Lead** (300, `--fs-lead`, 1.4): the audience-page hero introductions, in Paper Cream Light.
 - **Commitment lead** (300, `--fs-lead`, 1.4): the paragraph beneath “What you commit to,” in Ink Brown.
 - **Audience form** (17px / 1.6): labels use 600, answers and validation errors use 400. Secondary guidance, privacy and sending copy use Ink Brown and the reading text's 300 weight at the same size.
 - **Label** (600, 12px, 0.12em tracking, uppercase): kickers, nav links, footer links, and pill text.

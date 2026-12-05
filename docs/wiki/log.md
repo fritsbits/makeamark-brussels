@@ -1,5 +1,7 @@
 # Cascade change log
 
+- 2026-12-05: Fixed the audit findings. Small text on red (date lockup, hero introductions, footer wordmark) now uses Paper Cream Light (4.78:1 instead of 4.04:1), and organiser names use Marker Red. axe reports no violations on the six public pages at 1440 and 390px. Tailwind no longer scans the unused Flux Pro stubs: CSS goes from 63 to 53 KB gzip; no removed class appears on any rendered page. Loose font sizes and radii became tokens (`--fs-page-title`, `--fs-feature`, `--fs-h4`, `--fs-display-sm`) and are recorded in [DESIGN.md](../../DESIGN.md).
+
 - 2026-12-05: Removed the local Riso tool (`/tools/riso`) at the owner's request, together with the unused Riso photo treatment: engine, preset, `photos:build` step and generated images. Public photos keep the monochrome treatment. [Tool record](build/10-risoprint-tool.md), [photo treatments](build/11-site-photo-treatments.md).
 
 - 2026-12-05: Solumob case-study images now load as responsive WebP variants instead of full JPEGs; the case hero uses a cropped top of the website screenshot. Measured on the production build: `/makers` image bytes 342 KB to 94 KB, case-study LCP image 179 KB to 83 KB. The homepage hero photo loads with high priority. [Case study](build/47-solumob-case-study.md).

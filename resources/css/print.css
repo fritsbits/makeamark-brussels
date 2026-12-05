@@ -1,3 +1,4 @@
+/* impeccable-disable design-system-font-size, design-system-color -- print output uses paper-black and point sizes, not the screen palette */
 /* One print stylesheet for the team briefing and the Maker sheet (admin). */
 @layer components {
 .print-page { min-height: 100vh; margin: 0; background: var(--cream-light); color: var(--ink); font-family: var(--font-body); font-size: var(--fs-body); line-height: 1.5; }
