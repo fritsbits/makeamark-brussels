@@ -36,18 +36,29 @@ function showError(form) {
     region.focus();
 }
 
-export function verifyApplicationForm(form) {
-    const host = form.querySelector('[data-application-verification]');
-    if (host.dataset.enabled !== 'true') return Promise.resolve();
+// How long a send waits for a verdict. An interactive challenge stops this clock; Turnstile then times out itself.
+export const VERIFY_TIMEOUT = 30000;
+
+function enabled(form) {
+    return form.querySelector('[data-application-verification]').dataset.enabled === 'true';
+}
+
+function stateFor(form) {
     let state = states.get(form);
     if (!state) {
         state = {};
         states.set(form, state);
     }
+    return state;
+}
+
+// One Turnstile execution. The token lands in the form; a late answer after a timeout still counts.
+function run(form) {
+    const state = stateFor(form);
     if (state.pending) return state.pending;
+    const host = form.querySelector('[data-application-verification]');
     const token = form.querySelector('[name="cf-turnstile-response"]');
     token.value = '';
-    form.querySelector('[data-verification-error]').hidden = true;
     state.pending = (async () => {
         const api = await loadTurnstile();
         if (!host.dataset.sitekey) throw new Error(message);
@@ -56,17 +67,11 @@ export function verifyApplicationForm(form) {
                 if (!state.finish) return;
                 clearTimeout(state.timer);
                 state.finish = null;
-                if (typeof value === 'string' && value.length > 0) {
-                    token.value = value;
-                    resolve();
-                } else {
-                    token.value = '';
-                    reject(new Error(message));
-                }
+                token.value ? resolve() : reject(new Error(message));
             };
             state.finish = finish;
-            state.timer = setTimeout(() => finish(), 120000);
-            const fail = () => { state.finish?.(); return true; };
+            state.timer = setTimeout(() => finish(), VERIFY_TIMEOUT);
+            const fail = () => { token.value = ''; state.finish?.(); return true; };
             if (state.widget === undefined) {
                 state.widget = api.render(host, {
                     sitekey: host.dataset.sitekey,
@@ -74,20 +79,46 @@ export function verifyApplicationForm(form) {
                     execution: 'execute', appearance: 'interaction-only',
                     size: host.getBoundingClientRect().width < 300 ? 'compact' : 'flexible',
                     'response-field': false, 'refresh-expired': 'manual', 'refresh-timeout': 'manual', retry: 'never',
-                    callback: value => state.finish?.(value),
-                    'error-callback': fail, 'expired-callback': fail, 'timeout-callback': fail,
+                    callback: value => {
+                        token.value = typeof value === 'string' ? value : '';
+                        state.finish?.();
+                    },
+                    'before-interactive-callback': () => clearTimeout(state.timer),
+                    'error-callback': fail, 'timeout-callback': fail,
+                    // An expired token is cleared, so the next send asks for a fresh one.
+                    'expired-callback': () => { token.value = ''; state.prepared = false; state.finish?.(); },
                 });
             } else {
                 api.reset(state.widget);
             }
             api.execute(state.widget);
         });
-    })().catch(error => {
+    })().finally(() => { state.pending = null; });
+    return state.pending;
+}
+
+// Verifies before the visitor presses send, once they reach the end of the form. Failures stay quiet; sending retries.
+export function prepareApplicationVerification(form) {
+    if (!enabled(form) || posting.has(form)) return;
+    const state = stateFor(form);
+    if (state.prepared) return;
+    state.prepared = true;
+    run(form).catch(() => {});
+}
+
+export async function verifyApplicationForm(form) {
+    if (!enabled(form)) return;
+    const token = form.querySelector('[name="cf-turnstile-response"]');
+    form.querySelector('[data-verification-error]').hidden = true;
+    const pending = stateFor(form).pending;
+    try {
+        if (pending) await pending;
+        if (!token.value) await run(form);
+    } catch (error) {
         token.value = '';
         showError(form);
         throw error;
-    }).finally(() => { state.pending = null; });
-    return state.pending;
+    }
 }
 
 export async function submitVerifiedApplication(form, submitter) {
@@ -110,13 +141,15 @@ export async function submitVerifiedApplication(form, submitter) {
 
 export function resetApplicationVerification(form) {
     posting.delete(form);
-    const state = states.get(form);
-    state?.finish?.();
     const token = form.querySelector('[name="cf-turnstile-response"]');
     if (token) token.value = '';
+    const state = states.get(form);
+    if (state) state.prepared = false;
+    state?.finish?.();
 }
 
 if (typeof window !== 'undefined') {
     window.submitVerifiedApplication = submitVerifiedApplication;
     window.resetApplicationVerification = resetApplicationVerification;
+    window.prepareApplicationVerification = prepareApplicationVerification;
 }

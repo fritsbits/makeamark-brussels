@@ -100,6 +100,9 @@
 .audience-page .application-form__submit { display:inline-flex; justify-content:center; align-items:center; border-radius:var(--radius-pill); height:auto; min-height:52px; max-width:100%; padding:14px 22px; white-space:normal; background-color:var(--red); color:var(--cream-light); border:1px solid var(--red); box-shadow:none; }
 .audience-page .application-form__submit:hover { background-color:var(--ink); border-color:var(--ink); }
 .audience-page .application-form__submit:disabled { cursor:wait; opacity:.7; }
+/* Sending is progress, not unavailability: the button keeps full colour and shows a spinner. */
+.audience-page .application-form__submit[aria-busy="true"] { gap:10px; opacity:1; cursor:progress; background-color:var(--red); border-color:var(--red); }
+.audience-page .application-form__spinner { flex:none; width:18px; height:18px; }
 .audience-page .application-form__sending { margin-top:14px; color:var(--ink-brown); font-size:var(--reading-size); }
 .audience-page .application-form__summary { border:2px solid var(--error); border-radius:var(--radius-card); background-color:var(--cream-light); padding:20px; margin-bottom:20px; font-size:var(--reading-size); overflow-wrap:anywhere; }
 .audience-page .application-form__summary[hidden] { display:none; }

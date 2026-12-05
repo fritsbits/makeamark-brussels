@@ -93,3 +93,69 @@ test('pageshow reset permits another attempt without reusing a token', async () 
     s.widgets[0].callback('new'); await b;
     assert.equal(form.submits, 2);
 });
+
+test('a prepared token is used at send without another challenge', async () => {
+    const s = await setup(); const form = s.form();
+    s.module.prepareApplicationVerification(form);
+    s.module.prepareApplicationVerification(form);
+    assert.equal(s.scripts.length, 1);
+    s.ready(); await flush();
+    s.widgets[0].callback('early'); await flush();
+    assert.equal(form.error.hidden, true);
+    await s.module.submitVerifiedApplication(form);
+    assert.deepEqual(s.api.executions, [0]);
+    assert.equal(form.token.value, 'early');
+    assert.equal(form.submits, 1);
+});
+
+test('send waits for a preparation that is still running', async () => {
+    const s = await setup(); const form = s.form();
+    s.module.prepareApplicationVerification(form);
+    s.ready(); await flush();
+    const send = s.module.submitVerifiedApplication(form); await flush();
+    assert.equal(form.submits, 0);
+    s.widgets[0].callback('late'); await send;
+    assert.deepEqual(s.api.executions, [0]);
+    assert.equal(form.submits, 1);
+});
+
+test('a failed preparation stays quiet and send asks again', async () => {
+    const s = await setup(); const form = s.form();
+    s.module.prepareApplicationVerification(form);
+    s.ready(); await flush();
+    s.widgets[0]['error-callback'](); await flush();
+    assert.equal(form.error.hidden, true);
+    const send = s.module.submitVerifiedApplication(form); await flush();
+    s.widgets[0].callback('second'); await send;
+    assert.deepEqual(s.api.executions, [0, 0]);
+    assert.equal(form.submits, 1);
+});
+
+test('an expired prepared token is replaced at send', async () => {
+    const s = await setup(); const form = s.form();
+    s.module.prepareApplicationVerification(form);
+    s.ready(); await flush();
+    s.widgets[0].callback('stale'); await flush();
+    s.widgets[0]['expired-callback']();
+    assert.equal(form.token.value, '');
+    const send = s.module.submitVerifiedApplication(form); await flush();
+    s.widgets[0].callback('fresh'); await send;
+    assert.equal(form.token.value, 'fresh');
+    assert.equal(form.submits, 1);
+});
+
+test('send gives up after the timeout, unless a challenge is waiting for the visitor', async t => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const s = await setup(); const form = s.form();
+    const slow = s.module.submitVerifiedApplication(form);
+    s.ready(); await flush();
+    const rejected = assert.rejects(slow);
+    t.mock.timers.tick(s.module.VERIFY_TIMEOUT + 1); await rejected;
+    assert.equal(form.error.hidden, false);
+    const interactive = s.module.submitVerifiedApplication(form); await flush();
+    s.widgets[0]['before-interactive-callback']();
+    t.mock.timers.tick(s.module.VERIFY_TIMEOUT * 2); await flush();
+    assert.equal(form.submits, 0);
+    s.widgets[0].callback('solved'); await interactive;
+    assert.equal(form.submits, 1);
+});

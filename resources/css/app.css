@@ -336,6 +336,8 @@ img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 p { margin: 0 0 1em; }
 h1, h2, h3 { margin: 0; }
+/* Alpine-controlled elements stay hidden until Alpine starts. */
+[x-cloak] { display: none !important; }
 
 
 }

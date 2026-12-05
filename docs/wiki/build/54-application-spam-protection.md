@@ -6,6 +6,7 @@ sources:
   - "evidence/application-spam-account-setup.md"
   - "evidence/application-spam-verification.md"
   - "../../../app/Services/TurnstileVerifier.php"
+  - "../../../resources/js/application-spam-protection.js"
   - "https://www.cloudflare.com/turnstile-privacy-policy/"
   - "../../raw/2026-11-26-application-spam-request.md"
   - "../../superpowers/plans/2026-11-26-application-spam-protection.md"
@@ -17,7 +18,7 @@ sources:
   - "https://developers.cloudflare.com/turnstile/get-started/"
   - "https://developers.cloudflare.com/turnstile/get-started/server-side-validation/"
 phase: Build
-updated: 2026-11-26
+updated: 2026-12-05
 status: deployed and enabled; live acceptance and rejection verified; observation and live POST replay remain
 ---
 
@@ -85,8 +86,9 @@ Technical choices follow the owner-requested implementation plan:
 - Add a separate signed `_form_started` token with session, edition, audience,
   nonce and server issue time. Require an age of at least 3 seconds. Preserve
   the existing replay-token format and lifetime; never trust a browser timestamp.
-- Use one Managed Turnstile widget with execution at submission, rather than
-  spending its token's lifetime while someone writes a long application. Set
+- Use one Managed Turnstile widget. Execute it when the send area comes into
+  view, not at page load, so a long application does not spend the token's
+  lifetime. An expired token is cleared and replaced at send. Set
   `action` to `application_<audience>` and verify it with the expected hostname
   and `success` on the server. Cloudflare requires server validation; its tokens
   expire after five minutes. [Validation](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/);
@@ -108,6 +110,28 @@ Technical choices follow the owner-requested implementation plan:
 Turnstile requires JavaScript. Add explicit no-JavaScript/blocked-script guidance
 and the existing contact route. This changes the earlier no-JavaScript form
 submission behavior; automated and running checks must cover that case.
+
+## Send feedback
+
+Owner report, 5 December 2026: after pressing send on the live form, nothing seemed to happen for a long time.
+Locally, without Turnstile and Resend, the post and redirect took about 300 ms.
+Live, the browser loaded the Turnstile script and ran the challenge only after the click.
+The server then verified the token and sent the receipt mail before redirecting.
+The sending note sat below the button, outside the viewport when the button was at the bottom of the screen.
+
+Changes:
+
+- Verification runs when the send area comes near the viewport.
+  With Cloudflare's test keys, the post left 25 ms after the click.
+  A failed early attempt stays silent; sending tries again and shows the error if that fails.
+- An interactive challenge now appears in the send area before the click.
+  While it waits for the visitor, the 30-second send timeout (was 120 seconds) is paused.
+- The send button keeps its colour, shows a spinner and the send area scrolls into view.
+  After 8 seconds the note says the application is still on its way.
+- Not changed: the receipt mail is still sent inside the request.
+  Moving it to a queue or `defer()` is an open owner decision.
+
+[Browser tests](../../../tests/js/application-spam-protection.test.js).
 
 ## Delivery and remaining work
 

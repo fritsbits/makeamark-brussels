@@ -1,5 +1,7 @@
 # Cascade change log
 
+- 2026-12-05: Application forms give feedback sooner after send. Spam verification now runs when the send area comes into view, so the post usually leaves at once. The button shows a spinner, the send area scrolls into view, and after 8 seconds a note says the application is still on its way. The verification timeout is 30 seconds instead of 120. The receipt mail still goes out inside the request. [Send feedback](build/54-application-spam-protection.md#send-feedback).
+
 - 2026-12-05: The homepage card "The 2027 edition" now fills the viewport and closes with a "Hosted by" row: the Impact House logo with "Daytime venue" and the Beursschouwburg logo with "Evening venue". Logos are monochrome and show their colours on hover. The page no longer scrolls 2px sideways while the card is expanded. [Build note 62](build/62-homepage-partner-logos.md), D-004.
 
 - 2026-12-05: "The people behind Make a Mark" now shows the four organisers as black-and-white portraits, pinned as tilted prints beside the intro and contact button. The name list and the Brussels logo left this section. Photo permissions are still open. [Build note 61](build/61-homepage-organiser-portraits.md)

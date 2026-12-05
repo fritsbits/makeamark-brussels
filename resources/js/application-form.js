@@ -4,6 +4,8 @@
 export const MIN_PHONE_DIGITS = 8;
 export const COUNTER_THRESHOLD = 0.8;
 export const COUNTER_MIN_LIMIT = 2000;
+/** After this long, the sending note says the application is still on its way. */
+export const SLOW_SEND_MS = 8000;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const BARE_DOMAIN = /^[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+(?::\d+)?(?:[/?#]\S*)?$/u;
 const DRAFT_SKIP = /^(_|cf-turnstile-response$|website_confirmation$)/;
@@ -62,6 +64,8 @@ function isChecked(control) {
 export function applicationForm() {
     return {
         submitting: false,
+        slow: false,
+        slowTimer: null,
         flagged: new Set(),
         timer: null,
 
@@ -77,11 +81,40 @@ export function applicationForm() {
             form.addEventListener('change', event => this.onChange(event));
             form.addEventListener('click', event => this.onSummaryClick(event));
             form.addEventListener('submit', event => this.onSubmit(event));
+            this.prepareNearSend();
         },
 
         pageshow() {
-            this.submitting = false;
+            this.stopSending();
             window.resetApplicationVerification?.(this.$el);
+            this.prepareNearSend();
+        },
+
+        // Spam verification starts once the send area comes near, so pressing send rarely waits for it.
+        prepareNearSend() {
+            const area = this.$el.querySelector('[data-send-area]');
+            const prepare = () => window.prepareApplicationVerification?.(this.$el);
+            if (!area || !('IntersectionObserver' in window)) return prepare();
+            const observer = new IntersectionObserver(entries => {
+                if (!entries.some(entry => entry.isIntersecting)) return;
+                observer.disconnect();
+                prepare();
+            }, { rootMargin: '0px 0px 50% 0px' });
+            observer.observe(area);
+        },
+
+        startSending() {
+            this.submitting = true;
+            this.slow = false;
+            clearTimeout(this.slowTimer);
+            this.slowTimer = setTimeout(() => { this.slow = true; }, SLOW_SEND_MS);
+            // The note sits below the button, often below the fold: bring the whole send area into view.
+            this.$nextTick(() => this.$el.querySelector('[data-send-area]')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+        },
+        stopSending() {
+            clearTimeout(this.slowTimer);
+            this.submitting = false;
+            this.slow = false;
         },
 
         // Everything validated in one pass, in page order.
@@ -235,9 +268,9 @@ export function applicationForm() {
             this.items().forEach(item => { this.normalise(item); this.show(item, this.message(item)); });
             this.$el.querySelector('[data-verification-error]')?.setAttribute('hidden', '');
             if (this.refreshSummary(true) > 0) return;
-            this.submitting = true;
+            this.startSending();
             try { await window.submitVerifiedApplication(this.$el, event.submitter); }
-            catch { this.submitting = false; }
+            catch { this.stopSending(); }
         },
 
         // Draft saving: this tab only, never the hidden, token or spam fields.
