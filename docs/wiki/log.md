@@ -1,5 +1,7 @@
 # Cascade change log
 
+- 2026-12-05: The Solumob case-study invitation on `/makers` and `/organisations` is now a rounded cream block, aligned with the other blocks, with a fan of three Solumob designs next to the text. The earlier rule line, which ran wider than the text, is gone. [Case study links](build/47-solumob-case-study.md).
+
 - 2026-12-05: Removed the "Your answers" summary and print control from the organisation confirmation page; the owner found it unnecessary. G-08 and B-046 now record the removal. [Plan](build/51-gwen-form-requests.md).
 
 - 2026-12-05: The application section on `/makers`, `/organisations` and `/volunteers` now sits on a full-bleed white band. Layout and cream fields are unchanged. Picked from three prototypes (split on white, centred column, cream form card); the prototype lives on branch `prototype/application-band-variants`. [Design note](../../DESIGN.md). The red hero on the same pages now runs full-bleed and flush against the navigation, without rounded corners.
