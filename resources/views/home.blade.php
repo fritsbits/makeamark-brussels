@@ -64,6 +64,21 @@
                     <x-application-deadline :edition="$edition" class="edition__deadline" />
                 </div>
                 <img class="distilled-edition__flower" src="/images/flower-ines.640.webp" srcset="/images/flower-ines.320.webp 320w, /images/flower-ines.640.webp 640w" sizes="(max-width: 900px) 200px, 240px" alt="" width="640" height="765" loading="lazy" decoding="async">
+                @if (! empty($site['partners']))
+                    <div class="edition-partners">
+                        <p class="edition-partners__label">Hosted by</p>
+                        <ul class="edition-partners__list" role="list">
+                            @foreach ($site['partners'] as $partner)
+                                <li>
+                                    <a class="partners__link" href="{{ $partner['url'] }}" target="_blank" rel="noopener">
+                                        <img @class(['partners__logo', 'partners__logo--wide' => $partner['width'] / $partner['height'] > 4]) src="{{ $partner['logo'] }}" alt="{{ $partner['name'] }}" width="{{ $partner['width'] }}" height="{{ $partner['height'] }}" loading="lazy" decoding="async">
+                                    </a>
+                                    <span class="edition-partners__role">{{ $partner['role'] }}</span>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
             </div>
         </section>
 

@@ -9,6 +9,10 @@
     "number": "0468 111 978"
   },
   "globalSiteUrl": "https://www.letsmakeamark.org/",
+  "partners": [
+    { "name": "Impact House", "role": "Daytime venue", "url": "https://impacthouse.be/", "logo": "/images/partners/impact-house.svg", "width": 515, "height": 331 },
+    { "name": "Beursschouwburg", "role": "Evening venue", "url": "https://www.beursschouwburg.be/", "logo": "/images/partners/beursschouwburg.svg", "width": 2384, "height": 286 }
+  ],
   "firstEditionYear": 2016,
   "meta": {
     "title": "Make a Mark Brussels",

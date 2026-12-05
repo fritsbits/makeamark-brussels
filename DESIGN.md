@@ -267,6 +267,7 @@ sweep red. The prior audience-arrow translation is superseded by this treatment.
 The broadsheet's feature box: Marker Red, 18px radius, inset from the viewport, and padded generously.
 Headings inside are Paper Cream, and body text and links are Paper Cream Light.
 The homepage edition card is the one exception: a white block (see The Flower Exception) with a three-column row on desktop (title and date, body, flower) and, up to 900px, title, then date beside the flower, then the body.
+With partners, the card is at least one viewport high and closes with a "Hosted by" row on the same grid: label under the date column, logos with their role under the body column. Partner logos follow the photo rule: monochrome at rest, their own colours on hover or focus.
 
 ### Photography and photo strip
 

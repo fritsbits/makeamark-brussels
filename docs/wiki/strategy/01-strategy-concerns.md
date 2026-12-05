@@ -32,7 +32,7 @@ updated: 2026-12-02
 | --- | --- | --- | --- |
 | D-002 | What needs and journeys do youth-serving organisations and young people have? | Historic local reporting and artifacts inform hypotheses; they are not representative current research. | Validate needs directly with current applicants and young people. [Discovery register](../discovery/01-concerns.md) |
 | D-003 | What outcomes and constraints define success? | Owner selected review-ready applications as the site's candidate measure. | Define review-ready with reviewers, targets, and wider programme outcomes. [Strategy](../../ux/_strategy.md) |
-| D-004 | What is the confirmed venue plan for the 2027 edition? | The owner confirmed Impact House for the homepage. [2027 venue](../discovery/01-concerns.md#2027-venue). | Confirm the evening venue. |
+| D-004 | What is the confirmed venue plan for the 2027 edition? | The owner confirmed Impact House for the homepage. [2027 venue](../discovery/01-concerns.md#2027-venue). The homepage shows Beursschouwburg as evening venue by owner choice; see [Partner logos](../build/62-homepage-partner-logos.md). | Confirm the Beursschouwburg evening slot with the partner. |
 | D-005 | What data and behavior must the signup model support? | Owner confirmed Airtable will be retired and all its content imported into Laravel; selected the migrated Edition status as public phase source. | Inventory full export; map its existing status values to all three phases; define validation, consent, and retention. [Migration direction](../../raw/2026-10-18-laravel-data-migration-direction.md); [Scope feedback](../../raw/2026-10-18-scope-feedback.md) |
 
 ## Open voice copy choices

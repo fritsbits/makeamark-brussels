@@ -10,7 +10,7 @@ Applications open and close on the edition dates: [date-driven opening](build/50
 
 Calendar saving: [optional save-the-date action](build/56-add-to-calendar.md) implements the owner's chosen application, receipt and email placements using native links and a year-specific calendar download. Deployed 2026-12-04; B-052 tracks calendar-client checks on devices.
 
-The homepage lists Impact House as the [2027 venue](discovery/01-concerns.md#2027-venue) (D-004).
+The homepage lists Impact House as the [2027 venue](discovery/01-concerns.md#2027-venue) (D-004) and shows Impact House and Beursschouwburg as hosts in the edition card ([partner logos](build/62-homepage-partner-logos.md)).
 
 [December dates](build/50-applications-closed.md#december-dates) shows the 13 March 2027 event and the application calendar (B-040).
 
@@ -180,6 +180,7 @@ Homepage About: [Full-width heading](build/33-homepage-about-heading.md) sits
 above the organiser list and logo so “Mark” does not wrap onto a line alone.
 
 Homepage organisers: [Black-and-white portraits as pinned prints](build/61-homepage-organiser-portraits.md)
+Homepage partners: [Partner logos in the edition card](build/62-homepage-partner-logos.md)
 replace the name list and logo; photo permissions are still open.
 
 Button rollovers: [Selected R02 ink sweep](build/16-button-rollover-review.md#selected-implementation-receipt)

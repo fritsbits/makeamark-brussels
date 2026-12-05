@@ -373,12 +373,25 @@ main:focus { outline: none; }
 .block--white { background: var(--white); color: var(--ink); }
 /* The white lives on a surface behind the content, so it can grow past the card to fill the viewport (edition-expand.js). Without the script it is the plain card. */
 .edition-expand { position: relative; z-index: 1; isolation: isolate; background: transparent; }
+/* The expanded surface reaches 2px past the viewport to hide subpixel seams; clip it so the page does not scroll sideways. */
+main:has(> .edition-expand) { overflow-x: clip; }
 .edition-expand::before {
   content: ''; position: absolute; z-index: -1; pointer-events: none; background: var(--white); border-radius: var(--radius-block);
   inset: calc(var(--edition-ext-y, 0px) * -1) calc(var(--edition-ext-x, 0px) * -1);
   clip-path: var(--edition-clip, none);
 }
 .block--white .h-display { color: var(--red-2); }
+/* With partners, the edition card fills one viewport and the partner row closes it at the bottom edge, on the card's grid. */
+.edition-expand:has(.edition-partners) { min-height: 100svh; display: flex; flex-direction: column; padding-bottom: 0; }
+.edition-expand:has(.edition-partners) > .distilled-edition {
+  flex: 1;
+  grid-template-rows: 1fr auto auto 1fr auto;
+  grid-template-areas: ". . ." "title body flower" "date body flower" ". . ." "partners partners partners";
+  align-content: stretch;
+}
+@media (max-width: 900px) {
+  .edition-expand:has(.edition-partners) > .distilled-edition { grid-template-rows: none; grid-template-areas: "title flower" "date flower" "body body" "partners partners"; }
+}
 
 .pill {
   --pill-base-fill: transparent;
@@ -862,4 +875,23 @@ main:focus { outline: none; }
   .hero__photo:first-child, .hero__photo:last-child { transform: none; }
 }
 
+}
+
+/* Partner logos: ink monochrome, own colour on hover or focus, like the photos. */
+@layer components {
+  .edition-partners { grid-area: partners; display: grid; grid-template-columns: subgrid; align-items: center; margin-top: var(--section-y); padding-block: 32px 48px; border-top: 1px solid var(--cream-rule); }
+  .edition-partners .edition-partners__label { grid-column: 1; margin: 0; font-family: var(--font-body); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-brown); }
+  .edition-partners__list { grid-column: 2 / -1; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: end; gap: 24px clamp(40px, 6vw, 96px); }
+  .edition-partners__list li { margin: 0; }
+  .edition-partners .edition-partners__role { display: block; margin-top: 12px; font-size: 13px; color: var(--ink-brown); }
+  @media (max-width: 900px) {
+    .edition-partners { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 40px; }
+    .edition-partners__list { grid-column: 1; }
+  }
+  .partners__link { display: block; border-radius: 4px; }
+  .partners__link:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+  .partners__logo { display: block; width: auto; height: 52px; filter: grayscale(1) contrast(1.15); opacity: .85; transition: filter .25s ease, opacity .25s ease; }
+  .partners__logo--wide { height: 18px; }
+  .partners__link:hover .partners__logo, .partners__link:focus-visible .partners__logo { filter: none; opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .partners__logo { transition: none; } }
 }
