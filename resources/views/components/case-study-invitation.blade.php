@@ -4,7 +4,6 @@
     @if ($audience)
         @php
             $makers = $audience === 'makers';
-            $media = fn ($image) => route('case-studies.solumob.media', $image, false);
         @endphp
         <aside class="case-invitation section-block" aria-label="A previous Make a Mark collaboration">
             <div class="case-invitation__inner">
@@ -15,9 +14,9 @@
                     <a class="case-link" href="{{ route('case-studies.solumob', absolute: false) }}"><span>{{ $makers ? 'Go behind the scenes with Solumob' : 'Explore the Solumob case' }}</span><flux:icon.arrow-right aria-hidden="true" /></a>
                 </div>
                 <div class="case-invitation__stack" aria-hidden="true">
-                    <img src="{{ $media('recruitment-post') }}" width="940" height="788" alt="" loading="lazy">
-                    <img src="{{ $media('hero') }}" width="1200" height="675" alt="" loading="lazy">
-                    <img src="{{ $media('volunteer-story') }}" width="940" height="788" alt="" loading="lazy">
+                    @foreach (['recruitment-post', 'hero', 'volunteer-story'] as $image)
+                        <x-case-media :image="$image" sizes="(max-width: 860px) 48vw, min(26vw, 380px)" alt="" loading="lazy" />
+                    @endforeach
                 </div>
             </div>
         </aside>
@@ -30,7 +29,7 @@
                 <x-pill :href="route('case-studies.solumob', absolute: false)">See what we made for Solumob</x-pill>
             </div>
             <a class="case-feature__visual" href="{{ route('case-studies.solumob', absolute: false) }}" tabindex="-1" aria-hidden="true">
-                <img src="{{ route('case-studies.solumob.media', 'hero', false) }}" width="1200" height="675" alt="" loading="lazy">
+                <x-case-media image="hero" sizes="(max-width: 860px) 92vw, min(42vw, 620px)" alt="" loading="lazy" />
             </a>
         </section>
     @endif

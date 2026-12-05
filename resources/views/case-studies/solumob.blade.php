@@ -10,8 +10,8 @@
                     <flux:text class="case-meta">Solumob Volontaires · Brussels · 2019</flux:text>
                 </div>
                 <figure class="case-hero__visual">
-                    <div class="case-hero__website"><img src="{{ route('case-studies.solumob.media', 'website-after', false) }}" alt="Solumob’s updated website design, with blue and yellow graphics, original photography and an invitation to volunteer." width="658" height="2500" fetchpriority="high"></div>
-                    <img class="case-hero__social" src="{{ route('case-studies.solumob.media', 'volunteer-story', false) }}" alt="A volunteer testimonial design featuring Sabine in the same blue and yellow visual identity." width="940" height="788">
+                    <div class="case-hero__website"><x-case-media image="website-hero" sizes="(max-width: 860px) 84vw, 42vw" alt="Solumob’s updated website design, with blue and yellow graphics, original photography and an invitation to volunteer." fetchpriority="high" /></div>
+                    <x-case-media class="case-hero__social" image="volunteer-story" sizes="(max-width: 540px) 58vw, (max-width: 860px) 51vw, 26vw" alt="A volunteer testimonial design featuring Sabine in the same blue and yellow visual identity." />
                 </figure>
             </header>
 
@@ -29,7 +29,7 @@
                     <flux:text>Solumob coordinator Cindy Bertijn gave feedback along the way. That evening, she presented the results with the team.</flux:text>
                 </div></div>
                 <div class="case-video" x-data="{ playing: false }">
-                    <div class="case-video__poster" x-show="!playing"><img src="{{ route('case-studies.solumob.media', 'editing', false) }}" alt="Editing the film during the event, from Frederik’s making-of vlog." width="1280" height="720" loading="lazy"><flux:button class="case-video__play" icon="play" @click="playing = true" x-cloak>Play the making-of</flux:button></div>
+                    <div class="case-video__poster" x-show="!playing"><x-case-media image="editing" sizes="(max-width: 1360px) 94vw, 1280px" alt="Editing the film during the event, from Frederik’s making-of vlog." loading="lazy" /><flux:button class="case-video__play" icon="play" @click="playing = true" x-cloak>Play the making-of</flux:button></div>
                     <template x-if="playing"><iframe class="case-video__player" :src="'https://www.youtube-nocookie.com/embed/M6fTa72AHuo?autoplay=1'" title="Solumob at Make a Mark Brussels 2019, behind the scenes by Frederik Vincx" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template>
                 </div>
                 <div class="case-making__caption"><a href="https://www.youtube.com/watch?v=M6fTa72AHuo" target="_blank" rel="noopener">Watch the making-of on YouTube <flux:icon.arrow-up-right aria-hidden="true" /></a></div>
@@ -39,16 +39,16 @@
                 <flux:heading level="2" class="h-display case-section__title" id="made-heading">Look what we made.</flux:heading>
                 <div class="case-row">
                     <div><flux:heading level="3" class="h-display case-output__title">A website updated on the spot.</flux:heading><flux:text class="case-prose">Rather than stopping at a design proposal, the team worked on Solumob’s live website. By the end of the day, new messaging and visuals were online, with a stronger focus on volunteers.</flux:text></div>
-                    <a class="case-browser" href="{{ route('case-studies.solumob.media', 'website-after', false) }}" target="_blank" rel="noopener" aria-label="View the complete updated website image in a new tab"><img src="{{ route('case-studies.solumob.media', 'website-after', false) }}" alt="The updated design puts volunteer recruitment, people’s stories and ways to get involved at the centre." width="658" height="2500" loading="lazy"></a>
+                    <a class="case-browser" href="{{ route('case-studies.solumob.media', 'website-after', false) }}" target="_blank" rel="noopener" aria-label="View the complete updated website image in a new tab"><x-case-media image="website-after" sizes="(max-width: 860px) 92vw, 48vw" alt="The updated design puts volunteer recruitment, people’s stories and ways to get involved at the centre." loading="lazy" /></a>
                 </div>
                 <div class="case-row">
                     <div><flux:heading level="3" class="h-display case-output__title">A clearer story, and posts to tell it.</flux:heading><flux:text class="case-prose">The team wrote a communication plan and a tagline about the joy of helping others. They also made a Facebook cover, recruitment posts, testimonial formats and Canva templates, so Solumob could keep posting after the day.</flux:text><p class="case-quote" lang="fr">Votre mobilité, notre bonheur.</p></div>
-                    <img src="{{ route('case-studies.solumob.media', 'facebook-cover', false) }}" alt="Solumob’s Facebook page design with a new cover inviting people to join the volunteer team." width="2358" height="1530" loading="lazy">
+                    <x-case-media image="facebook-cover" sizes="(max-width: 860px) 92vw, min(48vw, 680px)" alt="Solumob’s Facebook page design with a new cover inviting people to join the volunteer team." loading="lazy" />
                 </div>
                 <div>
                 <div class="case-socials">
                     @foreach ([['beneficiary-story', 'A yellow testimonial design about visiting a friend independently.'], ['volunteer-story', 'A blue volunteer testimonial design featuring Sabine.'], ['recruitment-post', 'A recruitment post linking an accessible music festival with the need for volunteer drivers.']] as [$image, $alt])
-                        <img src="{{ route('case-studies.solumob.media', $image, false) }}" alt="{{ $alt }}" width="940" height="788" loading="lazy">
+                        <x-case-media :image="$image" sizes="(max-width: 540px) 92vw, (max-width: 860px) 30vw, min(30vw, 420px)" :alt="$alt" loading="lazy" />
                     @endforeach
                 </div>
                 <flux:text class="case-caption">Selected designs from the final presentation. Testimonials are shown as part of the original design work.</flux:text>

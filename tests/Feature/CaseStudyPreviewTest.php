@@ -88,4 +88,18 @@ class CaseStudyPreviewTest extends TestCase
         }
         $this->get('/case-studies/solumob/media/presentation')->assertNotFound();
     }
+
+    public function test_pages_request_responsive_webp_variants_of_case_media(): void
+    {
+        $this->get('/case-studies/solumob/media/hero.480')->assertOk()
+            ->assertHeader('Content-Type', 'image/webp');
+        $this->get('/case-studies/solumob/media/hero.500')->assertNotFound();
+        $this->get('/case-studies/solumob/media/output-map.480')->assertNotFound();
+        $this->get('/case-studies/solumob/media/hero.480.webp')->assertNotFound();
+
+        $this->get('/makers')->assertSee('srcset="/case-studies/solumob/media/recruitment-post.480 480w', false);
+        $this->withoutVite()->get('/case-studies/solumob')
+            ->assertSee('/case-studies/solumob/media/facebook-cover.720 720w', false)
+            ->assertDontSee('src="/case-studies/solumob/media/facebook-cover"', false);
+    }
 }

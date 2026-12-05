@@ -1,5 +1,7 @@
 # Cascade change log
 
+- 2026-12-05: Solumob case-study images now load as responsive WebP variants instead of full JPEGs; the case hero uses a cropped top of the website screenshot. Measured on the production build: `/makers` image bytes 342 KB to 94 KB, case-study LCP image 179 KB to 83 KB. The homepage hero photo loads with high priority. [Case study](build/47-solumob-case-study.md).
+
 - 2026-12-05: Share images are now one card per page: home, `/makers`, `/organisations` and `/volunteers`, each with its own headline, the date and Ines' flower on cream. Other pages share the home card. Owner picked C2 "Type and flower" from two prototype rounds (branch `prototype/social-image-variants`). Audience headlines now live in one place. [Share images](build/61-social-share-images.md), B-057.
 
 - 2026-12-05: The homepage edition card keeps its content height with the "Hosted by" row, so it pins again on desktop (owner chose compact over full height). Its body has more room between lines and blocks, and the sentence "The event takes place at Impact House." is gone. [Edition card](build/58-homepage-edition-flower.md#compact-card-with-partners-and-more-room-5-december-2026).

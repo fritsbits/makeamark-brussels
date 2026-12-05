@@ -14,7 +14,7 @@
                 <div class="hero__photos">
                     @foreach ($site['hero']['photos'] as $photo)
                         <div class="hero__photo">
-                            <x-photo-reveal :file="$photo['file']" :widths="[480, 960]" :default-width="480" :alt="$photo['alt']" sizes="(max-width: 860px) 90vw, 42vw" width="1000" :height="$loop->first ? 636 : 486" loading="eager" />
+                            <x-photo-reveal :file="$photo['file']" :widths="[480, 960]" :default-width="480" :alt="$photo['alt']" sizes="(max-width: 860px) 90vw, 42vw" width="1000" :height="$loop->first ? 636 : 486" loading="eager" :fetchpriority="$loop->first ? 'high' : null" />
                         </div>
                     @endforeach
                 </div>

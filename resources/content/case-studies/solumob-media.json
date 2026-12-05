@@ -1,0 +1,16 @@
+{
+    "version": 1,
+    "comment": "Media the Solumob case study may serve. Keys are public aliases. Entries with widths get WebP variants from `npm run case-media:build`; cropHeight keeps only the top of the source.",
+    "media": {
+        "hero": { "source": "resources/images/case-studies/solumob/hero.jpg", "width": 1200, "height": 675, "widths": [480, 960, 1200] },
+        "website-after": { "source": "resources/images/case-studies/solumob/website-after.jpg", "width": 658, "height": 2500, "widths": [658] },
+        "website-hero": { "source": "resources/images/case-studies/solumob/website-after.jpg", "cropHeight": 1200, "width": 658, "height": 1200, "widths": [658] },
+        "facebook-cover": { "source": "resources/images/case-studies/solumob/facebook-cover.jpg", "width": 2358, "height": 1530, "widths": [720, 1440] },
+        "volunteer-story": { "source": "resources/images/case-studies/solumob/volunteer-story.jpg", "width": 940, "height": 788, "widths": [480, 940] },
+        "beneficiary-story": { "source": "resources/images/case-studies/solumob/beneficiary-story.jpg", "width": 940, "height": 788, "widths": [480, 940] },
+        "recruitment-post": { "source": "resources/images/case-studies/solumob/recruitment-post.jpg", "width": 940, "height": 788, "widths": [480, 940] },
+        "editing": { "source": "docs/raw/assets/solumob-2019/0132-editing.jpg", "width": 1280, "height": 720, "widths": [640, 1280] },
+        "output-map": { "source": "docs/raw/assets/solumob-2019/0209-output-map.jpg" },
+        "photoshoot": { "source": "docs/raw/assets/solumob-2019/0138-photoshoot.jpg" }
+    }
+}

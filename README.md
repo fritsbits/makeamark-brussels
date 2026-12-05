@@ -83,6 +83,10 @@ to an edition or `"treatment": "riso"` to a story to opt that photo in. Run
 `npm run photos:build`, or the normal `npm run build`, to regenerate the
 responsive images. See [selected photo treatments](docs/wiki/build/11-site-photo-treatments.md).
 
+Solumob case-study images are served as responsive WebP variants. Their
+sizes live in `resources/content/case-studies/solumob-media.json`. Run
+`npm run case-media:build`, or the normal `npm run build`, after changing it.
+
 The owner selected an expanding reveal of the original homepage photo in a
 larger frame. The photo treatment record distinguishes the agent-applied
 600px and motion defaults from that choice and records passing running-photo
