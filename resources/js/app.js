@@ -1,4 +1,3 @@
-import './riso';
 import './photo-reveal';
 import './scroll-photo';
 import './edition-expand';

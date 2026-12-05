@@ -297,7 +297,7 @@ Visual refinement: [Global Make a Mark design review](build/12-global-design-rev
 | [Application privacy and retention](build/21-application-privacy.md) | Implemented privacy notice, legitimate-interest basis, annual review, three-year retention, and provider findings. | Implementation | Build |
 | [Legitimate-interests assessment](build/22-legitimate-interest-assessment.md) | Recorded Article 6(1)(f) decision for application review, future-edition use, and limited retention. | Assessment | Build |
 | [Legitimate-interests and retention guidance](../raw/2026-10-18-legitimate-interest-and-retention-guidance.md) | Official GDPR and EDPB guidance informing the draft assessment. | Source capture | Build |
-| [Risoprint photo tool](build/10-risoprint-tool.md) | Local photo treatment configurator, reusable settings, PNG export, and running verification. | Implementation | Build |
+| [Risoprint photo tool](build/10-risoprint-tool.md) | Removed 5 December 2026. History of the local photo treatment configurator. | Implementation | Build |
 | [Selected photo treatments](build/11-site-photo-treatments.md) | Shared hero-style monochrome photos, rounded frames and expanding original-color rollover across all 13 homepage photos; carousel images share a 4:3 crop. | Implementation | Build |
 | [Image catalogue](image-map.md) | Thirteen supplied Make a Mark photographs catalogued with dimensions, descriptions and usage status. | Asset catalogue | Build |
 | [New-site image slot map](image-map-new-site.md) | Owner-selected hero matches and eleven-slide carousel implemented; photographer credits and publication rights need confirmation. | Slot map | Build |

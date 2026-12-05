@@ -5,17 +5,17 @@ sources:
   - "../../raw/2026-10-18-risoprint-tool-request.md"
   - "../../../.bloom/attachments/WC2nsN/Pasted 2026-10-18 at 15.46.20.png"
   - "../../../.bloom/attachments/oCPVLu/Pasted 2026-10-18 at 15.46.37.png"
-  - "../../../resources/js/riso-engine.js"
-  - "../../../resources/js/riso.js"
-  - "../../../routes/web.php"
 phase: Build
-updated: 2026-10-18
+updated: 2026-12-05
 ---
 
 # Internal risoprint photo tool
 
-The [surface brief](../../ux/riso-studio.md) records the tool's task hierarchy
-and local design decisions.
+**Removed on 5 December 2026.**
+The owner no longer needed the tool.
+The route, view, engine, sample photo, saved preset, build step and surface brief are gone, as is the unused Riso photo treatment.
+This page keeps the history; links to removed files no longer resolve.
+See the [photo treatment record](11-site-photo-treatments.md#current-monochrome-treatment).
 
 ## Request and interpretation
 

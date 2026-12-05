@@ -40,7 +40,6 @@ async function hover(button, hero = false) {
             page.on('response', r => { if (r.status() >= 400) errors.push(r.status() + ' ' + r.url()); });
             await page.goto('https://makeamark-southern-ocean.test/');
             await page.evaluate(() => document.fonts.ready);
-            assert.equal(await page.locator('img[data-photo-treatment="riso"]').count(), 0);
             assert.equal(await page.locator('img[data-photo-treatment="monochrome"]').count(), 13);
             assert.equal(await page.locator('.photo-reveal').count(), 13);
             assert.equal(await page.locator('.photo-reveal__original').count(), 13);

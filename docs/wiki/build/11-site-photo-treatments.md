@@ -10,15 +10,13 @@ sources:
   - "../../raw/2026-10-18-monochrome-group-photo-selection.md"
   - "../../raw/2026-10-18-site-risoprint-selection.md"
   - "../../raw/2026-10-18-homepage-photo-reveal-selection.md"
-  - "../../../resources/content/photo-treatments/riso.json"
-  - "../../../scripts/build-photo-treatments.mjs"
   - "../../../resources/views/components/photo.blade.php"
   - "../../../resources/views/sections/edition.blade.php"
   - "../../../resources/js/photo-reveal.js"
   - "../../../resources/css/app.css"
   - "https://sharp.pixelplumbing.com/api-output/"
 phase: Build
-updated: 2026-10-19
+updated: 2026-12-05
 ---
 
 # Selected site photo treatments
@@ -52,13 +50,10 @@ so no processed image generation or extra image copy is needed.
 [edition](../../../resources/content/editions/2027.json).
 
 Use `<x-photo-reveal>` for public photos so styling and rollover stay consistent.
-The lower-level `<x-photo>` still supports standalone original and treated
-images for other uses. The build ignores
-monochrome selections because CSS provides their treatment. Riso remains
-available as local creative tooling; no public homepage image currently
-selects it. The saved preset is retained for later use.
-[Generator](../../../scripts/build-photo-treatments.mjs);
-[saved preset](../../../resources/content/photo-treatments/riso.json).
+The lower-level `<x-photo>` renders an original photo or, with
+`treatment="monochrome"`, the CSS monochrome treatment. The Riso treatment, its
+generator and saved preset were removed on 5 December 2026 together with the
+[Riso tool](10-risoprint-tool.md); no photo used them.
 
 The existing 700ms expanding reveal, 40px feather, 1.025 zoom, straightening,
 click/tap/Enter pinning and Escape restore now apply to all photos. Each photo
@@ -93,7 +88,8 @@ no browser errors. The two desktop state screenshots were inspected.
 [PHP tests](../../../tests/Feature/PhotoTreatmentTest.php).
 
 The sections below preserve the earlier risoprint implementation and
-verification history. They do not describe the current homepage selection.
+verification history. The Riso treatment no longer exists; the commands and
+files they name were removed on 5 December 2026.
 
 ## Earlier risoprint selection and reuse
 

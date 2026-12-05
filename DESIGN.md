@@ -287,7 +287,7 @@ with sourced Brussels photos before public launch. All three homepage photograph
 same rounded frame and shadow. [Photo selection](docs/raw/2026-10-18-all-photo-treatment-selection.md); [homepage selection](docs/raw/2026-10-18-messaging-selection.md).
 - **Evidence photo:** one Brussels group photo with a 600px maximum width.
 - **Original comparison only:** the former edition photo and tilted 9:16 story strip remain in the preserved version.
-- **Monochrome and color reveal:** all photos use `grayscale(1) contrast(1.04)` through `.photo--monochrome`. Each reveals an unfiltered original-color overlay with a 700ms expanding reveal, 40px feather, 1.025 zoom and straightening. Click, tap or Enter pins the color image; Escape restores monochrome. Reduced-motion mode removes zoom, tilt and the transition. Without JavaScript, monochrome remains visible. The saved Riso preset belongs to the local tool and is not selected by public homepage content. [Selection and use](docs/wiki/build/11-site-photo-treatments.md).
+- **Monochrome and color reveal:** all photos use `grayscale(1) contrast(1.04)` through `.photo--monochrome`. Each reveals an unfiltered original-color overlay with a 700ms expanding reveal, 40px feather, 1.025 zoom and straightening. Click, tap or Enter pins the color image; Escape restores monochrome. Reduced-motion mode removes zoom, tilt and the transition. Without JavaScript, monochrome remains visible. [Selection and use](docs/wiki/build/11-site-photo-treatments.md).
 
 ### Organisation Tags
 Cream-outlined pills inside a red block, 14px text, wrapping in a 10px-gap flow.
@@ -324,7 +324,7 @@ Below 760px a 48px Marker Red circle with a cream hamburger opens a full-width c
 
 ### Don't:
 - **Don't** reuse the white surface outside the homepage edition card and the application band, and don't use the flower's colours outside the edition card.
-- **Don't** add a third interface colour, gradients, or tints beyond the duotone wash. The owner-selected risoprint inks are confined to opted-in photographs.
+- **Don't** add a third interface colour, gradients, or tints beyond the duotone wash.
 - **Don't** set body-size text in Headline Red (3.45:1 on cream fails WCAG AA for normal text).
 - **Don't** add shadows to blocks, pills, or cards that aren't photographs.
 - **Don't** use square or slightly rounded buttons; actions are full pills.

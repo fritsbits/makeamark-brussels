@@ -3,8 +3,7 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "npm run photos:build && npm run case-media:build && vite build",
-        "photos:build": "node scripts/build-photo-treatments.mjs",
+        "build": "npm run case-media:build && vite build",
         "case-media:build": "node scripts/build-case-study-media.mjs",
         "dev": "vite"
     },

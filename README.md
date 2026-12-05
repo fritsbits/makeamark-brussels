@@ -77,11 +77,8 @@ Follow [AGENTS.md](AGENTS.md) for component and page-building conventions.
 
 ### Photo treatments
 
-The saved site treatment lives in `resources/content/photo-treatments/riso.json`.
-Only the homepage group photo currently uses it. Add `"photoTreatment": "riso"`
-to an edition or `"treatment": "riso"` to a story to opt that photo in. Run
-`npm run photos:build`, or the normal `npm run build`, to regenerate the
-responsive images. See [selected photo treatments](docs/wiki/build/11-site-photo-treatments.md).
+Public photos use the CSS monochrome treatment with an original-colour reveal,
+through `<x-photo-reveal>`. See [selected photo treatments](docs/wiki/build/11-site-photo-treatments.md).
 
 Solumob case-study images are served as responsive WebP variants. Their
 sizes live in `resources/content/case-studies/solumob-media.json`. Run

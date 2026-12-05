@@ -295,7 +295,7 @@ Tools are noindex and outside the public sitemap.
 
 All public photos now share the hero's neutral monochrome styling, rounded
 corners and shadow, and the group's expanding original-color reveal. No
-public homepage photo selects Riso. The previous saved treatment remains in the local tool.
+public homepage photo selects Riso. The Riso tool and treatment were removed on 5 December 2026.
 [Current photo record](11-site-photo-treatments.md#current-monochrome-treatment).
 
 - The home page introduces the edition and both applicant journeys, combines
@@ -361,10 +361,10 @@ The homepage carousel keeps the 2026 group photo first and adds the eight
 remaining batch photos in event-day order. Individual alt text and responsive
 variants are included. [Carousel record](17-homepage-photo-carousel.md).
 
-The owner also requested a small risoprint photo configurator. It is available
-as local creative tooling at `/tools/riso`, outside the public sitemap and
-application journeys. Its implementation boundary, evidence and separate
-browser/engine checks are recorded in the [tool record](10-risoprint-tool.md).
+The owner also requested a small risoprint photo configurator at `/tools/riso`.
+The owner no longer needed it, so it was removed on 5 December 2026, together
+with the unused Riso photo treatment. The [tool record](10-risoprint-tool.md)
+keeps its history.
 
 The latest `npm run build` passes. The build reports existing font URL warnings
 for self-hosted fonts under `public/fonts`; the output keeps those references

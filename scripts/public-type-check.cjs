@@ -92,7 +92,7 @@ async function headingWords(page) {
                 assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
                 for (const heading of await headingWords(page)) for (const word of heading.words) assert.equal(word.lines, 1, `${route}: fallback split`);
             }
-            await page.goto(base + '/tools/riso');
+            await page.goto(base + '/tools/messaging/compare');
             assert.equal(await page.locator('body.public-site').count(), 0);
             assert.equal(await page.locator('link[rel=preload][href="/fonts/plus-jakarta-sans-light-300.woff2"]').count(), 0);
             await context.close();
