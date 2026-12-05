@@ -313,6 +313,22 @@ main:has(.edition-expand) { overflow-x: clip; }
 @media (max-width: 900px) {
   .edition-expand:has(.edition-partners) > .distilled-edition { grid-template-rows: none; grid-template-areas: "title flower" "date flower" "body body" "partners partners"; }
 }
+/* Desktop: Ines' flower leads the row, big and tilted, its top reaching out of the card's edge to draw the eye to the white. The stage pads the overhang. */
+@media (min-width: 901px) {
+  .edition-stage { --flower-out: 72px; padding-top: var(--flower-out); }
+  .edition-expand:has(.distilled-edition__flower) > .distilled-edition {
+    --flower-w: clamp(240px, 28vw, 400px);
+    grid-template-columns: var(--flower-w) auto minmax(0, 31rem);
+    grid-template-areas: "flower title body" "flower date body" "partners partners partners";
+  }
+  .distilled-edition__flower {
+    position: relative; z-index: 2; pointer-events: none;
+    width: var(--flower-w); max-width: none; justify-self: start; align-self: start;
+    margin: calc(-1 * (var(--section-y) + 120px)) 0 0 -28px;
+    /* The margin lifts it 120px above the card; the translate drops it 3rem again, so the card height does not change. */
+    transform: translateY(3rem) rotate(-9deg); transform-origin: 50% 85%;
+  }
+}
 
 .pill {
   --pill-base-fill: transparent;
