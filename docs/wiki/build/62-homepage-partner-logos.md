@@ -20,8 +20,10 @@ The owner chose this variant (P1c) from four prototypes. [Request and choice](..
 
 ## Behaviour
 
-- With partners, the edition card is at least one viewport high (`100svh`).
-  The partner row sits at the bottom of the card, so it meets the bottom edge of the screen when the card fills the viewport.
+- The partner row closes the card at the bottom.
+- Earlier, with partners, the edition card was at least one viewport high (`100svh`).
+  Dropped on 2026-12-05: the full-height card never fitted the screen, so the pin from [build note 58](58-homepage-edition-flower.md) could not work.
+  The owner compared both locally and chose the compact card.
 - The row follows the card grid: the label sits under the title and date column, the logos under the text column.
   Up to 900px the row stacks: label, then logos.
 - Logos are monochrome and reveal their own colours on hover or keyboard focus, like the photos.

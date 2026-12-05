@@ -53,3 +53,16 @@ Running homepage at 1440, 1024, 768 and 390px, in the three window states (opens
 - More room between the hero and the card: hero bottom padding `clamp(72px, 10vw, 144px)`.
 
 Verified on the running homepage at 1440×900 and 390×844: compact on approach, full white when centred, sheet slides over, no white after the stage.
+
+## Compact card with partners and more room (5 December 2026)
+
+The "Hosted by" row from [build note 62](62-homepage-partner-logos.md) made the card one viewport high, so it never pinned.
+The owner compared a full-height and a compact card locally and chose compact.
+The card now keeps its content height (645px at 1440x900) and pins on desktop; on phones it is taller than the screen and does not pin.
+
+The owner asked for more room between the lines of the card body:
+
+- Lead line height 1.5 instead of 1.4.
+- 32px above "Apply by", 20px above the apply buttons, 32px above the volunteer link.
+- The sentence "The event takes place at Impact House." is removed from the edition text; the "Hosted by" row names the venue.
+

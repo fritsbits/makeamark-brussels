@@ -18,7 +18,7 @@ class EditionWebsiteTest extends TestCase
             ->assertDontSee('27 March 2027')
             ->assertSee('For Makers')
             ->assertSee('organisations that support young people in Brussels')
-            ->assertSee('<a href="https://impacthouse.be/">Impact House</a>', false)
+            ->assertDontSee('The event takes place at')
             ->assertSee('alt="Impact House"', false)
             ->assertSee('href="https://www.beursschouwburg.be/"', false)
             ->assertSeeInOrder(['Hosted by', 'Daytime venue', 'Evening venue'])
