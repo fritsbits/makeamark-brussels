@@ -2,8 +2,8 @@
 name: Make a Mark Brussels
 description: Two-colour broadsheet for a one-day Brussels make-a-thon.
 colors:
-  marker-red: "#C33F40"
-  headline-red: "#D14B4C"
+  marker-red: "#B44F38"
+  headline-red: "#CC5237"
   paper-cream: "#F5E2CA"
   paper-cream-light: "#FFF6EA"
   paper-cream-inset: "#EBD5BB"

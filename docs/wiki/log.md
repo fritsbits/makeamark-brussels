@@ -1064,3 +1064,8 @@ Append one dated, concise entry whenever the synthesis changes.
   to the left and right photo edges, overlapping the photo. The next button
   slides out once when the carousel enters view. Updated the carousel record.
   [Implementation record](build/17-homepage-photo-carousel.md).
+
+- 2026-12-05: Moved the reds to the hue of Ines' flower centre (`#F0694B`, about 11°).
+  Marker Red is now `#B44F38` (was `#C33F40`) and Headline Red `#CC5237` (was
+  `#D14B4C`). Same saturation and luminance as before, so every contrast ratio
+  is unchanged. Updated `DESIGN.md` and the tokens.
