@@ -24,8 +24,8 @@ The owner chose variant B1, with the intro and the navigation of variant B2. [Re
 ## What the page does
 
 - The photo (`$edition['photo']`, now `edition-2026-group.jpg`) always shows whole, at its 4:3 ratio, with the block radius. It fills the card width when height allows and gets smaller, centred, when it does not.
-- "Make a Mark Brussels" (`$site['name']`) is the h1, in Headline Red, on the card's content edges. Its size follows the content width (`100cqi / 7.4`), so it always fills one line; it straddles the bottom of the photo. At 760px and below it wraps to two lines.
-- The intro (`$site['hero']['intro']`) is centred below the title, at most 46ch wide.
+- "Make a Mark Brussels" (`$site['name']`) is the h1, in Headline Red, tilted -4°, and bites into the photo (see "Poster left").
+- The intro (`$site['hero']['intro']`) sits below the title, left aligned.
 - The photo has no monochrome treatment and no colour reveal. It left the day gallery in `2027.json`, so it shows once.
 - The navigation is fixed and out of sight until the hero has scrolled past (an `IntersectionObserver` in `site-navigation.js` sets `is-revealed`). It also shows while a link in it has focus or the mobile menu is open. Without scripts it is the plain sticky bar.
 - The big homepage wordmark that shrank on scroll is gone; the hero title takes its place.
@@ -39,9 +39,19 @@ The owner chose variant B1, with the intro and the navigation of variant B2. [Re
 The owner asked that every screen size shows the photo, title, intro and the flower peeking out, without cropping the photo. [Requests](../../raw/2026-12-11-homepage-hero-first-screen.md)
 The second screenshot did not arrive, so "the flower peeking out" is read as the flower's top at the bottom of the first screen.
 
-- The hero is a flex column capped at the screen height minus the flower peek. Title and intro keep their size; the photo takes the height that is left.
-- Checked at 16 sizes from 320×568 to 2560×1300: the flower shows at least 52px.
-- Cost: on wide screens the photo is narrower than the white card. On very short screens it is small (168×126 at 320×568, 160×120 at 844×390).
+- Title and intro keep their size; the photo takes the room that is left.
+- Checked at 16 sizes from 320×568 to 2560×1300: no cropping, no overlap of intro and flower, no clipped letters.
+- Cost: on very short screens the photo is small (168×126 at 320×568).
+
+## Poster left
+
+The owner found the first composition too neat and chose the first of three alternatives. [Requests](../../raw/2026-12-11-homepage-hero-first-screen.md)
+The three are on the branch `prototype/hero-composition`.
+
+- The photo is turned 1.5° and has a soft shadow.
+- Landscape screens: photo on the right; title and intro in a left column (33% of the width, at most 660px), centred vertically. From 2000px wide they sit low instead.
+- Portrait screens: photo on top, the title biting into it, the intro below; the group is centred in the first screen.
+- The title breaks as "Make / a Mark / Brussels". Phones (600px and below) use two lines: "Make a Mark / Brussels".
 
 ## Title animation
 

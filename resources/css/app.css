@@ -587,15 +587,19 @@ main:has(.edition-expand) { overflow-x: clip; }
 .strip__item { --lift: 0px; }
 .strip__item:nth-child(even) { --lift: 18px; }
 
-/* Homepage hero: the edition's group photo on the white card's outer edges, the site name on its content edges, straddling the photo's bottom edge. The title fills the content width. */
-/* The first screen holds the photo, the title, the intro and the top of the edition card's flower. The photo is never cropped: when height is short it gets smaller and stays centred. */
-.hero-group { --peek: clamp(64px, 11svh, 140px); --flower-drop: -27px; display: flex; flex-direction: column; max-height: calc(100svh - var(--peek) - var(--flower-drop)); padding-top: var(--block-margin); }
+/* Homepage hero, "poster left": the edition's group photo, slightly turned, with the site name stacked and tilted into it. */
+/* The first screen holds the photo, the title, the intro and the top of the edition card's flower. The photo is never cropped: when height is short it gets smaller. */
+/* Stacked (portrait): photo on top, the title biting into it, the intro below. The group sits in the middle of the first screen. */
+.hero-group { --peek: clamp(64px, 11svh, 140px); --flower-drop: -27px; --fs: clamp(60px, min(18vw, 15svh), 190px); display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - var(--peek) - var(--flower-drop)); max-height: calc(100svh - var(--peek) - var(--flower-drop)); padding-top: var(--block-margin); }
 .hero-group__frame { container-type: size; display: flex; justify-content: center; align-items: flex-start; flex: 0 1 calc((100vw - 2 * var(--block-margin)) * .75); min-height: 120px; margin-inline: var(--block-margin); }
-.hero-group__img { display: block; width: min(100cqw, 100cqh * 4 / 3); height: auto; aspect-ratio: 4 / 3; border-radius: var(--radius-block); }
-.hero-group__content { flex: none; margin-inline: var(--block-margin); padding-inline: clamp(20px, 4vw, 56px); padding-bottom: 56px; }
-.hero-group__content > .container { container-type: inline-size; }
-.distilled .hero-group__title { position: relative; z-index: 1; margin: -.4em 0 0 -.035em; color: var(--red-2); font-size: calc(100cqi / 7.4); line-height: .86; letter-spacing: .005em; white-space: nowrap; }
-.distilled .hero-group__intro { max-width: 46ch; margin: clamp(16px, 3svh, 40px) auto 0; text-align: center; }
+.hero-group__img { display: block; width: min(100cqw, 100cqh * 4 / 3); height: auto; aspect-ratio: 4 / 3; border-radius: var(--radius-block); rotate: 1.5deg; box-shadow: 0 18px 40px rgb(41 35 29 / 18%); }
+.hero-group__content { position: relative; z-index: 1; flex: none; margin-inline: var(--block-margin); padding-inline: clamp(20px, 4vw, 56px); padding-bottom: 24px; }
+.hero-group__content > .container { width: 100%; }
+.distilled .hero-group__title { width: max-content; margin: -.9em 0 0 -.035em; color: var(--red-2); font-size: var(--fs); line-height: .84; letter-spacing: .005em; rotate: -4deg; transform-origin: 0 100%; }
+/* Three lines: Make / a Mark / Brussels. */
+.hero-group__word:nth-child(1), .hero-group__word:nth-child(4) { display: block; width: max-content; }
+.hero-group__word:nth-child(2) { margin-left: .3em; }
+.distilled .hero-group__intro { max-width: 38ch; margin: 0; padding-block: clamp(32px, 4svh, 56px); }
 /* The title arrives once, word by word. */
 @media (prefers-reduced-motion: no-preference) {
   .hero-group__word { display: inline-block; animation: hero-word-in 700ms cubic-bezier(.16, 1, .3, 1) calc(250ms + var(--word) * 160ms) backwards; }
@@ -604,10 +608,45 @@ main:has(.edition-expand) { overflow-x: clip; }
 /* Up to 900px the flower sits inside the card, below its top edge. */
 @media (max-width: 900px) {
   .hero-group { --flower-drop: 56px; }
-  .hero-group__content { padding-bottom: 24px; }
 }
-@media (max-width: 760px) {
-  .distilled .hero-group__title { white-space: normal; font-size: calc(100cqi / 4.34); margin-top: -.26em; }
+/* Phones: two lines, "Brussels" stepped in. */
+@media (max-width: 600px) {
+  .hero-group { --fs: calc((100vw - 104px) / 4.34); }
+  .distilled .hero-group__title { width: auto; margin-top: -.5em; }
+  .hero-group__word:nth-child(1) { display: inline-block; }
+  .hero-group__word:nth-child(2) { margin-left: 0; }
+  .hero-group__word:nth-child(4) { margin-left: .55em; }
+  .distilled .hero-group__intro { padding-block: clamp(20px, 3svh, 40px) clamp(8px, 2svh, 32px); }
+}
+/* Side by side (landscape): title and intro in a column on the left, centred on the photo; the title bites into it. */
+@media (min-width: 901px) and (min-aspect-ratio: 6 / 5), (min-width: 640px) and (max-height: 540px) {
+  .hero-group {
+    --col: clamp(300px, 33vw, 660px); --hero-h: calc(100svh - var(--peek) - var(--flower-drop)); --fs: min(var(--col) / 2.45, 26svh);
+    --pw: min((var(--hero-h) - 40px) * 4 / 3, 100cqw - var(--col) - var(--gutter) - 24px - var(--block-margin));
+    --tx: max(var(--gutter), (100cqw - var(--col) - 24px - var(--pw)) / 2);
+    container-type: inline-size; position: relative; display: block; height: var(--hero-h); min-height: 0; max-height: none; padding: 0;
+  }
+  .hero-group__frame { position: absolute; top: max(var(--block-margin), (var(--hero-h) - var(--pw) * .75) / 2); left: calc(var(--tx) + var(--col) + 24px); display: block; container-type: normal; width: var(--pw); height: calc(var(--pw) * .75); min-height: 0; margin: 0; }
+  .hero-group__img { width: 100%; }
+  .hero-group__content { position: absolute; top: 0; bottom: 0; left: var(--tx); display: flex; flex-direction: column; justify-content: center; width: var(--col); margin: 0; padding: 0; }
+  .hero-group__content > .container { max-width: none; margin: 0; padding: 0; }
+  .distilled .hero-group__title { margin: 0 0 clamp(16px, 3svh, 36px); }
+  .distilled .hero-group__intro { max-width: none; margin: 0; padding: 0; }
+}
+/* Very wide screens keep the title and intro low, against the foot of the photo. */
+@media (min-width: 2000px) and (min-aspect-ratio: 6 / 5) {
+  .hero-group__content { justify-content: flex-end; padding-bottom: 48px; }
+}
+/* Short laptop screens: a smaller intro, so title and intro stay clear of the top edge and the flower. */
+@media (min-width: 901px) and (min-aspect-ratio: 6 / 5) and (max-height: 760px) {
+  .hero-group { --col: 30vw; --fs: min(var(--col) / 2.45, 23svh); }
+  .distilled .hero-group .hero-group__intro { font-size: 18px; }
+}
+/* Phones on their side. */
+@media (min-width: 640px) and (max-height: 540px) {
+  .hero-group { --peek: 48px; --col: 40vw; --fs: min(15svh, 80px); }
+  .distilled #hero-title { margin-bottom: 8px; }
+  .distilled .hero-group .hero-group__intro { font-size: 14px; line-height: 1.4; }
 }
 
 .hero--edition { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding-bottom: clamp(48px, 7vw, 88px); text-align: left; }

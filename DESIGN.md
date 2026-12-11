@@ -204,7 +204,7 @@ A print palette: red does the shouting, warm ink does the reading, cream is the 
 A friendly, open geometric sans carries the explanations.
 
 ### Hierarchy
-- **Display** (600, `clamp(56px, 9vw, 118px)`, 0.92): display headings. The homepage hero title is an exception: "Make a Mark Brussels" in Headline Red, sized to fill the content width (`100cqi / 7.4`, line height 0.86), on one line above 760px.
+- **Display** (600, `clamp(56px, 9vw, 118px)`, 0.92): display headings. The homepage hero title is an exception: "Make a Mark Brussels" in Headline Red, stacked ("Make / a Mark / Brussels", two lines on phones), tilted -4deg, line height 0.84, sized from the left column or the screen height.
 - **Page title** (600, `--fs-page-title`, `clamp(56px, 9vw, 110px)`): the h1 on audience, application and privacy pages.
 - **Headline** (600, `clamp(40px, 6vw, 78px)`, 0.92): section headings such as "Info for Makers" and "FAQ".
 - **Feature title** (600, `--fs-feature`, `clamp(44px, 5vw, 68px)`, 0.94): the event-day step on the application receipt.
@@ -225,8 +225,8 @@ A friendly, open geometric sans carries the explanations.
 
 ## Layout
 
-The homepage opens with the edition's whole group photo in colour, at most as wide as the white card, the site name across its bottom edge and the introduction centred below; the navigation stays hidden until the hero has scrolled past.
-The first screen always holds the photo, title, introduction and the top of the flower. The photo is never cropped; it gets smaller and stays centred when height is short. The title fades in once, word by word; reduced motion shows it at once.
+The homepage opens with the edition's whole group photo in colour, turned 1.5deg, with the stacked site name biting into it ("poster left"): photo right and text left on landscape screens, photo above on portrait screens. The navigation stays hidden until the hero has scrolled past.
+The first screen always holds the photo, title, introduction and the top of the flower. The photo is never cropped; it gets smaller when height is short. The title fades in once, word by word; reduced motion shows it at once.
 [Group-photo hero](docs/wiki/build/63-homepage-group-hero.md)
 The paragraph below records the earlier hero.
 The owner-selected distilled homepage pairs its existing headline,

@@ -1,5 +1,7 @@
 # Cascade change log
 
+- 2026-12-11: The homepage hero is now "poster left": the tilted group photo with the stacked title "Make / a Mark / Brussels" biting into it, a wider intro, and title and intro centred vertically (low on screens from 2000px). Owner picked the first of three prototypes (branch `prototype/hero-composition`). [Group-photo hero](build/63-homepage-group-hero.md#poster-left).
+
 - 2026-12-11: The first homepage screen now holds the group photo, title, introduction and the top of the flower at every size. The photo is never cropped; it gets smaller and stays centred when height is short. The title fades in once, word by word (owner picked the third of three prototypes, without the stamp; branch `prototype/hero-title-motion`). [Group-photo hero](build/63-homepage-group-hero.md#first-screen).
 
 - 2026-12-06: The homepage hero is now the 2026 group photo in colour, on the outer edges of the white edition card, with "Make a Mark Brussels" in Headline Red across its bottom edge and the introduction centred below. The navigation stays out of sight until the hero has scrolled past. The group photo left the day gallery, so it shows once. The headline "Design and creativity are for everyone" and the two archive photos no longer appear on the homepage. Owner picked variant B1 with B2's intro and navigation from seven prototypes. [Group-photo hero](build/63-homepage-group-hero.md).
