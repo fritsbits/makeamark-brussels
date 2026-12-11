@@ -22,3 +22,4 @@ Chat requests, quoted.
 - "review nog eens de animatie in de hero sectie. Het beperkt zich nu tot de titel. Beter werken. Ik denk dat dat ook wel iets mag als een sequence. U weet dat er eerst ook een meer lowres-versie van de afbeelding ingeladen wordt, en daarna de highres-versie, meer highres dan nu. Dat mag eventueel animeren."
 - "Je zou denken dat, nadat de titel komt, dan pas die introtekst komt. Nu is het raar dat er eerst die introtekst staat en dan de titel daarboven."
 - "Daarnaast mag er wel rond die introtekst, langs boven, rechts en onder, iets meer padding zitten, want nu voelt die introtekst heel cramped"
+- "B /implement, laat landen en deploy" (choice from three prototypes for the room around the intro)

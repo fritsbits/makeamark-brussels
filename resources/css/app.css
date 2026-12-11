@@ -645,9 +645,9 @@ main:has(.edition-expand) { overflow-x: clip; }
   .hero-group__photo { width: 100%; }
   .hero-group__content { position: absolute; top: 0; bottom: 0; left: var(--tx); display: flex; flex-direction: column; justify-content: center; width: var(--col); margin: 0; padding: 0; }
   .hero-group__content > .container { max-width: none; margin: 0; padding: 0; }
-  .distilled .hero-group__title { margin: 0 0 clamp(28px, 5svh, 64px); }
-  /* Room to the right, towards the photo, and below, towards the flower. */
-  .distilled .hero-group__intro { max-width: none; margin: 0; padding: 0 clamp(28px, 3.5vw, 72px) clamp(16px, 3svh, 40px) 0; }
+  .distilled .hero-group__title { margin: 0 0 clamp(32px, 6svh, 80px); }
+  /* The intro steps in under "a Mark", narrow, with air above and below: a quiet note under the poster. */
+  .distilled .hero-group__intro { max-width: 27ch; margin: 0 0 0 calc(var(--fs) * .36); padding: 0 0 clamp(16px, 3svh, 48px); }
 }
 /* Very wide screens keep the title and intro low, against the foot of the photo. */
 @media (min-width: 2000px) and (min-aspect-ratio: 6 / 5) {

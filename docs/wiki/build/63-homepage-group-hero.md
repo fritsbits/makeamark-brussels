@@ -71,5 +71,6 @@ The hero arrives as one sequence. [Request](../../raw/2026-12-11-homepage-hero-f
 
 The owner found the intro cramped. [Request](../../raw/2026-12-11-homepage-hero-first-screen.md)
 
-- Landscape screens: the text column is 35% of the width (was 33%), the title keeps its size, and the intro has room to the photo on the right (`clamp(28px, 3.5vw, 72px)`), more room below the title and some room below.
+- Landscape screens: the intro steps in under "a Mark", at most 27 characters wide, with more room below the title and below the intro. The text column is 35% of the width (was 33%); the title keeps its size.
+- The owner chose B, "intro stepped in under 'a Mark'", from three prototypes (branch `prototype/hero-intro-room`). The others were a deeper bite with a narrower intro, and the intro as a caption under the photo.
 - Portrait screens and phones: more room above and below the intro.
