@@ -1,5 +1,7 @@
 <x-layouts.app :site="$site" :public-typography="true">
     @include('sections.nav')
+    {{-- PROTOTYPE: remove once the room around the intro is chosen. --}}
+    @includeWhen(app()->environment('local'), 'prototypes.hero-intro-room')
     <main id="main" class="distilled" tabindex="-1">
         {{-- The edition's group photo on the card's outer edges, the site name on its content edges. The navigation stays out of sight until this hero has scrolled past (site-navigation.js). --}}
         <section id="top" class="hero-group" aria-labelledby="hero-title">
