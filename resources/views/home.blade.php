@@ -8,7 +8,7 @@
             </div>
             <div class="hero-group__content">
                 <div class="container">
-                    <flux:heading level="1" class="h-display hero-group__title" id="hero-title">{{ $site['name'] }}</flux:heading>
+                    <flux:heading level="1" class="h-display hero-group__title" id="hero-title">@foreach (explode(' ', $site['name']) as $word)<span class="hero-group__word" style="--word: {{ $loop->index }}">{{ $word }}</span>{{ $loop->last ? '' : ' ' }}@endforeach</flux:heading>
                     <flux:text class="hero-group__intro distilled__lead">{{ $site['hero']['intro'] }}</flux:text>
                 </div>
             </div>

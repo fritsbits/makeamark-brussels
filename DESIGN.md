@@ -225,7 +225,8 @@ A friendly, open geometric sans carries the explanations.
 
 ## Layout
 
-The homepage opens with the edition's group photo in colour on the outer edges of the white card, the site name across its bottom edge and the introduction centred below; the navigation stays hidden until the hero has scrolled past.
+The homepage opens with the edition's whole group photo in colour, at most as wide as the white card, the site name across its bottom edge and the introduction centred below; the navigation stays hidden until the hero has scrolled past.
+The first screen always holds the photo, title, introduction and the top of the flower. The photo is never cropped; it gets smaller and stays centred when height is short. The title fades in once, word by word; reduced motion shows it at once.
 [Group-photo hero](docs/wiki/build/63-homepage-group-hero.md)
 The paragraph below records the earlier hero.
 The owner-selected distilled homepage pairs its existing headline,
