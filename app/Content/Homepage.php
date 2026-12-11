@@ -19,6 +19,9 @@ class Homepage
         $edition['imageLarge'] = '/images/'.$photo.'.880.webp';
         [$width, $height] = getimagesize(public_path($edition['image']));
         $edition['photoHeight'] = (int) round(440 * $height / $width);
+        // A 24px copy, inlined, so the hero shows the photo's colours before the full image arrives.
+        $placeholder = public_path('images/'.$photo.'.24.webp');
+        $edition['photoPlaceholder'] = is_file($placeholder) ? 'data:image/webp;base64,'.base64_encode(file_get_contents($placeholder)) : null;
         // One rule for the whole site: the edition dates decide whether applications are open, the authored status can only close them.
         $edition['authoredStatus'] = $edition['status'];
         $edition['status'] = ApplicationWindow::status($edition, $at ?? now());

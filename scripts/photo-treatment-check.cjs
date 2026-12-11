@@ -43,6 +43,9 @@ async function hover(button) {
             // The hero group photo is shown in colour: no monochrome treatment, no reveal control.
             assert.equal(await page.locator('#top .hero-group__img').count(), 1);
             assert.equal(await page.locator('#top [data-photo-treatment], #top .photo-reveal').count(), 0);
+            // The photo pulls into focus once it has loaded; check it after that sequence.
+            await page.locator('#top .hero-group__img.is-loaded').waitFor();
+            await page.locator('#top .hero-group__img').evaluate(img => Promise.all(img.getAnimations().map(animation => animation.finished)));
             assert.equal(await page.locator('#top .hero-group__img').evaluate(img => getComputedStyle(img).filter), 'none');
             assert.equal(await page.locator('#edition .duo').count(), 0);
             assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);

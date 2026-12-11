@@ -3,8 +3,11 @@
     <main id="main" class="distilled" tabindex="-1">
         {{-- The edition's group photo on the card's outer edges, the site name on its content edges. The navigation stays out of sight until this hero has scrolled past (site-navigation.js). --}}
         <section id="top" class="hero-group" aria-labelledby="hero-title">
+            {{-- The photo opens as its blurred 24px placeholder and pulls into focus once the full image has loaded (app.css, hero-photo-focus). --}}
             <div class="hero-group__frame">
-                <x-photo class="hero-group__img" :file="$edition['photo']" :widths="[880, 1200]" :default-width="1200" sizes="100vw" :alt="$edition['photoAlt']" width="440" :height="$edition['photoHeight']" loading="eager" fetchpriority="high" />
+                <div class="hero-group__photo" @if ($edition['photoPlaceholder']) style="--placeholder: url('{{ $edition['photoPlaceholder'] }}')" @endif>
+                    <x-photo class="hero-group__img" :file="$edition['photo']" :widths="[880, 1200, 1600, 2400]" :default-width="1200" sizes="(min-width: 901px) 64vw, 100vw" :alt="$edition['photoAlt']" width="440" :height="$edition['photoHeight']" loading="eager" fetchpriority="high" onload="this.classList.add('is-loaded')" />
+                </div>
             </div>
             <div class="hero-group__content">
                 <div class="container">

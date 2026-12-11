@@ -592,19 +592,34 @@ main:has(.edition-expand) { overflow-x: clip; }
 /* Stacked (portrait): photo on top, the title biting into it, the intro below. The group sits in the middle of the first screen. */
 .hero-group { --peek: clamp(64px, 11svh, 140px); --flower-drop: -27px; --fs: clamp(60px, min(18vw, 15svh), 190px); display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - var(--peek) - var(--flower-drop)); max-height: calc(100svh - var(--peek) - var(--flower-drop)); padding-top: var(--block-margin); }
 .hero-group__frame { container-type: size; display: flex; justify-content: center; align-items: flex-start; flex: 0 1 calc((100vw - 2 * var(--block-margin)) * .75); min-height: 120px; margin-inline: var(--block-margin); }
-.hero-group__img { display: block; width: min(100cqw, 100cqh * 4 / 3); height: auto; aspect-ratio: 4 / 3; border-radius: var(--radius-block); rotate: 1.5deg; box-shadow: 0 18px 40px rgb(41 35 29 / 18%); }
+.hero-group__photo { position: relative; display: block; overflow: hidden; width: min(100cqw, 100cqh * 4 / 3); aspect-ratio: 4 / 3; border-radius: var(--radius-block); rotate: 1.5deg; box-shadow: 0 18px 40px rgb(41 35 29 / 18%); background: var(--cream-light); }
+/* The 24px placeholder, blurred, sits under the full image until that has loaded. */
+.hero-group__photo::before { content: ""; position: absolute; inset: -32px; background: var(--placeholder, none) center / cover; filter: blur(18px); }
+.hero-group__img { position: relative; display: block; width: 100%; height: 100%; }
 .hero-group__content { position: relative; z-index: 1; flex: none; margin-inline: var(--block-margin); padding-inline: clamp(20px, 4vw, 56px); padding-bottom: 24px; }
 .hero-group__content > .container { width: 100%; }
 .distilled .hero-group__title { width: max-content; margin: -.9em 0 0 -.035em; color: var(--red-2); font-size: var(--fs); line-height: .84; letter-spacing: .005em; rotate: -4deg; transform-origin: 0 100%; }
 /* Three lines: Make / a Mark / Brussels. */
 .hero-group__word:nth-child(1), .hero-group__word:nth-child(4) { display: block; width: max-content; }
 .hero-group__word:nth-child(2) { margin-left: .3em; }
-.distilled .hero-group__intro { max-width: 38ch; margin: 0; padding-block: clamp(32px, 4svh, 56px); }
-/* The title arrives once, word by word. */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-group__word { display: inline-block; animation: hero-word-in 700ms cubic-bezier(.16, 1, .3, 1) calc(250ms + var(--word) * 160ms) backwards; }
+.distilled .hero-group__intro { max-width: 38ch; margin: 0; padding-block: clamp(36px, 5svh, 64px); }
+/* The hero arrives as one sequence: the photo pulls into focus as soon as it has loaded, the title follows word by word, the intro comes last. */
+/* Without scripts the full image shows as it loads (the onload handler that adds is-loaded never runs). */
+@media (scripting: enabled) {
+  .hero-group__img:not(.is-loaded) { opacity: 0; }
+  .hero-group__img.is-loaded { animation: hero-photo-show 300ms ease-out backwards; }
 }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .hero-group__img.is-loaded { animation: hero-photo-focus 1300ms cubic-bezier(.16, 1, .3, 1) backwards; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-group__word { display: inline-block; animation: hero-word-in 700ms cubic-bezier(.16, 1, .3, 1) calc(200ms + var(--word) * 150ms) backwards; }
+  .hero-group__intro { animation: hero-intro-in 800ms cubic-bezier(.16, 1, .3, 1) 950ms backwards; }
+}
+@keyframes hero-photo-show { from { opacity: 0; } }
+@keyframes hero-photo-focus { from { opacity: 0; filter: blur(16px); scale: 1.05; } 35% { opacity: 1; } }
 @keyframes hero-word-in { from { opacity: 0; translate: 0 .08em; } }
+@keyframes hero-intro-in { from { opacity: 0; translate: 0 12px; filter: blur(4px); } }
 /* Up to 900px the flower sits inside the card, below its top edge. */
 @media (max-width: 900px) {
   .hero-group { --flower-drop: 56px; }
@@ -616,22 +631,23 @@ main:has(.edition-expand) { overflow-x: clip; }
   .hero-group__word:nth-child(1) { display: inline-block; }
   .hero-group__word:nth-child(2) { margin-left: 0; }
   .hero-group__word:nth-child(4) { margin-left: .55em; }
-  .distilled .hero-group__intro { padding-block: clamp(20px, 3svh, 40px) clamp(8px, 2svh, 32px); }
+  .distilled .hero-group__intro { padding-block: clamp(28px, 4svh, 48px) clamp(16px, 3svh, 40px); }
 }
 /* Side by side (landscape): title and intro in a column on the left, centred on the photo; the title bites into it. */
 @media (min-width: 901px) and (min-aspect-ratio: 6 / 5), (min-width: 640px) and (max-height: 540px) {
   .hero-group {
-    --col: clamp(300px, 33vw, 660px); --hero-h: calc(100svh - var(--peek) - var(--flower-drop)); --fs: min(var(--col) / 2.45, 26svh);
+    --col: clamp(320px, 35vw, 700px); --hero-h: calc(100svh - var(--peek) - var(--flower-drop)); --fs: min(var(--col) / 2.6, 26svh);
     --pw: min((var(--hero-h) - 40px) * 4 / 3, 100cqw - var(--col) - var(--gutter) - 24px - var(--block-margin));
     --tx: max(var(--gutter), (100cqw - var(--col) - 24px - var(--pw)) / 2);
     container-type: inline-size; position: relative; display: block; height: var(--hero-h); min-height: 0; max-height: none; padding: 0;
   }
   .hero-group__frame { position: absolute; top: max(var(--block-margin), (var(--hero-h) - var(--pw) * .75) / 2); left: calc(var(--tx) + var(--col) + 24px); display: block; container-type: normal; width: var(--pw); height: calc(var(--pw) * .75); min-height: 0; margin: 0; }
-  .hero-group__img { width: 100%; }
+  .hero-group__photo { width: 100%; }
   .hero-group__content { position: absolute; top: 0; bottom: 0; left: var(--tx); display: flex; flex-direction: column; justify-content: center; width: var(--col); margin: 0; padding: 0; }
   .hero-group__content > .container { max-width: none; margin: 0; padding: 0; }
-  .distilled .hero-group__title { margin: 0 0 clamp(16px, 3svh, 36px); }
-  .distilled .hero-group__intro { max-width: none; margin: 0; padding: 0; }
+  .distilled .hero-group__title { margin: 0 0 clamp(28px, 5svh, 64px); }
+  /* Room to the right, towards the photo, and below, towards the flower. */
+  .distilled .hero-group__intro { max-width: none; margin: 0; padding: 0 clamp(28px, 3.5vw, 72px) clamp(16px, 3svh, 40px) 0; }
 }
 /* Very wide screens keep the title and intro low, against the foot of the photo. */
 @media (min-width: 2000px) and (min-aspect-ratio: 6 / 5) {
@@ -639,7 +655,7 @@ main:has(.edition-expand) { overflow-x: clip; }
 }
 /* Short laptop screens: a smaller intro, so title and intro stay clear of the top edge and the flower. */
 @media (min-width: 901px) and (min-aspect-ratio: 6 / 5) and (max-height: 760px) {
-  .hero-group { --col: 30vw; --fs: min(var(--col) / 2.45, 23svh); }
+  .hero-group { --col: 33vw; --fs: min(var(--col) / 2.6, 23svh); }
   .distilled .hero-group .hero-group__intro { font-size: 18px; }
 }
 /* Phones on their side. */

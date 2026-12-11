@@ -53,8 +53,23 @@ The three are on the branch `prototype/hero-composition`.
 - Portrait screens: photo on top, the title biting into it, the intro below; the group is centred in the first screen.
 - The title breaks as "Make / a Mark / Brussels". Phones (600px and below) use two lines: "Make a Mark / Brussels".
 
-## Title animation
+## Opening sequence
 
-The title fades in once, word by word, with a small rise.
-The owner chose the third of three prototypes and asked for it without the stamp effect.
-Reduced motion shows the title at once. The prototypes are on the branch `prototype/hero-title-motion`.
+The hero arrives as one sequence. [Request](../../raw/2026-12-11-homepage-hero-first-screen.md)
+
+1. The photo shows at once as a blurred 24px placeholder, inlined in the page (`$edition['photoPlaceholder']`).
+2. When the full image has loaded, it pulls into focus: from blurred, slightly enlarged and transparent to sharp in 1.3s.
+3. The title fades in word by word with a small rise, from 200ms, 150ms apart. The owner chose the third of three title prototypes, without the stamp effect (branch `prototype/hero-title-motion`).
+4. The intro comes last, from 950ms, with a short rise and a light blur.
+
+- The photo is now served up to 2400px wide (440, 880, 1200, 1600, 2400), cut from the 4032px original in `docs/raw/assets/photography/edition-2026-group.jpg`.
+- The title and intro do not wait for the photo; on a slow line the photo focuses after them.
+- Reduced motion: title and intro show at once, the photo fades in over 300ms.
+- Without scripts the full image shows as it loads; no blur.
+
+## Room around the intro
+
+The owner found the intro cramped. [Request](../../raw/2026-12-11-homepage-hero-first-screen.md)
+
+- Landscape screens: the text column is 35% of the width (was 33%), the title keeps its size, and the intro has room to the photo on the right (`clamp(28px, 3.5vw, 72px)`), more room below the title and some room below.
+- Portrait screens and phones: more room above and below the intro.

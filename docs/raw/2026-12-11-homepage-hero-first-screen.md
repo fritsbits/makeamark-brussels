@@ -16,3 +16,9 @@ Chat requests, quoted.
 - "[...] de titel en die intro, en dat staat te laag. Ik zal dat wel telkens verticaal centreren, anders op de huge breakpoint."
 - "Daar is ook te veel tensie tussen de titel en de intro-tekst. De intro-tekst plakt ook te veel tegen de sectie daaronder." (tablet)
 - "als we de titel verdelen over drie regels, dan hoort het zo opgedeeld te worden. MAKE / A MARK / BRUSSELS"
+
+## Hero sequence, same day
+
+- "review nog eens de animatie in de hero sectie. Het beperkt zich nu tot de titel. Beter werken. Ik denk dat dat ook wel iets mag als een sequence. U weet dat er eerst ook een meer lowres-versie van de afbeelding ingeladen wordt, en daarna de highres-versie, meer highres dan nu. Dat mag eventueel animeren."
+- "Je zou denken dat, nadat de titel komt, dan pas die introtekst komt. Nu is het raar dat er eerst die introtekst staat en dan de titel daarboven."
+- "Daarnaast mag er wel rond die introtekst, langs boven, rechts en onder, iets meer padding zitten, want nu voelt die introtekst heel cramped"

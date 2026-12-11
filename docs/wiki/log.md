@@ -1,5 +1,7 @@
 # Cascade change log
 
+- 2026-12-11: The homepage hero now opens as a sequence: the photo shows as a blurred placeholder and pulls into focus once the full image has loaded, then the title arrives word by word, then the intro. The photo is served up to 2400px wide from the 4032px original. The intro has more room above, to the right and below. [Group-photo hero](build/63-homepage-group-hero.md#opening-sequence).
+
 - 2026-12-11: The homepage hero is now "poster left": the tilted group photo with the stacked title "Make / a Mark / Brussels" biting into it, a wider intro, and title and intro centred vertically (low on screens from 2000px). Owner picked the first of three prototypes (branch `prototype/hero-composition`). [Group-photo hero](build/63-homepage-group-hero.md#poster-left).
 
 - 2026-12-11: The first homepage screen now holds the group photo, title, introduction and the top of the flower at every size. The photo is never cropped; it gets smaller and stays centred when height is short. The title fades in once, word by word (owner picked the third of three prototypes, without the stamp; branch `prototype/hero-title-motion`). [Group-photo hero](build/63-homepage-group-hero.md#first-screen).

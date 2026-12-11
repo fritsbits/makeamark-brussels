@@ -225,7 +225,7 @@ A friendly, open geometric sans carries the explanations.
 
 ## Layout
 
-The homepage opens with the edition's whole group photo in colour, turned 1.5deg, with the stacked site name biting into it ("poster left"): photo right and text left on landscape screens, photo above on portrait screens. The navigation stays hidden until the hero has scrolled past.
+The homepage opens with the edition's whole group photo in colour, turned 1.5deg, with the stacked site name biting into it ("poster left"): photo right and text left on landscape screens, photo above on portrait screens. It opens as one sequence: the photo pulls into focus from a blurred placeholder, the title arrives word by word, the intro last. The navigation stays hidden until the hero has scrolled past.
 The first screen always holds the photo, title, introduction and the top of the flower. The photo is never cropped; it gets smaller when height is short. The title fades in once, word by word; reduced motion shows it at once.
 [Group-photo hero](docs/wiki/build/63-homepage-group-hero.md)
 The paragraph below records the earlier hero.
