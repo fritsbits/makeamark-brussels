@@ -1,5 +1,7 @@
 # Product knowledge index
 
+Organisation outreach: the [combined Notion subpage](https://app.notion.com/p/43ed3ecc475c810ea324fe008211bd95) holds 28 organisations from the second research round and five first-round-only candidates separately, with a website column for all 33. [Research record and sources](build/64-organisation-outreach.md). Current applications and previous recipients still need cross-checking (B-058). The live organisation page confirmed applications open, deadline 24 January 2027, event 13 March 2027 (checked 22 December 2026).
+
 Share images: [one card per public page](build/61-social-share-images.md) with the page headline and Ines' flower, built from a local route by a script (B-057).
 
 Admin for Gwen: a derived [Brussels residence value with counted tabs, a CSV export and a one-page Maker sheet](build/59-admin-brussels-export-print.md), plus a [how-to for the organisers](build/60-gwen-admin-how-to.md) (B-056).

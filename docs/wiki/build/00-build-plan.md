@@ -2,6 +2,7 @@
 title: Build plan
 tags: [plan, build, website]
 sources:
+  - "64-organisation-outreach.md"
   - "56-add-to-calendar.md"
   - "54-application-spam-protection.md"
   - "../../raw/2026-11-26-application-spam-request.md"
@@ -87,11 +88,15 @@ sources:
   - "../../raw/2026-10-19-maker-form-copy-request.md"
   - "../../raw/2026-10-19-organisation-page-parity-selection.md"
 phase: Build
-updated: 2026-12-03
-status: implementation underway; 2027 applications closed (preparing), privacy notice implemented, provider configuration remains
+updated: 2026-12-22
+status: implementation underway; 2027 organisation applications open (live checked 2026-12-22), privacy notice implemented, provider configuration remains
 ---
 
 # Build plan
+
+## Organisation outreach
+
+The initial twenty source-checked organisations and the second research round are consolidated in the [Notion subpage](https://app.notion.com/p/43ed3ecc475c810ea324fe008211bd95): 28 current candidates and five first-round-only organisations separately, all with a website column. The owner requested organisations only, without pitches or inferred design needs. The [research record](64-organisation-outreach.md) separates verified eligibility signals from unknown application and previous-contact status (B-058). The live organisation page confirmed applications open on 22 December 2026; its deadline is 24 January 2027 and the event is on 13 March 2027.
 
 ## Add to calendar
 
