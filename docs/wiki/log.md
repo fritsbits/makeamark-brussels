@@ -1,5 +1,7 @@
 # Cascade change log
 
+- 2026-12-31: Updated Livewire from 4.4.7 to 4.4.14 after Forge's security notice of 29 December (remote code execution through paginated components, affected 4.3.2 through 4.4.13). Only `composer.lock` changes the application. All 488 PHP tests and the build pass.
+
 - 2026-12-22: At the owner's request, saved the combined organisation research as a subpage under the existing Make a Mark 2027 Notion project. The page holds the 28 second-round candidates and five first-round-only organisations separately, with an explicit website column for all 33, original source links, published contacts and known caveats. Application and previous-contact status remain unknown (B-058); no invitation was sent. [Notion subpage](https://app.notion.com/p/43ed3ecc475c810ea324fe008211bd95), [local research record](build/64-organisation-outreach.md).
 
 - 2026-12-22: Second, independent pass at twenty organisations for the 2027 invitation, kept apart from the first: [second pass](../research/2026-12-22-organisations-second-pass.md). Ten overlap with the [first list](build/64-organisation-outreach.md), ten are new, mostly maisons de jeunes with 12–26 on their own site. Minor-Ndako and TADA were set apart as likely previous participants. Eight equally supported extras bring the pass to 28. Applications and earlier recipients remain unchecked (B-058). Nothing was sent.
