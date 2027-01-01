@@ -1,5 +1,7 @@
 # Cascade change log
 
+- 2027-01-01: Built a weekly mail with application figures for the organisers: new, previous week and total for organisations, Makers and volunteers. It stays off until the owner approves the preview. Nothing was released or sent. [Weekly update](build/65-weekly-application-update.md), B-059.
+
 - 2026-12-31: Updated Livewire from 4.4.7 to 4.4.14 after Forge's security notice of 29 December (remote code execution through paginated components, affected 4.3.2 through 4.4.13). Only `composer.lock` changes the application. All 488 PHP tests and the build pass.
 
 - 2026-12-22: At the owner's request, saved the combined organisation research as a subpage under the existing Make a Mark 2027 Notion project. The page holds the 28 second-round candidates and five first-round-only organisations separately, with an explicit website column for all 33, original source links, published contacts and known caveats. Application and previous-contact status remain unknown (B-058); no invitation was sent. [Notion subpage](https://app.notion.com/p/43ed3ecc475c810ea324fe008211bd95), [local research record](build/64-organisation-outreach.md).
