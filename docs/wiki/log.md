@@ -1,5 +1,7 @@
 # Cascade change log
 
+- 2027-01-01: At the owner's request, organisers can delete organisation, Maker and volunteer applications in the admin, from the list or the application's own page. Deletion is permanent and blocked while the application is in a team. 494 PHP tests pass (run without Flux Pro, which needs credentials); list and page deletion and the team block were checked in a local browser. Not deployed yet. [Admin workspace](build/31-admin-workspace.md#deleting-applications).
+
 - 2027-01-01: Built a weekly mail with application figures for the organisers: new, previous week and total for organisations, Makers and volunteers. It stays off until the owner approves the preview. Nothing was released or sent. [Weekly update](build/65-weekly-application-update.md), B-059.
 
 - 2026-12-31: Updated Livewire from 4.4.7 to 4.4.14 after Forge's security notice of 29 December (remote code execution through paginated components, affected 4.3.2 through 4.4.13). Only `composer.lock` changes the application. All 488 PHP tests and the build pass.

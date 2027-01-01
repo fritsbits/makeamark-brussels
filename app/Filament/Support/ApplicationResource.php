@@ -10,11 +10,13 @@ use App\Support\ChallengeAreas;
 use App\Support\Skills;
 use App\Support\Themes;
 use Filament\Actions\Action;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Infolists\Components\RepeatableEntry;
 use Filament\Infolists\Components\TextEntry;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -47,11 +49,6 @@ abstract class ApplicationResource extends Resource
     }
 
     public static function canCreate(): bool
-    {
-        return false;
-    }
-
-    public static function canDelete(Model $record): bool
     {
         return false;
     }
@@ -181,6 +178,23 @@ abstract class ApplicationResource extends Resource
         return $compact ? $action->iconButton()->tooltip('Print Maker sheet') : $action;
     }
 
+    /** Permanent. An application that is in a team stays until an organiser takes it out of that team. */
+    public static function deleteAction(bool $compact = false): DeleteAction
+    {
+        $organisation = static::$audience === 'organisations';
+        $action = DeleteAction::make()
+            ->modalHeading(fn (Application $record): string => 'Delete '.$record->display_name.'?')
+            ->modalDescription($organisation
+                ? 'This permanently deletes the application, its briefing, notes and all reviews. You cannot undo this.'
+                : 'This permanently deletes the application and its notes. You cannot undo this.')
+            ->using(fn (Application $record): bool => $record->deleteUnlessInTeam())
+            ->failureNotificationTitle('This application is in a team')
+            ->failureNotification(fn (Notification $notification): Notification => $notification
+                ->body($organisation ? 'Delete the team or give it another organisation first.' : 'Remove this Maker from the team first.'));
+
+        return $compact ? $action->iconButton()->tooltip('Delete') : $action;
+    }
+
     public static function table(Table $table): Table
     {
         $organisation = static::$audience === 'organisations';
@@ -223,7 +237,7 @@ abstract class ApplicationResource extends Resource
                 TernaryFilter::make('assigned')->label('Team assignment')->placeholder('All applications')->trueLabel('Assigned to a team')->falseLabel('Not assigned')
                     ->queries(true: fn (Builder $query): Builder => $query->has($organisation ? 'organisationTeam' : 'teams'), false: fn (Builder $query): Builder => $query->doesntHave($organisation ? 'organisationTeam' : 'teams')),
             ])
-            ->recordActions([EditAction::make()->label($organisation ? 'Review' : 'Open'), $organisation ? static::printAction(compact: true) : static::printMakerAction(compact: true)])
+            ->recordActions([EditAction::make()->label($organisation ? 'Review' : 'Open'), $organisation ? static::printAction(compact: true) : static::printMakerAction(compact: true), static::deleteAction(compact: true)])
             ->defaultSort('created_at', 'desc')
             ->emptyStateHeading($organisation ? 'No organisation applications yet' : 'No Maker applications yet')
             ->emptyStateDescription('Applications submitted through the website will appear here.')

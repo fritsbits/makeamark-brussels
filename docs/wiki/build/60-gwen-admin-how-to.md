@@ -6,7 +6,7 @@ sources:
   - "31-admin-workspace.md"
   - "21-application-privacy.md"
 phase: Build
-updated: 2026-12-04
+updated: 2027-01-01
 status: ready to forward to Gwen
 ---
 
@@ -64,6 +64,20 @@ The file does not contain internal notes or ratings.
 Please remember that the file contains personal data.
 Keep it in the team's own Drive only, share it with the organisers only, and delete it when you no longer need it.
 The three-year retention limit also applies to your copies.
+
+## Delete an application
+
+1. Open the list: Organisations, Makers or Volunteers.
+2. Click the red bin at the end of the row, or open the application and click **Delete** at the top of the page.
+3. Check the name and confirm with **Delete**.
+
+This removes the application, your notes and any reviews for good.
+You cannot undo it.
+If someone only withdraws, set the status to Withdrawn instead.
+
+An application that is in a team cannot be deleted yet.
+Remove the Maker from the team first.
+For an organisation, delete the team or give it another organisation first.
 
 ## Print a Maker sheet
 

@@ -14,7 +14,7 @@ sources:
   - "../../../app/Services/Matchmaking.php"
   - "59-admin-brussels-export-print.md"
 phase: Build
-updated: 2026-12-04
+updated: 2027-01-01
 status: implemented and verified in running product; real account emails and Airtable import pending
 ---
 
@@ -44,6 +44,7 @@ permissions were changed.
 | `/admin/makers` | Search and filter by edition, status, main/backup skill and team assignment. Edit selection status, operational skills and internal selection notes. |
 | Maker detail | Original motivation, work links, languages, availability and preferences remain visible alongside operational fields. |
 | Export and Maker sheet | Every list has an admin-only CSV export. Makers get Brussels tabs with counts and a one-page print sheet without contact details. [Record](59-admin-brussels-export-print.md). |
+| Delete an application | Every active organiser can delete an organisation, Maker or volunteer application, from the list or its own page, after a confirmation. See [deleting applications](#deleting-applications). |
 | `/admin/teams` | Create/edit edition-specific teams, choose a selected/confirmed organisation and makers, filter candidates by skill/language, see main/backup coverage and unmet skill needs. Deleting a team releases its assignments and preserves applications/reviews. |
 | `/admin/users` | Active super admins create/edit/deactivate individual admin accounts and manage super-admin access. Other organisers cannot open this area. |
 | Login, profile, password reset | Individual session login, own profile/password changes and standard mail-based password reset. Mail delivery requires working production mail configuration. |
@@ -109,6 +110,20 @@ advance the page's version correctly. No arbitrary team-size limit is imposed.
 [application updates](../../../app/Filament/Support/EditApplication.php);
 [team edits](../../../app/Filament/Resources/TeamResource/Pages/EditTeam.php);
 [migration](../../../database/migrations/2026_10_18_010000_create_admin_workspace.php)
+
+### Deleting applications
+
+Deletion was requested by the owner on 2027-01-01. It is permanent: the
+application, its notes and its reviews are removed. An application in a team
+cannot be deleted until the Maker leaves the team, or the team is deleted or
+given another organisation. The delete locks the same row as team matching.
+Interpretation: all active organisers may delete, as they already may delete
+teams; the owner did not name a narrower group. Copies in CSV exports and
+mailboxes are not affected.
+[Policy](../../../app/Policies/ApplicationPolicy.php);
+[delete rule](../../../app/Models/Application.php);
+[action](../../../app/Filament/Support/ApplicationResource.php);
+[tests](../../../tests/Feature/AdminApplicationDeletionTest.php)
 
 Submitted answers remain separate from editable operational data. Text renders
 escaped; only valid HTTP/HTTPS portfolio/website URLs become links.

@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 #[Fillable(['audience', 'edition_year', 'contact_name', 'email', 'answers', 'status', 'internal_notes', 'refined_brief', 'skills_needed', 'main_skills', 'backup_skills', 'themes', 'roles', 'assigned_roles', 'submission_key'])]
@@ -54,6 +55,22 @@ class Application extends Model
                 }
             }
         });
+    }
+
+    /** Deletes the application with its reviews. Locks the row first, like Matchmaking, so a team cannot claim it meanwhile. */
+    public function deleteUnlessInTeam(): bool
+    {
+        return DB::transaction(function (): bool {
+            $fresh = static::query()->whereKey($this->id)->lockForUpdate()->first();
+            if (! $fresh) {
+                return true;
+            }
+            if ($fresh->teams()->exists() || $fresh->organisationTeam()->exists()) {
+                return false;
+            }
+
+            return (bool) $fresh->delete();
+        }, 3);
     }
 
     protected function casts(): array

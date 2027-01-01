@@ -100,7 +100,7 @@ class VolunteerResource extends ApplicationResource
                         false: fn (Builder $query): Builder => $query->where(fn (Builder $query): Builder => $query->whereNull('assigned_roles')->orWhere('assigned_roles', '[]')),
                     ),
             ])
-            ->recordActions([EditAction::make()->label('Open')])
+            ->recordActions([EditAction::make()->label('Open'), static::deleteAction(compact: true)])
             ->defaultSort('created_at', 'desc')
             ->emptyStateHeading('No volunteer applications yet')
             ->emptyStateDescription('Applications submitted through the website will appear here.')
