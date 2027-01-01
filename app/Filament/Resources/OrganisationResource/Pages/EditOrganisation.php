@@ -32,6 +32,7 @@ class EditOrganisation extends EditApplication
                     $this->record = OrganisationResource::getEloquentQuery()->findOrFail($this->getRecord()->id);
                     Notification::make()->title('Your review is saved')->success()->send();
                 }),
+            OrganisationResource::deleteAction(),
         ];
     }
 }

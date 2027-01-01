@@ -29,6 +29,6 @@ class ApplicationPolicy
 
     public function delete(User $user, Application $application): bool
     {
-        return false;
+        return $this->viewAny($user);
     }
 }

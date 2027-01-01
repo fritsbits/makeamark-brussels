@@ -11,6 +11,6 @@ class EditMaker extends EditApplication
 
     protected function getHeaderActions(): array
     {
-        return [MakerResource::printMakerAction()];
+        return [MakerResource::printMakerAction(), MakerResource::deleteAction()];
     }
 }
