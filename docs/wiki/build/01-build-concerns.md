@@ -2,6 +2,7 @@
 title: Build concerns
 tags: [concerns, build, website]
 sources:
+  - "65-weekly-application-update.md"
   - "64-organisation-outreach.md"
   - "61-social-share-images.md"
   - "59-admin-brussels-export-print.md"
@@ -127,10 +128,11 @@ Local [admin test records](31-admin-workspace.md#local-test-data) are fictional;
 B-004 remains open for the actual Airtable migration. Real account setup in
 B-009 is unchanged.
 
-**Status:** 3 Open · 19 Partly · 37 Closed
+**Status:** 3 Open · 20 Partly · 37 Closed
 
 | ID | Concern | Why it remains open | Next step |
 | --- | --- | --- | --- |
+| B-059 | Partly resolved: how do the organisers follow the number of applications each week? | Owner approved a Monday mail with figures per audience on 1 January 2027 and wants a preview before it goes out. Built and switched off. [Weekly update](65-weekly-application-update.md). | Release, show the owner the preview with production figures, then turn on the setting and the Forge scheduler. |
 | B-058 | Partly resolved: which organisations should receive the 2027 invitation? | [Research and consolidation](64-organisation-outreach.md) now link the requested Notion subpage: 28 candidates from the [second round](../../research/2026-12-22-organisations-second-pass.md) and five first-round-only organisations separately, all 33 with a website column and public contact routes, without pitches. The 11 December invitation hides recipients and no complete current application export was available; prior contact and current application status remain unknown. | Cross-check the selected organisations against actual 2027 applications and the organiser recipient list before sending. No messages were sent during research or transfer. |
 | B-057 | Partly resolved: what should a shared link to the site look like? | Owner picked C2 "Type and flower" on 5 December 2026 from two prototype rounds. Home, Makers, organisations and volunteers each share their own card with the page headline and Ines' flower; other pages share the home card. [Share images](61-social-share-images.md). | Check the previews in WhatsApp, LinkedIn and Facebook after release. |
 | B-056 | Closed: how can Gwen see where applications land, count Makers in Brussels, export to a sheet and print a Maker sheet? | Built locally on 4 December 2026: a derived Brussels value (yes, no, unknown) on every Maker, backfilled, with counted tabs on the Maker list; an admin-only CSV export per audience with a column for every answer field; a one-page Maker sheet without email or phone, in the style of the organisation briefing; and a how-to for Gwen. No new processor, so the privacy notice is unchanged. [Record](59-admin-brussels-export-print.md); [how-to](60-gwen-admin-how-to.md); [privacy check](21-application-privacy.md#csv-export-and-residence-value). | Release with the next push. Owner decides whether the team's Drive use needs naming in the privacy notice. |

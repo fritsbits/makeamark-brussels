@@ -47,4 +47,9 @@ return [
         'token' => env('ORGANISER_PREVIEW_TOKEN', ''),
     ],
 
+    // Monday mail with application figures to every active admin. Off until the owner has approved the preview.
+    'weekly_update' => [
+        'enabled' => env('WEEKLY_UPDATE_ENABLED', false),
+    ],
+
 ];

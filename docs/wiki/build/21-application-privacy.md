@@ -14,8 +14,9 @@ sources:
   - "../../raw/2026-11-05-production-mail-setup.md"
   - "../../raw/2026-11-05-volunteer-decisions.md"
   - "59-admin-brussels-export-print.md"
+  - "65-weekly-application-update.md"
 phase: Build
-updated: 2026-12-04
+updated: 2027-01-01
 status: lawful-basis and retention decisions made; account setup verification remains
 ---
 
@@ -51,6 +52,12 @@ What an organiser does with the file afterwards, for example uploading it to Goo
 The notice names Google (Gmail) for `hello@` mail only; whether the team's Drive use should be named is open and is the owner's decision.
 Copies of the export follow the three-year limit.
 [Record](59-admin-brussels-export-print.md#privacy-check).
+
+## Weekly update
+
+The weekly mail to the organisers (B-059) holds only totals per audience, without applicant names or addresses.
+It goes through Resend, the provider that already sends the receipts, so it adds no processor.
+[Record](65-weekly-application-update.md).
 
 ## Decisions
 
